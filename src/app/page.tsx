@@ -12,12 +12,12 @@ export default function Home() {
       <div className="max-w-4xl mx-auto px-6 py-8">
         <Hero />
         
-        <div className="space-y-16 mt-16">
-          <About />
+        <div className="space-y-16 mt-8">
+          {/* <About /> */}
           <TechStack />
           <Experience />
           <Projects />
-          <Blog />
+          {/* <Blog /> */}
         </div>
         
         <Footer />

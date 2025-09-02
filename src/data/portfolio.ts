@@ -1,89 +1,77 @@
 export const portfolioData = {
   personal: {
-    name: "Chánh Đại",
-    title: "Senior Frontend Developer & UI Design Lead",
-    tagline: "Creating with code. Small details matter.",
-    location: "Thành Phố Hồ Chí Minh City, Việt Nam",
-    phone: "+84 777 888 168",
-    email: "dai@chanhdai.com",
-    website: "chanhdai.com",
-    github: "he/him",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face", // Professional headshot placeholder
-    flag: "🇻🇳", // Vietnam flag
+    name: "Anshul Kashyap",
+    title: "Full-Stack Developer",
+    tagline: "I build useful, human-centered products.",
+    location: "India",
+    phone: "+91 7018-224-197", // TODO: add if you want it public
+    email: "anshulkashyap2504@gmail.com",
+    website: "anshuklk.tech", // TODO: e.g. "anshulk.dev"
+    github: "Merlinkk",
+    avatar:
+      "/profile.jpg",
+    flag: "🇮🇳",
     verified: true
   },
-  
+
   social: {
     linkedin: {
-      url: "https://linkedin.com/in/chanhdai",
-      username: "chanhdai"
+      url: "", // TODO: add your LinkedIn URL
+      username: "" // TODO
     },
     github: {
-      url: "https://github.com/chanhdai", 
-      username: "chanhdai"
+      url: "https://github.com/Merlinkk",
+      username: "Merlinkk"
     },
     twitter: {
-      url: "https://twitter.com/chanhdai",
-      username: "@chanhdai"
+      url: "", // optional
+      username: ""
     },
     dailyDev: {
-      url: "https://daily.dev/chanhdai",
-      username: "@chanhdai"
+      url: "", // optional
+      username: ""
     }
   },
 
   about: {
-    intro: "I'm a passionate frontend developer with a keen eye for design and user experience. I specialize in creating modern, responsive web applications using cutting-edge technologies.",
+    intro:
+      "I’m a full-stack developer focused on building products that help people. I work across the MERN stack and Next.js, and I’m branching into PostgreSQL and modern tooling. I enjoy turning ideas into reliable, scalable apps with clean UX.",
     highlights: [
-      "🚀 5+ years of experience in frontend development",
-      "🎨 Strong background in UI/UX design principles", 
-      "⚡ Expert in React, Next.js, and TypeScript",
-      "🌟 Led design systems for multiple startups",
-      "📱 Mobile-first responsive design advocate"
+      "🚀 Built and shipped multiple full-stack projects end-to-end",
+      "🧩 Strong problem-solving foundation (C++, Python)",
+      "⚛️ Practical experience with React, Next.js, Tailwind",
+      "🗄️ Worked with MongoDB, PostgreSQL/NeonDB",
+      "🛠️ Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)"
     ]
   },
 
   experience: [
     {
       id: 1,
-      company: "TechCorp Vietnam",
-      position: "Senior Frontend Developer & UI Design Lead",
-      duration: "2022 - Present",
-      location: "Ho Chi Minh City, Vietnam",
-      description: "Leading frontend development and design system initiatives for a fast-growing fintech startup.",
-      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"],
+      company: "Lowe’s India",
+      position: "Software Developer Intern — Device Platform Team",
+      duration: "Aug 2024 — Present",
+      location: "Remote (India)",
+      description:
+        "Built internal tooling to streamline device management and improve operational workflows with a focus on reliability and usability.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "Grafana"],
       achievements: [
-        "Built and maintained design system used across 5+ products",
-        "Improved page load times by 40% through optimization",
-        "Led team of 4 frontend developers"
+        "Shipped internal tools used by platform stakeholders",
+        "Improved developer workflow and maintenance ergonomics"
       ]
     },
     {
       id: 2,
-      company: "Digital Agency Co.",
-      position: "Frontend Developer",
-      duration: "2020 - 2022",
-      location: "Ho Chi Minh City, Vietnam", 
-      description: "Developed responsive web applications for various clients in e-commerce and healthcare sectors.",
-      technologies: ["Vue.js", "React", "SCSS", "WordPress"],
+      company: "Freelance",
+      position: "Frontend / Full-Stack Developer",
+      duration: "2023 — Present",
+      location: "Remote",
+      description:
+        "Delivered production landing pages and full-stack features for small businesses.",
+      technologies: ["Next.js", "Tailwind CSS", "Supabase", "Resend"],
       achievements: [
-        "Delivered 20+ client projects on time and budget",
-        "Implemented responsive designs for mobile-first approach",
-        "Collaborated with design team to improve UX workflows"
-      ]
-    },
-    {
-      id: 3,
-      company: "Startup Hub",
-      position: "Junior Frontend Developer",
-      duration: "2019 - 2020",
-      location: "Ho Chi Minh City, Vietnam",
-      description: "Started career building MVPs and prototypes for early-stage startups.",
-      technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-      achievements: [
-        "Built 10+ MVP applications from scratch",
-        "Learned modern frontend frameworks and tools",
-        "Contributed to open-source projects"
+        "NEST — Landing page for a PR agency (Next.js + Supabase + Resend)",
+        "Svaasthya — Landing page for a yoga studio (Next.js)"
       ]
     }
   ],
@@ -91,11 +79,12 @@ export const portfolioData = {
   education: [
     {
       id: 1,
-      institution: "University of Technology",
-      degree: "Bachelor of Computer Science",
-      duration: "2015 - 2019",
-      location: "Ho Chi Minh City, Vietnam",
-      description: "Focused on software engineering and web development technologies."
+      institution: "Chitkara University",
+      degree: "B.E. in Computer Science",
+      duration: "2023 — 2027",
+      location: "Baddi, Himachal Pradesh, India",
+      description:
+        "Kalvium UG Program in Computer Science (Software Product Engineering)."
     }
   ],
 
@@ -105,99 +94,147 @@ export const portfolioData = {
     { name: "TypeScript", icon: "📘" },
     { name: "Tailwind CSS", icon: "🎨" },
     { name: "Node.js", icon: "🟢" },
-    { name: "PostgreSQL", icon: "🐘" },
-    { name: "Docker", icon: "🐳" },
-    { name: "AWS", icon: "☁️" },
-    { name: "Figma", icon: "🎯" },
-    { name: "Git", icon: "📚" }
+    { name: "Express", icon: "🚂" },
+    { name: "Hono.js", icon: "🔥" },
+    { name: "PostgreSQL / NeonDB", icon: "🐘" },
+    { name: "MongoDB", icon: "🍃" },
+    { name: "Git & GitHub", icon: "📚" }
   ],
 
   projects: [
     {
       id: 1,
-      title: "E-commerce Platform",
-      description: "A modern e-commerce platform built with Next.js and Stripe integration. Features include product catalog, shopping cart, and payment processing.",
-      technologies: ["Next.js", "TypeScript", "Stripe", "Tailwind CSS"],
+      title: "Serflow",
+      description:
+        "Full-stack task management app with Google OAuth, Kanban board, real-time chat, JWT auth, and payments.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "Firebase"],
       features: [
-        "🛒 Complete shopping cart functionality",
-        "💳 Secure payment processing with Stripe",
-        "📱 Fully responsive design",
-        "🔍 Advanced product search and filtering"
+        "🔐 Google OAuth + JWT auth",
+        "📦 Kanban board & real-time chat",
+        "💳 Razorpay payments, OTP email (Nodemailer)"
       ],
       links: {
-        live: "https://ecommerce-demo.chanhdai.com",
-        github: "https://github.com/chanhdai/ecommerce-platform"
+        live: "", // TODO
+        github: "" // TODO
       },
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop"
+      image:
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=225&fit=crop"
     },
     {
       id: 2,
-      title: "Task Management App",
-      description: "A collaborative task management application with real-time updates and team collaboration features.",
-      technologies: ["React", "Node.js", "Socket.io", "MongoDB"],
+      title: "ChatMate (HackIndia Finalist)",
+      description:
+        "AI assistant that joins meetings, records transcripts, answers questions, and summarizes group/channel content.",
+      technologies: ["Next.js", "Node.js", "LLMs", "WebSockets"],
       features: [
-        "⚡ Real-time collaboration",
-        "📊 Project analytics and reporting", 
-        "👥 Team management system",
-        "🔔 Smart notifications"
+        "🎙️ Meeting join + transcript",
+        "❓ Q&A on conversation context",
+        "📝 Auto-summaries for channels"
       ],
       links: {
-        live: "https://taskapp.chanhdai.com",
-        github: "https://github.com/chanhdai/task-management"
+        live: "", // TODO
+        github: "" // TODO
       },
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=225&fit=crop"
+      image:
+        "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=225&fit=crop"
     },
     {
       id: 3,
-      title: "Design System Library",
-      description: "A comprehensive design system and component library built for scalable React applications.",
-      technologies: ["React", "Storybook", "TypeScript", "CSS-in-JS"],
+      title: "Sahayog (SIH 2024 Finalist)",
+      description:
+        "Real-time disaster management app with maps, alerts, scraping pipelines, and AI analysis.",
+      technologies: ["React", "Firebase", "Maps API", "WebSockets"],
       features: [
-        "🎨 50+ reusable components",
-        "📖 Comprehensive documentation",
-        "🧪 Automated testing suite",
-        "🎯 Accessibility compliant"
+        "🗺️ Live incident map & updates",
+        "🔔 Real-time alerts",
+        "🧠 AI-assisted analysis"
       ],
       links: {
-        live: "https://design-system.chanhdai.com",
-        github: "https://github.com/chanhdai/design-system"
+        live: "", // TODO
+        github: "" // TODO
       },
-      image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400&h=225&fit=crop"
+      image:
+        "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=400&h=225&fit=crop"
+    },
+    {
+      id: 4,
+      title: "Saral",
+      description:
+        "AI-powered nutrition label simplifier using OCR, LangChain, and a clean Tailwind UI.",
+      technologies: ["Next.js", "Tesseract OCR", "LangChain", "Tailwind CSS"],
+      features: [
+        "📷 OCR to parse labels",
+        "🧠 AI-driven explanations",
+        "🎯 Simple, accessible UI"
+      ],
+      links: {
+        live: "", // TODO
+        github: "" // TODO
+      },
+      image:
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=225&fit=crop"
+    },
+    {
+      id: 5,
+      title: "NEST (PR Agency Landing)",
+      description:
+        "Marketing site for a PR agency with auth and transactional emails.",
+      technologies: ["Next.js", "Supabase", "Resend", "Tailwind CSS"],
+      features: [
+        "✨ Fast, responsive landing page",
+        "🔐 Supabase auth",
+        "📧 Resend transactional emails"
+      ],
+      links: {
+        live: "", // TODO
+        github: "" // TODO
+      },
+      image:
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop"
+    },
+    {
+      id: 6,
+      title: "Svaasthya (Yoga Studio Landing)",
+      description:
+        "Clean, responsive landing page to boost online presence for a yoga studio.",
+      technologies: ["Next.js", "Tailwind CSS"],
+      features: ["📱 Mobile-first design", "⚡ Fast loads", "🧭 Clear conversion paths"],
+      links: {
+        live: "", // TODO
+        github: "" // TODO
+      },
+      image:
+        "https://images.unsplash.com/photo-1554306274-f21986f9616b?w=400&h=225&fit=crop"
+    },
+    {
+      id: 7,
+      title: "Eternia’s Labyrinth",
+      description:
+        "Text-based RPG with branching storylines, built with vanilla web technologies.",
+      technologies: ["HTML", "CSS", "JavaScript"],
+      features: ["🧭 Branching narratives", "🎮 Lightweight, no frameworks"],
+      links: {
+        live: "", // TODO
+        github: "https://github.com/Merlinkk/Eternias-labyrinth"
+      },
+      image:
+        "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=225&fit=crop"
     }
   ],
 
   blog: [
-    {
-      id: 1,
-      title: "Building Scalable Design Systems",
-      excerpt: "Learn how to create and maintain design systems that grow with your product and team.",
-      date: "2024-01-15",
-      readTime: "8 min read",
-      tags: ["Design Systems", "React", "Frontend"],
-      slug: "building-scalable-design-systems",
-      featured: true
-    },
-    {
-      id: 2,
-      title: "Next.js 14 Performance Optimization",
-      excerpt: "Practical tips and techniques to optimize your Next.js applications for better performance.",
-      date: "2024-01-08",
-      readTime: "6 min read", 
-      tags: ["Next.js", "Performance", "Web Development"],
-      slug: "nextjs-14-performance-optimization",
-      featured: false
-    },
-    {
-      id: 3,
-      title: "The Future of CSS: Container Queries",
-      excerpt: "Exploring the new CSS container queries and how they're changing responsive design.",
-      date: "2023-12-20",
-      readTime: "5 min read",
-      tags: ["CSS", "Responsive Design", "Web Standards"],
-      slug: "future-of-css-container-queries",
-      featured: false
-    }
+    // Optional: add posts when you have them
+    // {
+    //   id: 1,
+    //   title: "How I built Serflow’s real-time features",
+    //   excerpt: "A deep dive into websockets, queues, and auth.",
+    //   date: "2025-08-20",
+    //   readTime: "7 min read",
+    //   tags: ["Websockets", "Auth", "MERN"],
+    //   slug: "serflow-realtime-architecture",
+    //   featured: true
+    // }
   ]
-};
+} as const;
 
 export type PortfolioData = typeof portfolioData;

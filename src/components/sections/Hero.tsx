@@ -8,7 +8,7 @@ export function Hero() {
   const { personal, social } = portfolioData;
 
   return (
-    <section className="relative flex flex-col items-center text-center space-y-8 py-16">
+    <section className="relative flex flex-col items-center text-center space-y-8 py-8">
       {/* Profile Image with Flag Badge */}
       <div className="relative">
         <div className="w-32 h-32 rounded-2xl overflow-hidden border-2 border-border bg-card">
@@ -43,7 +43,7 @@ export function Hero() {
       </div>
 
       {/* Contact Information */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground max-w-md">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground max-w-lg">
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4" />
           <span>{personal.location}</span>
@@ -80,8 +80,8 @@ export function Hero() {
           </a>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <a href={social.dailyDev.url} target="_blank" rel="noopener noreferrer">
-            daily.dev
+          <a href={'/resume.pdf'} target="_blank" rel="noopener noreferrer">
+            View Resume
           </a>
         </Button>
       </div>
