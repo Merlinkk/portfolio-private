@@ -1,0 +1,173 @@
+{
+  "designSystem": {
+    "theme": {
+      "mode": "dark",
+      "background": "#0b0b0d",
+      "gridOverlay": "subtle dotted/grid pattern",
+      "textPrimary": "#ffffff",
+      "textSecondary": "#a1a1aa",
+      "accent": "#3b82f6",
+      "link": {
+        "default": "#60a5fa",
+        "hover": "#93c5fd",
+        "underlineOnHover": true
+      },
+      "cardBackground": "#111113",
+      "borderColor": "#1f1f23",
+      "highlightBackground": "#1e1e22"
+    },
+    "typography": {
+      "fontFamily": "mono-sans hybrid (e.g., Inter, JetBrains Mono)",
+      "heading": {
+        "size": {
+          "xl": "2rem",
+          "lg": "1.5rem",
+          "md": "1.25rem"
+        },
+        "weight": "700",
+        "style": "clean, no text-transform"
+      },
+      "body": {
+        "size": {
+          "base": "1rem",
+          "sm": "0.875rem"
+        },
+        "weight": "400",
+        "lineHeight": "150%"
+      },
+      "meta": {
+        "style": "small uppercase",
+        "color": "#71717a"
+      }
+    },
+    "layout": {
+      "gridSystem": {
+        "type": "12-column",
+        "gutter": "1rem",
+        "rowSeparators": "subtle borders or grid lines"
+      },
+      "sectionSpacing": "3rem",
+      "blockSpacing": "1.5rem",
+      "maxWidth": "1280px",
+      "alignment": "centered content with equal side gutters"
+    },
+    "components": {
+      "header": {
+        "layout": "top-bar",
+        "background": "transparent/dark",
+        "navLinks": {
+          "style": "inline",
+          "hoverEffect": "underline",
+          "spacing": "1.5rem"
+        },
+        "icons": {
+          "style": "minimal outline",
+          "placement": "right"
+        },
+        "search": "compact inline search bar with shortcut hint"
+      },
+      "hero": {
+        "logoPlacement": "center top",
+        "avatar": {
+          "shape": "circle",
+          "border": "subtle",
+          "size": "large"
+        },
+        "flagBadge": "overlap corner badge",
+        "title": "bold heading with inline accent icons",
+        "subtitle": "muted small text below title"
+      },
+      "profileInfo": {
+        "listStyle": "icon-label rows",
+        "background": "transparent",
+        "alignment": "left-aligned, compact spacing"
+      },
+      "section": {
+        "title": "large bold heading, left-aligned",
+        "divider": "subtle border line below title"
+      },
+      "cards": {
+        "style": "bordered grid blocks",
+        "radius": "0.75rem",
+        "padding": "1.5rem",
+        "shadow": "none",
+        "hover": {
+          "background": "#1a1a1d"
+        }
+      },
+      "experienceTimeline": {
+        "variant": "stacked vertical",
+        "cardStyle": "flat, dark background with subtle border",
+        "tags": {
+          "style": "pill",
+          "color": "#27272a",
+          "text": "#d4d4d8"
+        }
+      },
+      "projectCard": {
+        "layout": "vertical list",
+        "features": "emoji + text bullet points",
+        "metadata": "small muted tags",
+        "links": {
+          "style": "minimal icon link"
+        }
+      },
+      "stackSection": {
+        "layout": "inline icon grid",
+        "iconSize": "medium",
+        "spacing": "1rem"
+      },
+      "blogSection": {
+        "cardStyle": "compact blocks",
+        "title": "bold",
+        "meta": {
+          "date": "muted small text",
+          "badge": "accent label for new posts"
+        }
+      },
+      "footer": {
+        "style": "minimal",
+        "alignment": "center",
+        "icons": "monochrome outline",
+        "background": "transparent"
+      }
+    },
+    "interactions": {
+      "hoverEffects": {
+        "links": "underline + subtle color shift",
+        "cards": "slight background tint"
+      },
+      "transitions": "150ms ease-in-out",
+      "scroll": "smooth"
+    },
+    "icons": {
+      "style": "outline/minimal",
+      "size": "20px",
+      "accent": "blue highlight for verified/status icons"
+    }
+  },
+  "structure": {
+    "sections": [
+      "header",
+      "hero",
+      "profileInfo",
+      "about",
+      "stack",
+      "experience",
+      "projects",
+      "blog",
+      "footer"
+    ],
+    "hierarchy": {
+      "hero": "visual logo/avatar with identity headline",
+      "profileInfo": "compact metadata block",
+      "about": "introductory text section",
+      "stack": "grid of tech icons",
+      "experience": "timeline of roles",
+      "projects": "list of featured works with descriptions",
+      "blog": "posts with meta and badges",
+      "footer": "minimal links and icons"
+    }
+  }
+}
+

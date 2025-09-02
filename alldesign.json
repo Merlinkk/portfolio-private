@@ -1,0 +1,203 @@
+{
+  "designSystem": {
+    "meta": {
+      "name": "DarkPortfolioFusion",
+      "description": "Merged dark portfolio system blending technical-grid aesthetics with modern-clean cards."
+    },
+    "theme": {
+      "mode": "dark",
+      "tokens": {
+        "background/technical": "#0b0b0d",
+        "background/clean": "#0d0f15",
+        "surface/card": "#16181d",
+        "surface/cardAlt": "#1a1c23",
+        "surface/hover": "#1a1a1d",
+        "border/subtle": "#1f1f23",
+        "border/soft": "#2a2d35",
+        "text/primary": "#ffffff",
+        "text/secondary": "#9ca3af",
+        "text/muted": "#71717a",
+        "accent/blue": "#3b82f6",
+        "accent/blueSoft": "#60a5fa",
+        "accent/blueHover": "#93c5fd",
+        "accent/yellow": "#facc15",
+        "overlay/highlight": "#1e1e22"
+      },
+      "presets": {
+        "technicalGrid": {
+          "background": "{theme.tokens.background/technical}",
+          "cardBackground": "{theme.tokens.surface/card}",
+          "borderColor": "{theme.tokens.border/subtle}",
+          "gridOverlay": "subtle dotted/grid pattern",
+          "accentPrimary": "{theme.tokens.accent/blue}"
+        },
+        "modernClean": {
+          "background": "{theme.tokens.background/clean}",
+          "cardBackground": "{theme.tokens.surface/cardAlt}",
+          "borderColor": "{theme.tokens.border/soft}",
+          "gridOverlay": "none",
+          "accentPrimary": "{theme.tokens.accent/yellow}"
+        }
+      }
+    },
+    "typography": {
+      "fontFamilyPrimary": "Inter, ui-sans-serif, system-ui",
+      "fontFamilyCode": "JetBrains Mono, ui-monospace, SFMono-Regular",
+      "heading": {
+        "sizes": { "xl": "2.25rem", "lg": "1.5rem", "md": "1.25rem" },
+        "weight": "700",
+        "lineHeight": "120%",
+        "transform": "none",
+        "tracking": "tight"
+      },
+      "body": {
+        "sizes": { "base": "1rem", "sm": "0.875rem" },
+        "weight": "400",
+        "lineHeight": "150%"
+      },
+      "meta": { "case": "uppercase", "size": "0.75rem", "colorToken": "text/muted" }
+    },
+    "layout": {
+      "containerMax": "1240px",
+      "grid": { "columns": 12, "gutter": "1.5rem" },
+      "spacing": { "section": "3.5rem", "block": "1.5rem", "cardGap": "1.5rem" },
+      "alignment": "centered with equal gutters",
+      "rowSeparators": { "technicalGrid": "grid lines", "modernClean": "none" }
+    },
+    "icons": { "style": "minimal-outline", "strokeWidth": 1.5, "size": "20px", "verifyAccentToken": "accent/blue" },
+    "interactions": {
+      "transition": "175ms ease-in-out",
+      "hover": { "links": "underline + subtle color shift", "cards": "tint + slight lift (scale 1.01)" },
+      "focus": { "outline": "2px solid {theme.tokens.accent/blue}" },
+      "scroll": "smooth"
+    },
+    "components": {
+      "header": {
+        "variants": {
+          "technicalGrid": {
+            "layout": "top-bar",
+            "background": "transparent",
+            "navLinks": { "style": "inline", "spacing": "1.5rem", "hoverEffect": "underline" },
+            "icons": { "placement": "right" },
+            "search": { "type": "inline-compact", "shortcutHint": true }
+          },
+          "modernClean": {
+            "alignment": "center",
+            "navigationStyle": "inline",
+            "navLinks": { "spacing": "2rem", "hoverEffect": "underline" }
+          }
+        }
+      },
+      "hero": {
+        "title": { "style": "large-bold", "emojiAccent": true, "inlineIcons": true },
+        "subtitle": { "tone": "muted" },
+        "profile": {
+          "image": { "shape": "rounded-xl", "size": "medium", "border": "subtle" },
+          "avatarAlt": { "shape": "circle", "size": "large", "flagBadge": "corner overlap" }
+        },
+        "ctaButtons": {
+          "primary": { "style": "solid", "shape": "rounded-md" },
+          "secondary": { "style": "outline", "shape": "rounded-md" }
+        },
+        "layout": { "logoPlacement": "center top" }
+      },
+      "section": { "title": "bold, left-aligned", "divider": "subtle border under title" },
+      "profileInfo": {
+        "listStyle": "icon-label rows",
+        "spacing": "compact",
+        "background": "transparent",
+        "alignment": "left"
+      },
+      "timeline": {
+        "variant": "vertical",
+        "itemCard": {
+          "background": "transparent",
+          "border": "none",
+          "padding": "1.5rem",
+          "logoPlacement": "left",
+          "contentAlignment": "left",
+          "bullets": "circle"
+        }
+      },
+      "experienceTimeline": {
+        "variant": "stacked",
+        "cardStyle": { "background": "flat-dark", "border": "subtle" },
+        "tags": { "style": "pill", "background": "#27272a", "text": "#d4d4d8" }
+      },
+      "cards": {
+        "base": {
+          "background": "{theme.tokens.surface/cardAlt}",
+          "radius": "1rem",
+          "shadow": "sm",
+          "padding": "1.5rem",
+          "hoverEffect": "lift"
+        },
+        "flat": {
+          "background": "{theme.tokens.surface/card}",
+          "radius": "0.75rem",
+          "shadow": "none",
+          "padding": "1.5rem",
+          "hoverEffect": "tint"
+        }
+      },
+      "projectCard": {
+        "layout": { "technicalGrid": "vertical list", "modernClean": "media-top grid" },
+        "features": "emoji + text bullets",
+        "metadata": "muted small tags",
+        "techStackBadges": { "style": "pill", "background": "#2d3038", "text": "#9ca3af" },
+        "actions": { "style": "text-link", "iconSupport": true }
+      },
+      "blogCard": {
+        "layout": { "technicalGrid": "compact block", "modernClean": "horizontal" },
+        "meta": { "date": "muted", "readTime": "muted", "tags": "pill", "badge": "accent NEW" }
+      },
+      "stackSection": { "layout": "inline icon grid", "iconSize": "20-28px", "spacing": "1rem" },
+      "footer": {
+        "alignment": "center",
+        "style": "minimal",
+        "links": { "iconOnly": true, "spacing": "1rem" },
+        "textTone": "muted",
+        "background": "transparent"
+      }
+    }
+  },
+  "structure": {
+    "sections": [
+      "header",
+      "hero",
+      "profileInfo",
+      "about",
+      "stack",
+      "experience",
+      "workTimeline",
+      "educationTimeline",
+      "projects",
+      "featuredProjects",
+      "blog",
+      "recentPosts",
+      "footer"
+    ],
+    "hierarchy": {
+      "hero": "identity headline with avatar/logo and optional emoji accent",
+      "profileInfo": "compact metadata with icons",
+      "about": "intro narrative text",
+      "stack": "icon grid of technologies",
+      "experience": "stacked role cards with tags",
+      "workTimeline": "vertical chronological list",
+      "educationTimeline": "vertical chronological list",
+      "projects": "list or cards with feature bullets",
+      "featuredProjects": "grid of larger cards",
+      "blog": "cards with meta + badges",
+      "recentPosts": "stacked list with meta",
+      "footer": "minimal icon links"
+    }
+  },
+  "usage": {
+    "recommendedPreset": "technicalGrid or modernClean (choose per page)",
+    "accentStrategy": "Use blue for interactive states; reserve yellow for hero highlights or CTAs when using modernClean.",
+    "spacingDiscipline": "Never mix section spacing; keep 3.5rem vertical rhythm across sections.",
+    "gridRules": "Content spans 8–10 columns on desktop, full-bleed decorative rows may span all 12.",
+    "media": "Avatar supports circle or rounded-XL depending on preset."
+  }
+}
+

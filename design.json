@@ -1,0 +1,165 @@
+{
+  "designSystem": {
+    "theme": {
+      "mode": "dark",
+      "background": "#0d0f15",
+      "textPrimary": "#ffffff",
+      "textSecondary": "#9ca3af",
+      "accent": "#facc15",
+      "highlight": "#3b82f6",
+      "cardBackground": "#1a1c23",
+      "borderColor": "#2a2d35",
+      "hover": {
+        "background": "#2d3038",
+        "text": "#ffffff"
+      }
+    },
+    "typography": {
+      "fontFamily": "Inter, sans-serif",
+      "heading": {
+        "size": {
+          "xl": "2.5rem",
+          "lg": "1.5rem",
+          "md": "1.125rem"
+        },
+        "weight": "700",
+        "lineHeight": "120%"
+      },
+      "body": {
+        "size": {
+          "base": "1rem",
+          "sm": "0.875rem"
+        },
+        "weight": "400",
+        "lineHeight": "150%"
+      },
+      "style": {
+        "uppercase": false,
+        "tracking": "tight"
+      }
+    },
+    "layout": {
+      "maxWidth": "1200px",
+      "spacing": {
+        "section": "4rem",
+        "cardGap": "1.5rem",
+        "blockGap": "1rem"
+      },
+      "grid": {
+        "columns": 12,
+        "gutter": "1.5rem"
+      }
+    },
+    "components": {
+      "header": {
+        "alignment": "center",
+        "navigationStyle": "inline",
+        "navLinks": {
+          "spacing": "2rem",
+          "hoverEffect": "underline"
+        }
+      },
+      "hero": {
+        "titleStyle": "large-bold",
+        "emojiAccent": true,
+        "subtitleStyle": "muted",
+        "profileImage": {
+          "shape": "rounded-xl",
+          "size": "medium",
+          "border": "subtle"
+        },
+        "ctaButtons": {
+          "primary": {
+            "style": "solid",
+            "shape": "rounded-md"
+          },
+          "secondary": {
+            "style": "outline",
+            "shape": "rounded-md"
+          }
+        }
+      },
+      "timeline": {
+        "variant": "vertical",
+        "itemCard": {
+          "background": "transparent",
+          "border": "none",
+          "padding": "1.5rem",
+          "logoPlacement": "left",
+          "contentAlignment": "left",
+          "bullets": "circle"
+        }
+      },
+      "cards": {
+        "base": {
+          "background": "#1a1c23",
+          "borderRadius": "1rem",
+          "shadow": "sm",
+          "padding": "1.5rem"
+        },
+        "hoverEffect": "lift"
+      },
+      "projectCard": {
+        "mediaPlacement": "top",
+        "techStackBadges": {
+          "style": "pill",
+          "background": "#2d3038",
+          "text": "#9ca3af"
+        },
+        "actions": {
+          "style": "text-link",
+          "iconSupport": true
+        }
+      },
+      "blogPostCard": {
+        "layout": "horizontal",
+        "meta": {
+          "date": "muted",
+          "readTime": "muted",
+          "tags": "pill"
+        }
+      },
+      "footer": {
+        "alignment": "center",
+        "links": {
+          "iconOnly": true,
+          "spacing": "1rem"
+        },
+        "text": "muted"
+      }
+    },
+    "interactions": {
+      "transitions": "200ms ease-in-out",
+      "hover": {
+        "scale": 1.02,
+        "shadow": "md"
+      },
+      "focus": {
+        "outline": "2px solid #3b82f6"
+      }
+    },
+    "icons": {
+      "style": "minimal",
+      "strokeWidth": 1.5,
+      "size": "20px"
+    }
+  },
+  "structure": {
+    "sections": [
+      "header",
+      "hero",
+      "workTimeline",
+      "educationTimeline",
+      "featuredProjects",
+      "recentPosts",
+      "footer"
+    ],
+    "hierarchy": {
+      "hero": "prominent intro with photo + tagline",
+      "timeline": "vertical chronological list",
+      "featuredProjects": "grid of cards",
+      "recentPosts": "stacked list with meta"
+    }
+  }
+}
+
