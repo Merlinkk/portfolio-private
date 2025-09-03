@@ -10,7 +10,7 @@ export function Blog() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">Recent Posts</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">Recent Posts</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       
@@ -21,7 +21,7 @@ export function Blog() {
               <div className="flex flex-col md:flex-row md:items-start gap-4">
                 <div className="flex-1 space-y-3">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                    <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                       {post.title}
                     </h3>
                     {post.featured && (

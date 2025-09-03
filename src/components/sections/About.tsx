@@ -7,7 +7,7 @@ export function About() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">About</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">About</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       

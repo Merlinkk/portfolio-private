@@ -8,7 +8,7 @@ export function Experience() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">Experience</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">Experience</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       
@@ -21,7 +21,7 @@ export function Experience() {
               
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold">{exp.position}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">{exp.position}</h3>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                     <p className="text-primary font-medium">{exp.company}</p>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-muted-foreground">

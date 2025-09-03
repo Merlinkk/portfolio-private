@@ -11,22 +11,22 @@ export function Footer() {
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" asChild>
             <a href={social.linkedin.url} target="_blank" rel="noopener noreferrer">
-              <Linkedin className="w-4 h-4" />
+              <Linkedin className="w-4 h-4 text-foreground" />
             </a>
           </Button>
           <Button variant="ghost" size="icon" asChild>
             <a href={social.github.url} target="_blank" rel="noopener noreferrer">
-              <Github className="w-4 h-4" />
+              <Github className="w-4 h-4 text-foreground" />
             </a>
           </Button>
           <Button variant="ghost" size="icon" asChild>
             <a href={social.twitter.url} target="_blank" rel="noopener noreferrer">
-              <Twitter className="w-4 h-4" />
+              <Twitter className="w-4 h-4 text-foreground" />
             </a>
           </Button>
           <Button variant="ghost" size="icon" asChild>
             <a href={`mailto:${personal.email}`}>
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4 text-foreground" />
             </a>
           </Button>
         </div>

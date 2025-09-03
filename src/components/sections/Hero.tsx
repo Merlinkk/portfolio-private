@@ -3,6 +3,7 @@ import { portfolioData } from '@/data/portfolio';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPin, Phone, Mail, Globe, Github, Linkedin, Twitter } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Hero() {
   const { personal, social } = portfolioData;
@@ -29,7 +30,7 @@ export function Hero() {
       {/* Name and Title */}
       <div className="space-y-2">
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-4xl font-bold tracking-tight">{personal.name}</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-foreground">{personal.name}</h1>
           {personal.verified && (
             <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
               <svg className="w-4 h-4 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
@@ -39,7 +40,9 @@ export function Hero() {
           )}
         </div>
         <p className="text-xl text-muted-foreground">{personal.title}</p>
-        <p className="text-muted-foreground max-w-md">{personal.tagline}</p>
+        <p className="text-muted-foreground max-w-lg"
+         dangerouslySetInnerHTML={{ __html: personal.tagline.replace(/\n/g, "<br />") }}
+        />
       </div>
 
       {/* Contact Information */}
@@ -62,21 +65,22 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Social Links */}
+      {/* Social Links and Theme Toggle */}
       <div className="flex items-center gap-4">
+        <ThemeToggle />
         <Button variant="outline" size="icon" asChild>
           <a href={social.linkedin.url} target="_blank" rel="noopener noreferrer">
-            <Linkedin className="w-4 h-4" />
+            <Linkedin className="w-4 h-4 text-foreground" />
           </a>
         </Button>
         <Button variant="outline" size="icon" asChild>
           <a href={social.github.url} target="_blank" rel="noopener noreferrer">
-            <Github className="w-4 h-4" />
+            <Github className="w-4 h-4 text-foreground" />
           </a>
         </Button>
         <Button variant="outline" size="icon" asChild>
           <a href={social.twitter.url} target="_blank" rel="noopener noreferrer">
-            <Twitter className="w-4 h-4" />
+            <Twitter className="w-4 h-4 text-foreground" />
           </a>
         </Button>
         <Button variant="outline" size="sm" asChild>

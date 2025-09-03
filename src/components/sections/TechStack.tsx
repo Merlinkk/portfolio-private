@@ -7,7 +7,7 @@ export function TechStack() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">Tech Stack</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">Tech Stack</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       
@@ -18,7 +18,7 @@ export function TechStack() {
             className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
           >
             <span className="text-2xl">{tech.icon}</span>
-            <span className="text-sm font-medium text-center">{tech.name}</span>
+            <span className="text-sm font-medium text-center text-foreground">{tech.name}</span>
           </div>
         ))}
       </div>

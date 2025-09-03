@@ -2,7 +2,7 @@ export const portfolioData = {
   personal: {
     name: "Anshul Kashyap",
     title: "Full-Stack Developer",
-    tagline: "I build useful, human-centered products.",
+    tagline: "Anshul here 👋 \n CSE student • Fullstack Dev • Builder of things 🌐 \n I code with React, Next.js & Node, learn daily, and ship projects that matter. ⚡",
     location: "India",
     phone: "+91 7018-224-197", // TODO: add if you want it public
     email: "anshulkashyap2504@gmail.com",

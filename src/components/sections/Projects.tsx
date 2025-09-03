@@ -11,7 +11,7 @@ export function Projects() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">Featured Projects</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">Featured Projects</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       
@@ -31,7 +31,7 @@ export function Projects() {
             </CardHeader>
             <CardContent className="p-6 space-y-4">
               <div>
-                <h3 className="text-lg font-semibold mb-2">{project.title}</h3>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">{project.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {project.description}
                 </p>
