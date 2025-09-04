@@ -3,7 +3,6 @@ import { About } from '@/components/sections/About';
 import { TechStack } from '@/components/sections/TechStack';
 import { Experience } from '@/components/sections/Experience';
 import { Projects } from '@/components/sections/Projects';
-import { Blog } from '@/components/sections/Blog';
 import { Footer } from '@/components/sections/Footer';
 
 export default function Home() {

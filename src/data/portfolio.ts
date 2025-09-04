@@ -2,35 +2,35 @@ export const portfolioData = {
   personal: {
     name: "Anshul Kashyap",
     title: "Full-Stack Developer",
-    tagline: "Anshul here 👋 \n CSE student • Fullstack Dev • Builder of things 🌐 \n I code with React, Next.js & Node, learn daily, and ship projects that matter. ⚡",
+    tagline:
+      "Anshul here 👋 \n CSE student • Fullstack Dev • Builder of things 🌐 \n I code with React, Next.js & Node, learn daily, and ship projects that matter. ⚡",
     location: "India",
     phone: "+91 7018-224-197", // TODO: add if you want it public
     email: "anshulkashyap2504@gmail.com",
     website: "anshuklk.tech", // TODO: e.g. "anshulk.dev"
     github: "Merlinkk",
-    avatar:
-      "/profile.jpg",
+    avatar: "/profile.jpg",
     flag: "🇮🇳",
-    verified: true
+    verified: true,
   },
 
   social: {
     linkedin: {
       url: "", // TODO: add your LinkedIn URL
-      username: "" // TODO
+      username: "", // TODO
     },
     github: {
       url: "https://github.com/Merlinkk",
-      username: "Merlinkk"
+      username: "Merlinkk",
     },
     twitter: {
       url: "", // optional
-      username: ""
+      username: "",
     },
     dailyDev: {
       url: "", // optional
-      username: ""
-    }
+      username: "",
+    },
   },
 
   about: {
@@ -41,8 +41,8 @@ export const portfolioData = {
       "🧩 Strong problem-solving foundation (C++, Python)",
       "⚛️ Practical experience with React, Next.js, Tailwind",
       "🗄️ Worked with MongoDB, PostgreSQL/NeonDB",
-      "🛠️ Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)"
-    ]
+      "🛠️ Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)",
+    ],
   },
 
   experience: [
@@ -57,8 +57,8 @@ export const portfolioData = {
       technologies: ["React", "Node.js", "Express", "MongoDB", "Grafana"],
       achievements: [
         "Shipped internal tools used by platform stakeholders",
-        "Improved developer workflow and maintenance ergonomics"
-      ]
+        "Improved developer workflow and maintenance ergonomics",
+      ],
     },
     {
       id: 2,
@@ -71,9 +71,9 @@ export const portfolioData = {
       technologies: ["Next.js", "Tailwind CSS", "Supabase", "Resend"],
       achievements: [
         "NEST — Landing page for a PR agency (Next.js + Supabase + Resend)",
-        "Svaasthya — Landing page for a yoga studio (Next.js)"
-      ]
-    }
+        "Svaasthya — Landing page for a yoga studio (Next.js)",
+      ],
+    },
   ],
 
   education: [
@@ -84,8 +84,8 @@ export const portfolioData = {
       duration: "2023 — 2027",
       location: "Baddi, Himachal Pradesh, India",
       description:
-        "Kalvium UG Program in Computer Science (Software Product Engineering)."
-    }
+        "Kalvium UG Program in Computer Science (Software Product Engineering).",
+    },
   ],
 
   techStack: [
@@ -98,7 +98,7 @@ export const portfolioData = {
     { name: "Hono.js", icon: "🔥" },
     { name: "PostgreSQL / NeonDB", icon: "🐘" },
     { name: "MongoDB", icon: "🍃" },
-    { name: "Git & GitHub", icon: "📚" }
+    { name: "Git & GitHub", icon: "📚" },
   ],
 
   projects: [
@@ -107,18 +107,25 @@ export const portfolioData = {
       title: "Serflow",
       description:
         "Full-stack task management app with Google OAuth, Kanban board, real-time chat, JWT auth, and payments.",
-      technologies: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "Firebase"],
+      technologies: [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Razorpay",
+        "Firebase",
+      ],
       features: [
         "🔐 Google OAuth + JWT auth",
         "📦 Kanban board & real-time chat",
-        "💳 Razorpay payments, OTP email (Nodemailer)"
+        "💳 Razorpay payments, OTP email (Nodemailer)",
       ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=225&fit=crop",
     },
     {
       id: 2,
@@ -129,14 +136,14 @@ export const portfolioData = {
       features: [
         "🎙️ Meeting join + transcript",
         "❓ Q&A on conversation context",
-        "📝 Auto-summaries for channels"
+        "📝 Auto-summaries for channels",
       ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=225&fit=crop",
     },
     {
       id: 3,
@@ -147,14 +154,14 @@ export const portfolioData = {
       features: [
         "🗺️ Live incident map & updates",
         "🔔 Real-time alerts",
-        "🧠 AI-assisted analysis"
+        "🧠 AI-assisted analysis",
       ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=400&h=225&fit=crop",
     },
     {
       id: 4,
@@ -165,14 +172,14 @@ export const portfolioData = {
       features: [
         "📷 OCR to parse labels",
         "🧠 AI-driven explanations",
-        "🎯 Simple, accessible UI"
+        "🎯 Simple, accessible UI",
       ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=225&fit=crop",
     },
     {
       id: 5,
@@ -183,14 +190,14 @@ export const portfolioData = {
       features: [
         "✨ Fast, responsive landing page",
         "🔐 Supabase auth",
-        "📧 Resend transactional emails"
+        "📧 Resend transactional emails",
       ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop",
     },
     {
       id: 6,
@@ -198,13 +205,17 @@ export const portfolioData = {
       description:
         "Clean, responsive landing page to boost online presence for a yoga studio.",
       technologies: ["Next.js", "Tailwind CSS"],
-      features: ["📱 Mobile-first design", "⚡ Fast loads", "🧭 Clear conversion paths"],
+      features: [
+        "📱 Mobile-first design",
+        "⚡ Fast loads",
+        "🧭 Clear conversion paths",
+      ],
       links: {
         live: "", // TODO
-        github: "" // TODO
+        github: "", // TODO
       },
-      image:
-        "https://images.unsplash.com/photo-1554306274-f21986f9616b?w=400&h=225&fit=crop"
+      // image:
+      //   "https://images.unsplash.com/photo-1554306274-f21986f9616b?w=400&h=225&fit=crop",
     },
     {
       id: 7,
@@ -215,11 +226,11 @@ export const portfolioData = {
       features: ["🧭 Branching narratives", "🎮 Lightweight, no frameworks"],
       links: {
         live: "", // TODO
-        github: "https://github.com/Merlinkk/Eternias-labyrinth"
+        github: "https://github.com/Merlinkk/Eternias-labyrinth",
       },
-      image:
-        "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=225&fit=crop"
-    }
+      // image:
+      //   "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=225&fit=crop",
+    },
   ],
 
   blog: [
@@ -234,7 +245,7 @@ export const portfolioData = {
     //   slug: "serflow-realtime-architecture",
     //   featured: true
     // }
-  ]
+  ],
 } as const;
 
 export type PortfolioData = typeof portfolioData;
