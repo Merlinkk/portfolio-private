@@ -102,8 +102,99 @@ export const portfolioData = {
   ],
 
   projects: [
+    
     {
       id: 1,
+      title: "ChatMate (HackIndia Finalist)",
+      description:
+        "AI assistant that joins meetings, records transcripts, answers questions, and summarizes group/channel content.",
+      technologies: ["Next.js", "Node.js", "LLMs", "WebSockets"],
+      features: [
+        "🎙️ Meeting join + transcript",
+        "❓ Q&A on conversation context",
+        "📝 Auto-summaries for channels",
+      ],
+      links: {
+        live: "", // TODO
+        github: "", // TODO
+      },
+      // image:
+      //   "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=225&fit=crop",
+    },
+    {
+      id: 2,
+      title: "Sahayog (SIH 2024 Finalist)",
+      description:
+        "Real-time disaster management app with maps, alerts, scraping pipelines, and AI analysis.",
+      technologies: ["React", "Firebase", "Maps API", "WebSockets"],
+      features: [
+        "🗺️ Live incident map & updates",
+        "🔔 Real-time alerts",
+        "🧠 AI-assisted analysis",
+      ],
+      links: {
+        live: "", // TODO
+        github: "", // TODO
+      },
+      // image:
+      //   "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=400&h=225&fit=crop",
+    },
+    {
+      id: 3,
+      title: "Saral",
+      description:
+        "AI-powered nutrition label simplifier using OCR, LangChain, and a clean Tailwind UI.",
+      technologies: ["Next.js", "Tesseract OCR", "LangChain", "Tailwind CSS"],
+      features: [
+        "📷 OCR to parse labels",
+        "🧠 AI-driven explanations",
+        "🎯 Simple, accessible UI",
+      ],
+      links: {
+        live: "", // TODO
+        github: "", // TODO
+      },
+      // image:
+      //   "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=225&fit=crop",
+    },
+    {
+      id: 4,
+      title: "NEST (PR Agency Landing)",
+      description:
+        "Marketing site for a PR agency with auth and transactional emails.",
+      technologies: ["Next.js", "Supabase", "Resend", "Tailwind CSS"],
+      features: [
+        "✨ Fast, responsive landing page",
+        "🔐 Supabase auth",
+        "📧 Resend transactional emails",
+      ],
+      links: {
+        live: "", // TODO
+        github: "", // TODO
+      },
+      // image:
+      //   "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop",
+    },
+    {
+      id: 5,
+      title: "Svaasthya (Yoga Studio Landing)",
+      description:
+        "Clean, responsive landing page to boost online presence for a yoga studio.",
+      technologies: ["Next.js", "Tailwind CSS"],
+      features: [
+        "📱 Mobile-first design",
+        "⚡ Fast loads",
+        "🧭 Clear conversion paths",
+      ],
+      links: {
+        live: "", // TODO
+        github: "", // TODO
+      },
+      // image:
+      //   "https://images.unsplash.com/photo-1554306274-f21986f9616b?w=400&h=225&fit=crop",
+    },
+    {
+      id: 6,
       title: "Serflow",
       description:
         "Full-stack task management app with Google OAuth, Kanban board, real-time chat, JWT auth, and payments.",
@@ -126,96 +217,6 @@ export const portfolioData = {
       },
       // image:
       //   "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=225&fit=crop",
-    },
-    {
-      id: 2,
-      title: "ChatMate (HackIndia Finalist)",
-      description:
-        "AI assistant that joins meetings, records transcripts, answers questions, and summarizes group/channel content.",
-      technologies: ["Next.js", "Node.js", "LLMs", "WebSockets"],
-      features: [
-        "🎙️ Meeting join + transcript",
-        "❓ Q&A on conversation context",
-        "📝 Auto-summaries for channels",
-      ],
-      links: {
-        live: "", // TODO
-        github: "", // TODO
-      },
-      // image:
-      //   "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=225&fit=crop",
-    },
-    {
-      id: 3,
-      title: "Sahayog (SIH 2024 Finalist)",
-      description:
-        "Real-time disaster management app with maps, alerts, scraping pipelines, and AI analysis.",
-      technologies: ["React", "Firebase", "Maps API", "WebSockets"],
-      features: [
-        "🗺️ Live incident map & updates",
-        "🔔 Real-time alerts",
-        "🧠 AI-assisted analysis",
-      ],
-      links: {
-        live: "", // TODO
-        github: "", // TODO
-      },
-      // image:
-      //   "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=400&h=225&fit=crop",
-    },
-    {
-      id: 4,
-      title: "Saral",
-      description:
-        "AI-powered nutrition label simplifier using OCR, LangChain, and a clean Tailwind UI.",
-      technologies: ["Next.js", "Tesseract OCR", "LangChain", "Tailwind CSS"],
-      features: [
-        "📷 OCR to parse labels",
-        "🧠 AI-driven explanations",
-        "🎯 Simple, accessible UI",
-      ],
-      links: {
-        live: "", // TODO
-        github: "", // TODO
-      },
-      // image:
-      //   "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=225&fit=crop",
-    },
-    {
-      id: 5,
-      title: "NEST (PR Agency Landing)",
-      description:
-        "Marketing site for a PR agency with auth and transactional emails.",
-      technologies: ["Next.js", "Supabase", "Resend", "Tailwind CSS"],
-      features: [
-        "✨ Fast, responsive landing page",
-        "🔐 Supabase auth",
-        "📧 Resend transactional emails",
-      ],
-      links: {
-        live: "", // TODO
-        github: "", // TODO
-      },
-      // image:
-      //   "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=225&fit=crop",
-    },
-    {
-      id: 6,
-      title: "Svaasthya (Yoga Studio Landing)",
-      description:
-        "Clean, responsive landing page to boost online presence for a yoga studio.",
-      technologies: ["Next.js", "Tailwind CSS"],
-      features: [
-        "📱 Mobile-first design",
-        "⚡ Fast loads",
-        "🧭 Clear conversion paths",
-      ],
-      links: {
-        live: "", // TODO
-        github: "", // TODO
-      },
-      // image:
-      //   "https://images.unsplash.com/photo-1554306274-f21986f9616b?w=400&h=225&fit=crop",
     },
     {
       id: 7,
