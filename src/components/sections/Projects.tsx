@@ -64,9 +64,24 @@ export function Projects() {
               className='group flex max-w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative h-full'
             >
               {/* Project Card Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${project.bgColor || 'from-blue-500/10 to-purple-500/10'} opacity-50 group-hover:opacity-80 transition-all duration-500 ease-in-out`}></div>
+              <div className={`absolute inset-0 bg-gradient-to-br ${project.bgColor || 'from-blue-500/10 to-purple-500/10'} opacity-60 group-hover:opacity-90 transition-all duration-500 ease-in-out`}></div>
               
-              {/* Project Image */}
+              {/* Project Status and Role Badges */}
+              <div className='flex justify-between items-center px-5 pt-5 pb-2'>
+                {/* <Badge variant="secondary" className="bg-white/90 dark:bg-black/70 text-xs font-medium">
+                  {project.role || 'Developer'}
+                </Badge> */}
+                {/* {project.status && (
+                  <Badge 
+                    variant="outline" 
+                    className={`text-xs font-medium ${project.status === 'Completed' ? 'bg-green-500/20 text-green-700 dark:text-green-400 border-green-500/30' : 'bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-500/30'}`}
+                  >
+                    {project.status}
+                  </Badge>
+                )} */}
+              </div>
+              
+              {/* Commented out Project Image 
               <div className='relative h-48 w-full overflow-hidden'>
                 <MorphingDialogImage
                   src={project.image || `/projects/project-${project.id}.jpg`}
@@ -74,23 +89,11 @@ export function Projects() {
                   className='h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-110'
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center">
-                  <Badge variant="secondary" className="bg-white/90 dark:bg-black/70 text-xs font-medium">
-                    {project.role || 'Developer'}
-                  </Badge>
-                  {project.status && (
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs font-medium ${project.status === 'Completed' ? 'bg-green-500/20 text-green-700 dark:text-green-400 border-green-500/30' : 'bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-500/30'}`}
-                    >
-                      {project.status}
-                    </Badge>
-                  )}
-                </div>
               </div>
+              */}
               
-              <div className='flex grow flex-col justify-between p-5 relative z-10'>
-                <div className="space-y-3">
+              <div className='flex grow flex-col justify-between px-5 pb-5 relative z-10'>
+                <div className="space-y-4 mt-2">
                   <MorphingDialogTitle className='text-xl font-bold text-zinc-950 dark:text-zinc-50 group-hover:text-primary transition-colors duration-300 group-hover:translate-x-0.5 transform'>
                     {project.title}
                   </MorphingDialogTitle>
@@ -100,7 +103,7 @@ export function Projects() {
                   </MorphingDialogSubtitle>
                 </div>
                 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-5 flex flex-wrap gap-1.5">
                   {project.technologies.slice(0, 3).map((tech) => (
                     <Badge 
                       key={tech} 
@@ -141,12 +144,13 @@ export function Projects() {
                   alt={`${project.title} project screenshot`}
                   className='h-64 w-full object-cover'
                 /> */}
-                <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-black/30 to-transparent"></div>
+                {/* Commented out image overlay gradient */}
+                {/* <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-black/30 to-transparent"></div> */}
                 
-                <div className='flex-1 overflow-y-auto p-8'>
+                <div className='flex-1 overflow-y-auto p-8 pt-6'>
                   <div className="space-y-6">
                     <div>
-                      <MorphingDialogTitle className='text-3xl font-bold text-zinc-950 dark:text-zinc-50'>
+                      <MorphingDialogTitle className='text-3xl font-bold text-zinc-950 dark:text-zinc-50 mb-3'>
                         {project.title}
                       </MorphingDialogTitle>
                       <MorphingDialogSubtitle className='text-lg text-zinc-700 dark:text-zinc-300 mt-2'>
