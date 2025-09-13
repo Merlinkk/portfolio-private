@@ -18,7 +18,7 @@ export function Hero() {
   const { personal, social } = portfolioData;
 
   return (
-    <section className="relative flex flex-col items-center text-center space-y-8 py-8">
+    <section className="relative flex flex-col items-center text-center space-y-8 py-8 mt-10">
       {/* Profile Image with Flag Badge */}
       <div className="relative">
         <GlowEffect
