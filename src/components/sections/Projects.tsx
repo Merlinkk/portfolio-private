@@ -43,7 +43,7 @@ export function Projects() {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4 text-foreground">Featured Projects</h2>
+        <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-foreground">Featured Projects</h2>
         <div className="w-full h-px bg-border mb-6"></div>
       </div>
       
