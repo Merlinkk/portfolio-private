@@ -11,7 +11,6 @@ import {
   Linkedin,
   Twitter,
 } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { GlowEffect } from "../ui/glow-effect";
 
 export function Hero() {
@@ -90,9 +89,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Social Links and Theme Toggle */}
+      {/* Social Links */}
       <div className="flex items-center gap-4">
-        <ThemeToggle />
         <Button variant="outline" size="icon" asChild>
           <a
             href={social.linkedin.url}

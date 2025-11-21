@@ -2,14 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, FolderCode, FileText, BookOpen, Sun, Moon } from 'lucide-react';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { useTheme } from '@/components/theme-provider';
+import { Home, FolderCode, FileText, BookOpen } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
   const isMobile = useIsMobile();
 
   const navItems = [
@@ -43,18 +40,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            {/* Theme toggle for mobile */}
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="flex items-center justify-center p-2 rounded-lg transition-all duration-200 text-foreground/70 hover:text-foreground"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-5 w-5" strokeWidth={2} />
-              ) : (
-                <Moon className="h-5 w-5" strokeWidth={2} />
-              )}
-            </button>
           </div>
         </div>
       </nav>
@@ -86,9 +71,6 @@ export function Navbar() {
                 );
               })}
             </div>
-
-            {/* Theme toggle */}
-            <ThemeToggle />
           </div>
         </div>
       </div>

@@ -16,16 +16,16 @@ export const portfolioData = {
 
   social: {
     linkedin: {
-      url: "", // TODO: add your LinkedIn URL
-      username: "", // TODO
+      url: "https://www.linkedin.com/in/anshulkdev",
+      username: "anshulkdev",
     },
     github: {
       url: "https://github.com/Merlinkk",
       username: "Merlinkk",
     },
     twitter: {
-      url: "", // optional
-      username: "",
+      url: "https://x.com/Anshulkpdev",
+      username: "Anshulkpdev",
     },
     dailyDev: {
       url: "", // optional
