@@ -98,6 +98,7 @@ function MorphingDialogTrigger({
   triggerRef,
 }: MorphingDialogTriggerProps) {
   const { setIsOpen, isOpen, uniqueId } = useMorphingDialog();
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const handleClick = useCallback(() => {
     setIsOpen(!isOpen);
@@ -113,11 +114,18 @@ function MorphingDialogTrigger({
     [isOpen, setIsOpen]
   );
 
+  // Track when dialog opens/closes to manage z-index during animation
+  useEffect(() => {
+    if (isOpen) {
+      setIsAnimating(true);
+    }
+  }, [isOpen]);
+
   return (
     <motion.button
       ref={triggerRef}
       layoutId={`dialog-${uniqueId}`}
-      className={cn('relative cursor-pointer', className)}
+      className={cn('relative cursor-pointer', (isOpen || isAnimating) && 'z-[100]', className)}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       style={style}
@@ -125,6 +133,11 @@ function MorphingDialogTrigger({
       aria-expanded={isOpen}
       aria-controls={`motion-ui-morphing-dialog-content-${uniqueId}`}
       aria-label={`Open dialog ${uniqueId}`}
+      onLayoutAnimationComplete={() => {
+        if (!isOpen) {
+          setIsAnimating(false);
+        }
+      }}
     >
       {children}
     </motion.button>
@@ -242,12 +255,12 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className='fixed inset-0 h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40'
+            className='fixed inset-0 z-[90] h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
-          <div className='fixed inset-0 z-50 flex items-center justify-center'>
+          <div className='fixed inset-0 z-[100] flex items-center justify-center'>
             {children}
           </div>
         </>

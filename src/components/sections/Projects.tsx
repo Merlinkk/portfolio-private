@@ -137,7 +137,7 @@ export function Projects() {
                 style={{
                   borderRadius: '24px',
                 }}
-                className='pointer-events-auto relative flex h-auto w-full max-h-[90vh] flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[700px]'
+                className='pointer-events-auto relative z-50 flex h-auto w-full max-h-[90vh] flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[700px]'
               >
                 {/* <MorphingDialogImage
                   src={project.image || `/projects/project-${project.id}.jpg`}
@@ -163,7 +163,7 @@ export function Projects() {
                       variants={{
                         initial: { opacity: 0, scale: 0.95, y: 10 },
                         animate: { opacity: 1, scale: 1, y: 0 },
-                        exit: { opacity: 0, scale: 0.95, y: 10 },
+                        exit: { opacity: 1, scale: 1, y: 0 },
                       }}
                     >
                       <div className="space-y-6">
