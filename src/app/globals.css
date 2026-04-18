@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/* ── JetBrains Mono — all weights ── */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/webfonts/JetBrainsMono-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-bg-primary: #0A0A0A;
+  --color-bg-secondary: #111111;
+  --color-bg-tertiary: #1A1A1A;
+  --color-text-primary: #FAFAFA;
+  --color-text-muted: #A1A1AA;
+  --color-text-dark: #52525B;
+  --color-border: #262626;
+  --color-accent:       #FF69B4;  /* hot pink — brand mark, cursor */
+  --color-accent-soft:  #FFB8DB;  /* light pink — terminal prompts, muted accents */
+  --color-accent-alt:   #FF2E96;  /* vivid pink — interactive feedback */
+  --color-accent-dim:   rgba(255, 46, 150, 0.10);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ── Font weight utilities ── */
+.font-mono-thin  { font-weight: 100; }
+.font-mono-xlight { font-weight: 200; }
+.font-mono-light { font-weight: 300; }
+.font-mono-reg   { font-weight: 400; }
+.font-mono-med   { font-weight: 500; }
+.font-mono-sbold { font-weight: 600; }
+.font-mono-bold  { font-weight: 700; }
+.font-mono-xbold { font-weight: 800; }
+
+/* ── Tech tag — visible, not buried ── */
+.tech-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.625rem;
+  border-width: 1px;
+  border-style: solid;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+/* ── Section label — thin and airy ── */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 100;
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ── Terminal command — bold punch ── */
+.terminal-cmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ── Base Reset ── */
+* {
+  cursor: default;
+}
+
+a, button, [role='button'], input, select, textarea, label {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-ligatures: contextual;
+  font-feature-settings: 'calt' 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Noise Texture Overlay (drifts slowly) ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url('/noise.svg');
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  animation: noise-drift 20s linear infinite;
+}
+
+@keyframes noise-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 256px 256px; }
+}
+
+/* ── Blinking Cursor ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Marquee ── */
+
+/* ── Marquee ── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-dark);
+}
+
+/* ── Float animation (ambient) ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
