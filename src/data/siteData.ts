@@ -19,7 +19,7 @@ export const siteConfig = {
 
 export const metadata = {
   role: 'FULL_STACK_ENGINEER',
-  currentStatus: 'LOWES_INTERN',
+  currentStatus: 'OPTMYZR_INTERN',
   buildStack: 'NEXT_NODE_POSTGRES',
 };
 
@@ -53,10 +53,10 @@ export const skills = {
 
 export const timeline = [
   {
-    year: '2024',
-    entry: "Lowe's India — Software Engineering Intern",
+    year: '2026',
+    entry: 'Optmyzr — Software Engineering Intern',
     description:
-      'Extended Electron DevTools with internal debugging extensions and device management utilities. Contributed to TachyonX team on end-to-end testing using WebdriverIO.',
+      'Currently an Engineering Intern at Optmyzr, building internal tooling and platform features.',
   },
   {
     year: '2025',
@@ -77,6 +77,12 @@ export const timeline = [
       'Built "Sahayog", a real-time disaster response and information management platform.',
   },
   {
+    year: '2024',
+    entry: "Lowe's India — Software Engineering Intern",
+    description:
+      'Extended Electron DevTools with internal debugging extensions and device management utilities. Contributed to TachyonX team on end-to-end testing using WebdriverIO.',
+  },
+  {
     year: '2023',
     entry: 'Chitkara University — B.E. Computer Science, enrolled',
     description:
@@ -86,8 +92,8 @@ export const timeline = [
 
 export const aboutBio = [
   "I'm Anshul. I build full-stack systems and engineer robust platforms from the ground up.",
-  "Currently a Software Engineering Intern at <strong>Lowe's India</strong>, developing device platform utilities and end-to-end testing frameworks with React, Spring Boot, and Docker.",
-  'Previously delivering freelance full-stack solutions across SaaS and fitness domains. Pursuing B.E. in Computer Science at <strong>Chitkara University</strong> (Kalvium UG Program).',
+  "Currently an Engineering Intern at <strong>Optmyzr</strong>, building internal tooling and platform features.",
+  "Previously interned at <strong>Lowe's India</strong>, developing Electron DevTools extensions and end-to-end testing frameworks with React, Spring Boot, and Docker. Pursuing B.E. in Computer Science at <strong>Chitkara University</strong> (Kalvium UG Program).",
 ];
 
 export interface Project {

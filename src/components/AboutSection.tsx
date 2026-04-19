@@ -11,11 +11,7 @@ const skills = {
 };
 
 const timeline = [
-  {
-    year: '2024',
-    dash: '—',
-    entry: "Lowe's India — Software Engineering Intern",
-  },
+  { year: '2026', dash: '—', entry: 'Optmyzr — Software Engineering Intern' },
   {
     year: '2025',
     dash: '—',
@@ -30,6 +26,11 @@ const timeline = [
     year: '2024',
     dash: '—',
     entry: 'Smart India Hackathon — National Finalist (NDRF Track)',
+  },
+  {
+    year: '2024',
+    dash: '—',
+    entry: "Lowe's India — Software Engineering Intern",
   },
   {
     year: '2023',
@@ -93,16 +94,18 @@ export default function AboutSection() {
           platforms from the ground up.
         </p>
         <p>
-          Currently a Software Engineering Intern at{' '}
+          Currently an Engineering Intern at{' '}
+          <span className='text-text-primary font-medium'>Optmyzr</span>,
+          building internal tooling and platform features.
+        </p>
+        <p>
+          Previously interned at{' '}
           <span className='text-text-primary font-medium'>
             Lowe&apos;s India
           </span>
-          , developing device platform utilities and end-to-end testing
-          frameworks with React, Spring Boot, and Docker.
-        </p>
-        <p>
-          Previously delivering freelance full-stack solutions across SaaS and
-          fitness domains. Pursuing B.E. in Computer Science at{' '}
+          , developing Electron DevTools extensions and end-to-end testing
+          frameworks with React, Spring Boot, and Docker. Pursuing B.E. in
+          Computer Science at{' '}
           <span className='text-text-primary font-medium'>
             Chitkara University
           </span>{' '}
