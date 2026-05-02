@@ -7,9 +7,9 @@ export const siteConfig = {
   fullName: 'ANSHUL KASHYAP',
   brandingDot: 'ANSHUL.',
   tagline: 'Engineer by trade. Problem solver by obsession.',
-  version: 'V1.0',
+  version: 'V2.6',
   year: '2026',
-  status: 'AVAILABLE_FOR_WORK',
+  status: 'EMPLOYED (AVAILABLE FOR WORK)',
   email: 'anshulkp.dev@gmail.com',
   phone: '+91 9870890216',
   location: 'Himachal Pradesh, India',
@@ -92,7 +92,7 @@ export const timeline = [
 
 export const aboutBio = [
   "I'm Anshul. I build full-stack systems and engineer robust platforms from the ground up.",
-  "Currently an Engineering Intern at <strong>Optmyzr</strong>, building internal tooling and platform features.",
+  'Currently an Engineering Intern at <strong>Optmyzr</strong>, building internal tooling and platform features.',
   "Previously interned at <strong>Lowe's India</strong>, developing Electron DevTools extensions and end-to-end testing frameworks with React, Spring Boot, and Docker. Pursuing B.E. in Computer Science at <strong>Chitkara University</strong> (Kalvium UG Program).",
 ];
 

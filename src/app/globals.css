@@ -129,6 +129,7 @@ a, button, [role='button'], input, select, textarea, label {
 
 html {
   scroll-behavior: smooth;
+  font-size: 110%;
 }
 
 body {
