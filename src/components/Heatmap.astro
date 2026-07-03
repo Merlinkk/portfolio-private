@@ -1,0 +1,21 @@
+---
+// Contribution heatmap, rendered at build time with a seeded PRNG so the
+// pattern is stable between builds. Swap for real commit data later.
+const WEEKS = 26;
+let seed = 42;
+const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
+const LEVELS = [0.09, 0.28, 0.5, 0.75, 1];
+
+const cells = Array.from({ length: WEEKS * 7 }, () => {
+  const r = rand();
+  const level = r < 0.18 ? 0 : r < 0.45 ? 1 : r < 0.72 ? 2 : r < 0.9 ? 3 : 4;
+  return LEVELS[level];
+});
+---
+
+<div class="heatmap-wrap">
+  <div class="heatmap" aria-label="Contribution heatmap, decorative">
+    {cells.map((opacity) => <i style={`opacity:${opacity}`}></i>)}
+  </div>
+</div>
+<p class="heat-caption">(yes, i commit on weekends. sample data for now)</p>

@@ -1,0 +1,50 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { backlinksFor } from '../../lib/garden';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+
+const backlinkSlugs = backlinksFor(note.id);
+const backlinks = (
+  await Promise.all(backlinkSlugs.map((slug) => getEntry('notes', slug)))
+).filter((entry) => entry !== undefined);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase();
+---
+
+<Base title={`${note.data.title} — notes — anshul`} description={note.data.summary}>
+  <div class="col">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow"><a href="/notes/" style="color:inherit;text-decoration:none">~/notes</a> <span class="dot-sep">·</span> garden</p>
+        <h1 class="article-title">{note.data.title}</h1>
+        <div class="article-meta">
+          <span>tended {fmt(note.data.tended)}</span>
+        </div>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="backlinks">
+        <p class="backlinks-label">linked from</p>
+        {backlinks.length > 0 ? (
+          <ul>
+            {backlinks.map((b) => (
+              <li><a class="wikilink" href={`/notes/${b.id}/`}>[[{b.id}]]</a></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="backlinks-empty">nothing links here yet. the garden grows slowly.</p>
+        )}
+      </aside>
+    </article>
+  </div>
+</Base>

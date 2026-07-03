@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="colophon — anshul" description="how this site is made.">
+  <div class="col">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">~/colophon</p>
+        <h1 class="article-title">colophon</h1>
+      </header>
+      <div class="prose">
+        <p>
+          this site is built with <a href="https://astro.build">Astro</a> and served as plain html —
+          almost nothing runs in your browser except the game-of-life widget, the skin switcher,
+          and the <span class="kbd">ctrl k</span> palette.
+        </p>
+        <ul>
+          <li><strong>type</strong> — Hanken Grotesk for reading, JetBrains Mono for the machinery.</li>
+          <li><strong>skins</strong> — "lab notebook" (warm orange on layered near-black) and "catppuccin garden" (mocha + mauve). one skeleton, two coats of paint.</li>
+          <li><strong>garden</strong> — notes link with wikilinks; backlinks are computed at build time. nothing is hydrated.</li>
+          <li><strong>tooling</strong> — bun, neovim (btw), and an unreasonable number of screenshots.</li>
+        </ul>
+        <p>
+          design owes a debt to the small-web corners of the internet: 88×31 badges, webrings,
+          and personal sites that feel like someone actually lives there.
+        </p>
+      </div>
+    </article>
+  </div>
+</Base>

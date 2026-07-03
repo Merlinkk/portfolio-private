@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { backlinkCount } from '../../lib/garden';
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.tended.valueOf() - a.data.tended.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toLowerCase();
+---
+
+<Base title="notes/ — anshul" description="a digital garden: rough notes that link to each other.">
+  <div class="col">
+    <section class="article-head">
+      <p class="eyebrow">~/notes <span class="dot-sep">·</span> {notes.length} notes</p>
+      <h1 class="article-title">notes/ <span style="color:var(--muted);font-weight:400">— the garden</span></h1>
+      <p class="garden-note-intro">
+        rougher than the blog, tended irregularly. notes link to each other with
+        <span class="wikilink">[[wikilinks]]</span>; backlinks are computed at build time.
+      </p>
+    </section>
+
+    <section style="padding-top: 8px">
+      <div class="notes">
+        {notes.map((note) => (
+          <a class="note" href={`/notes/${note.id}/`}>
+            <span class="note-title">{note.data.title}</span>
+            <span class="note-body">{note.data.summary}</span>
+            <span class="note-meta">
+              <b>{backlinkCount(note.id)} backlink{backlinkCount(note.id) === 1 ? '' : 's'}</b> · tended {fmt(note.data.tended)}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

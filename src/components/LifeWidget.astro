@@ -1,0 +1,54 @@
+---
+// Conway's Game of Life, 26×26, drawn in the active skin's accent color.
+---
+
+<canvas class="life-widget" data-life width="26" height="26" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-life]');
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    const N = 26;
+    let grid = Array.from({ length: N * N }, () => (Math.random() < 0.22 ? 1 : 0));
+
+    const accent = () =>
+      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+
+    function draw() {
+      ctx.clearRect(0, 0, N, N);
+      ctx.fillStyle = accent();
+      for (let i = 0; i < N * N; i++) {
+        if (grid[i]) ctx.fillRect(i % N, Math.floor(i / N), 1, 1);
+      }
+    }
+
+    function step() {
+      const next = new Array(N * N).fill(0);
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          let alive = 0;
+          for (let dy = -1; dy <= 1; dy++)
+            for (let dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              alive += grid[((y + dy + N) % N) * N + ((x + dx + N) % N)]!;
+            }
+          const i = y * N + x;
+          next[i] = grid[i] ? (alive === 2 || alive === 3 ? 1 : 0) : alive === 3 ? 1 : 0;
+        }
+      }
+      // keep it alive: sprinkle a cell when population gets low
+      if (next.reduce((a, b) => a + b, 0) < N) next[Math.floor(Math.random() * N * N)] = 1;
+      grid = next;
+      draw();
+    }
+
+    draw();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(step, 450);
+    }
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-skin'],
+    });
+  }
+</script>
