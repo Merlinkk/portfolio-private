@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+  mark?: string;
+}
+
+const { class: className = '', mark = '◈' } = Astro.props;
+---
+
+<span class={className} aria-hidden="true">{mark}</span>

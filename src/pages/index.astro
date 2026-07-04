@@ -3,6 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LifeWidget from '../components/LifeWidget.astro';
 import Heatmap from '../components/Heatmap.astro';
+import Cloud from '../components/decor/Cloud.astro';
+import InkWash from '../components/decor/InkWash.astro';
+import Petal from '../components/decor/Petal.astro';
+import SakuraBranch from '../components/decor/SakuraBranch.astro';
+import Stamp from '../components/decor/Stamp.astro';
+import Torii from '../components/decor/Torii.astro';
 import { projects } from '../data/projects';
 import { backlinkCount } from '../lib/garden';
 
@@ -35,8 +41,22 @@ const fmt = (d: Date) =>
 
 <Base title="anshul — makes things">
   <div class="hero">
+    <div class="hero-decor" aria-hidden="true">
+      <InkWash class="decor decor-wash" />
+      <Cloud class="decor decor-cloud" />
+      <SakuraBranch class="decor decor-branch" />
+      <Torii class="decor decor-torii" />
+      <Petal class="decor decor-petal petal-a" />
+      <Petal class="decor decor-petal petal-b" />
+      <Petal class="decor decor-petal petal-c" />
+      <Stamp class="decor-stamp stamp-a" mark="◈" />
+      <Stamp class="decor-stamp stamp-b" mark="┼" />
+    </div>
     <div class="col">
       <LifeWidget />
+      <div class="life-widget-mirror">
+        <LifeWidget />
+      </div>
       <p class="eyebrow">anshul kashyap <span class="dot-sep">·</span> full-stack dev <span class="dot-sep">·</span> india</p>
       <h1>
         <span class="name">hey, i'm anshul.</span><br />

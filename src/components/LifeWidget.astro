@@ -5,8 +5,10 @@
 <canvas class="life-widget" data-life width="26" height="26" aria-hidden="true"></canvas>
 
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-life]');
-  if (canvas) {
+  document.querySelectorAll<HTMLCanvasElement>('[data-life]').forEach((canvas) => {
+    if (canvas.dataset.lifeReady === 'true') return;
+    canvas.dataset.lifeReady = 'true';
+
     const ctx = canvas.getContext('2d')!;
     const N = 26;
     let grid = Array.from({ length: N * N }, () => (Math.random() < 0.22 ? 1 : 0));
@@ -50,5 +52,5 @@
       attributes: true,
       attributeFilter: ['data-skin', 'data-mode'],
     });
-  }
+  });
 </script>

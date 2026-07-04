@@ -50,14 +50,18 @@ const paletteItems = [
   </head>
   <body>
     <div class="switcher" role="group" aria-label="Design skin and theme">
-      <span>skin:</span>
-      <button data-skin-btn="lab" aria-pressed="true">lab notebook</button>
-      <button data-skin-btn="garden" aria-pressed="false">catppuccin garden</button>
-      <span class="divider" aria-hidden="true"></span>
-      <button class="mode-toggle" data-mode-toggle aria-label="Toggle light/dark mode" title="light/dark">
+      <button class="mode-toggle tip" data-mode-toggle data-tip="toggle theme" aria-label="Toggle light/dark mode">
         <Icon name="sun" size={15} />
         <Icon name="moon" size={14} />
       </button>
+      <div class="skin-menu" role="group" aria-label="Choose design skin">
+        <button class="skin-option tip" data-skin-btn="lab" data-tip="lab notebook" aria-label="Use lab notebook skin" aria-pressed="true">
+          <span class="skin-swatch skin-swatch-lab" aria-hidden="true"></span>
+        </button>
+        <button class="skin-option tip" data-skin-btn="garden" data-tip="catppuccin garden" aria-label="Use catppuccin garden skin" aria-pressed="false">
+          <span class="skin-swatch skin-swatch-garden" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
 
     <div class="shell">

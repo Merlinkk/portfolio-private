@@ -1,0 +1,20 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 30 30"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <path
+    d="M15 5C20 5 24 9 24 14C24 20 18 25 15 22C12 25 6 20 6 14C6 9 10 5 15 5Z"
+    fill="currentColor"
+  />
+</svg>

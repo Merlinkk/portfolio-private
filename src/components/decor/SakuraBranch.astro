@@ -1,0 +1,54 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 360 180"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <g class="branch" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 36C275 48 239 68 196 96C155 122 111 135 36 134" stroke-width="12" />
+    <path d="M218 83C205 54 186 37 157 25" stroke-width="7" />
+    <path d="M178 106C160 86 137 73 105 66" stroke-width="6" />
+    <path d="M257 60C252 39 238 24 216 16" stroke-width="6" />
+    <path d="M120 128C107 109 92 99 69 94" stroke-width="5" />
+  </g>
+
+  <g class="blossoms" fill="currentColor">
+    <g transform="translate(154 22)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(190 48) scale(.86)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(219 17) scale(.74)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(255 49) scale(.78)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(286 52) scale(.7)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(106 64) scale(.72)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+    <g transform="translate(74 95) scale(.62)">
+      <circle cx="0" cy="-7" r="4" /><circle cx="7" cy="0" r="4" /><circle cx="0" cy="7" r="4" /><circle cx="-7" cy="0" r="4" /><circle cx="0" cy="0" r="2.5" />
+    </g>
+  </g>
+
+  <g class="petals" fill="currentColor" opacity=".8">
+    <path d="M262 106C268 102 275 105 276 112C270 116 264 114 262 106Z" />
+    <path d="M306 96C311 93 317 96 318 102C313 105 308 103 306 96Z" />
+    <path d="M222 132C227 129 233 132 234 138C229 141 224 139 222 132Z" />
+    <path d="M139 96C144 93 150 96 151 102C146 105 141 103 139 96Z" />
+  </g>
+</svg>
