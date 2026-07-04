@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
+import Icon from '../components/Icon.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "anshul's corner of the internet — systems, notes, and handmade web things." } = Astro.props;
+const { title, description = "anshul kashyap — full-stack developer. react, next.js, node; notes, projects, and handmade web things." } = Astro.props;
 
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -42,15 +43,21 @@ const paletteItems = [
     <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
-      // Runs before paint so the chosen skin never flashes.
+      // Runs before paint so the chosen skin/mode never flashes.
       document.documentElement.dataset.skin = localStorage.getItem('skin') || 'lab';
+      document.documentElement.dataset.mode = localStorage.getItem('mode') || 'dark';
     </script>
   </head>
   <body>
-    <div class="switcher" role="group" aria-label="Design skin">
+    <div class="switcher" role="group" aria-label="Design skin and theme">
       <span>skin:</span>
       <button data-skin-btn="lab" aria-pressed="true">lab notebook</button>
       <button data-skin-btn="garden" aria-pressed="false">catppuccin garden</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="mode-toggle" data-mode-toggle aria-label="Toggle light/dark mode" title="light/dark">
+        <Icon name="sun" size={15} />
+        <Icon name="moon" size={14} />
+      </button>
     </div>
 
     <div class="shell">
@@ -64,34 +71,39 @@ const paletteItems = [
             </div>
           </a>
         </div>
-        <button class="search" data-palette-open>
-          <span>search…</span>
+        <button class="search has-icon" data-palette-open>
+          <span style="display:inline-flex;align-items:center;gap:7px"><Icon name="search" size={13} /> search…</span>
           <span class="kbd">ctrl k</span>
         </button>
         <p class="tree-label">// filesystem</p>
         <ul class="tree">
-          <li><a href="/" class:list={{ active: isActive('/') }}><span>~/</span></a></li>
           <li>
-            <a href="/writing/" class:list={{ active: isActive('/writing') }}>
-              <span>writing/</span> <span class="count">{writing.length}</span>
+            <a href="/" class="has-icon" class:list={{ active: isActive('/') }}>
+              <span><Icon name="home" size={14} /> ~/</span>
             </a>
           </li>
           <li>
-            <a href="/notes/" class:list={{ active: isActive('/notes') }}>
-              <span>notes/</span> <span class="count">{notes.length}</span>
+            <a href="/writing/" class="has-icon" class:list={{ active: isActive('/writing') }}>
+              <span><Icon name="pencil" size={14} /> writing/</span> <span class="count">{writing.length}</span>
             </a>
           </li>
           <li>
-            <a href="/projects/" class:list={{ active: isActive('/projects') }}>
-              <span>projects/</span> <span class="count">{projects.length}</span>
+            <a href="/notes/" class="has-icon" class:list={{ active: isActive('/notes') }}>
+              <span><Icon name="sprout" size={14} /> notes/</span> <span class="count">{notes.length}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/projects/" class="has-icon" class:list={{ active: isActive('/projects') }}>
+              <span><Icon name="folder" size={14} /> projects/</span> <span class="count">{projects.length}</span>
             </a>
           </li>
         </ul>
         <div class="rail-foot">
-          <a href="https://github.com/" rel="me noopener">github ↗</a>
-          <a href="https://x.com/" rel="me noopener">x dot com ↗</a>
-          <a href="mailto:anshul@optmyzr.com">mail ↗</a>
-          <a href="/rss.xml">rss ↗</a>
+          <a class="has-icon" href="https://github.com/Merlinkk" rel="me noopener"><Icon name="github" size={13} /> github ↗</a>
+          <a class="has-icon" href="https://x.com/Anshulkpdev" rel="me noopener"><Icon name="x" size={12} /> x dot com ↗</a>
+          <a class="has-icon" href="https://www.linkedin.com/in/anshulkdev" rel="me noopener"><Icon name="linkedin" size={13} /> linkedin ↗</a>
+          <a class="has-icon" href="mailto:anshulkashyap2504@gmail.com"><Icon name="mail" size={13} /> mail ↗</a>
+          <a class="has-icon" href="/rss.xml"><Icon name="rss" size={13} /> rss ↗</a>
         </div>
       </aside>
 
@@ -101,9 +113,9 @@ const paletteItems = [
         <div class="col">
           <footer>
             <div class="badges" aria-label="88 by 31 pixel badges">
-              <span class="badge"><span class="led"></span>ANSHUL.DEV</span>
+              <span class="badge"><span class="led"></span>MERLINKK</span>
               <span class="badge alt"><span class="led"></span>MADE W/ ASTRO</span>
-              <span class="badge"><span class="led"></span>NVIM BTW</span>
+              <span class="badge"><span class="led"></span>BUN POWERED</span>
               <span class="badge alt"><span class="led"></span>CTRL·K OK</span>
             </div>
             <div class="webring">
@@ -116,7 +128,7 @@ const paletteItems = [
               <a href="#">next →</a>
             </div>
             <div class="colophon">
-              <span>made with <span class="heart">♥</span> and build-time optimizations</span>
+              <span class="has-icon">made with <span class="icon-heart-wrap"><Icon name="heart" size={13} /></span> and build-time optimizations</span>
               <span>© {new Date().getFullYear()} · <a href="/colophon/">colophon</a></span>
             </div>
           </footer>
@@ -157,6 +169,14 @@ const paletteItems = [
       }
       buttons.forEach((b) => b.addEventListener('click', () => applySkin(b.dataset.skinBtn!)));
       applySkin(document.documentElement.dataset.skin || 'lab');
+
+      // ---- light/dark mode toggle (persisted) ----
+      const modeBtn = document.querySelector<HTMLButtonElement>('[data-mode-toggle]');
+      modeBtn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.mode = next;
+        localStorage.setItem('mode', next);
+      });
 
       // ---- command palette ----
       const palette = document.getElementById('palette')!;

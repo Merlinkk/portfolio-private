@@ -3,6 +3,7 @@ title: the 88×31 button is the best ui ever shipped
 description: a defense of the small, weird, human internet
 date: 2026-04-11
 tags: [rants]
+draft: true
 ---
 
 *(sample post — replace with the real thing.)*

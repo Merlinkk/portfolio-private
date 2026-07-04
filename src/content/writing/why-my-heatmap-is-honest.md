@@ -3,6 +3,7 @@ title: why my heatmap is honest (and my streak isn't)
 description: on measuring the work instead of performing it
 date: 2026-03-08
 tags: [meta]
+draft: true
 ---
 
 *(sample post — replace with the real thing.)*

@@ -3,6 +3,7 @@ title: making ppc dashboards feel instant
 description: cache tiers, cursors, and the art of lying about latency
 date: 2026-06-14
 tags: [systems, ppc]
+draft: true
 ---
 
 *(sample post — replace with the real thing.)*

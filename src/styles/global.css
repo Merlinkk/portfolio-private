@@ -1,5 +1,5 @@
 /* ============================================================
-   anshul.dev — global styles
+   anshuklk.tech — global styles
    Two skins on one skeleton: "lab" (default) and "garden".
    All colors flow from the custom properties below.
    ============================================================ */
@@ -19,22 +19,40 @@
   src: url('/fonts/jetbrains-mono.woff2') format('woff2');
 }
 
+/* ---- lab notebook · dark (default) ---- */
 :root {
   --canvas: #101012;
   --rail: #151517;
   --card: #1a1a1e;
   --border: #26262b;
   --ink: #ece9e4;
-  --body: #9c9993;
-  --muted: #67655f;
+  --body: #a3a099;
+  --muted: #807d75;
   --accent: #e78a53;
-  --accent2: #7b97aa;
+  --accent2: #8aa7ba;
   --chip-bg: rgba(123, 151, 170, 0.14);
+  --code-bg: #1a1a1e;
   --r-sm: 4px;
   --r-lg: 6px;
   --name-fill: var(--ink);
   --dot: rgba(236, 233, 228, 0.07);
 }
+/* ---- lab notebook · light ---- */
+[data-mode='light'] {
+  --canvas: #fbfbf9;
+  --rail: #f3f1ec;
+  --card: #ffffff;
+  --border: #e4e1d9;
+  --ink: #15171c;
+  --body: #4f5259;
+  --muted: #83807a;
+  --accent: #c9651f;
+  --accent2: #4e7288;
+  --chip-bg: rgba(78, 114, 136, 0.13);
+  --code-bg: #1a1a1e;
+  --dot: rgba(21, 23, 28, 0.1);
+}
+/* ---- catppuccin garden · dark (mocha) ---- */
 [data-skin='garden'] {
   --canvas: #181825;
   --rail: #11111b;
@@ -42,13 +60,29 @@
   --border: #313244;
   --ink: #cdd6f4;
   --body: #a6adc8;
-  --muted: #6c7086;
+  --muted: #7f849c;
   --accent: #cba6f7;
   --accent2: #89dceb;
   --chip-bg: rgba(137, 220, 235, 0.12);
+  --code-bg: #1e1e2e;
   --r-sm: 8px;
   --r-lg: 12px;
   --dot: rgba(205, 214, 244, 0.07);
+}
+/* ---- catppuccin garden · light (latte) ---- */
+[data-skin='garden'][data-mode='light'] {
+  --canvas: #eff1f5;
+  --rail: #e6e9ef;
+  --card: #fbfcfe;
+  --border: #ccd0da;
+  --ink: #4c4f69;
+  --body: #5c5f77;
+  --muted: #8c8fa1;
+  --accent: #8839ef;
+  --accent2: #1e66f5;
+  --chip-bg: rgba(30, 102, 245, 0.1);
+  --code-bg: #24273a;
+  --dot: rgba(76, 79, 105, 0.12);
 }
 
 * { box-sizing: border-box; }
@@ -240,6 +274,12 @@ h1 {
 h1 .name { color: var(--name-fill); }
 [data-skin='garden'] h1 .name {
   background: linear-gradient(100deg, #cba6f7, #f5c2e7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-skin='garden'][data-mode='light'] h1 .name {
+  background: linear-gradient(100deg, #8839ef, #ea76cb);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -464,7 +504,7 @@ a.wikilink:hover { background: color-mix(in oklab, var(--accent2) 28%, transpare
 }
 .heat-caption {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   margin-top: 12px;
 }
@@ -527,7 +567,7 @@ a.wikilink:hover { background: color-mix(in oklab, var(--accent2) 28%, transpare
   padding: 1px 5px;
 }
 .prose pre {
-  background: var(--card) !important;
+  background: var(--code-bg) !important;
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 16px 18px;
@@ -631,7 +671,7 @@ footer {
 }
 .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
 .badge {
-  width: 88px;
+  width: 96px;
   height: 31px;
   flex-shrink: 0;
   display: flex;
@@ -639,9 +679,9 @@ footer {
   justify-content: center;
   gap: 5px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--border);
@@ -653,7 +693,7 @@ footer {
 .badge.alt .led { background: var(--accent2); }
 .webring {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -674,6 +714,102 @@ footer {
 }
 .colophon .heart { color: var(--accent); }
 .colophon a { color: inherit; }
+
+/* ---------- icons (itshover-style hover animations, CSS only) ---------- */
+.icon {
+  flex-shrink: 0;
+  vertical-align: -2px;
+  transition: transform 0.25s ease;
+}
+.icon * { transform-box: fill-box; transform-origin: center; }
+
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  65% { transform: rotate(8deg); }
+}
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-2.5px); }
+}
+@keyframes icon-beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.25); }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(1.18); }
+}
+@keyframes mail-flap {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(2px) scaleY(0.85); }
+}
+@keyframes rss-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes sun-spin {
+  to { transform: rotate(90deg); }
+}
+
+.has-icon:hover .icon-home { animation: icon-bounce 0.5s ease; }
+.has-icon:hover .icon-pencil { animation: icon-wiggle 0.5s ease; }
+.has-icon:hover .icon-sprout .sprout-leaf-l,
+.has-icon:hover .icon-sprout .sprout-leaf-r { animation: icon-beat 0.6s ease; }
+.has-icon:hover .icon-folder { animation: icon-wiggle 0.5s ease; }
+.has-icon:hover .icon-github { animation: icon-bounce 0.5s ease; }
+.has-icon:hover .icon-x { animation: icon-wiggle 0.5s ease; }
+.has-icon:hover .icon-linkedin { animation: icon-bounce 0.5s ease; }
+.has-icon:hover .icon-mail .mail-flap { animation: mail-flap 0.6s ease; }
+.has-icon:hover .icon-rss .rss-w1 { animation: rss-pulse 0.8s ease; }
+.has-icon:hover .icon-rss .rss-w2 { animation: rss-pulse 0.8s ease 0.15s; }
+.has-icon:hover .icon-search { animation: icon-wiggle 0.5s ease; }
+.has-icon:hover .icon-heart { animation: icon-beat 0.7s ease; }
+
+.tree .has-icon > span:first-child,
+.rail-foot .has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.icon-heart-wrap { color: var(--accent); display: inline-flex; vertical-align: -2px; }
+
+/* animated arrows on "more" links */
+.sec-more .mv, .webring .mv {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.sec-more:hover .mv { transform: translateX(3px); }
+
+/* ---------- mode toggle (sun/moon) ---------- */
+.mode-toggle {
+  position: relative;
+  width: 30px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.mode-toggle:hover { color: var(--accent); border-color: var(--border); }
+.mode-toggle .icon {
+  position: absolute;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.mode-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+.mode-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+[data-mode='light'] .mode-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-mode='light'] .mode-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+.mode-toggle:hover .icon-sun .sun-rays { animation: sun-spin 0.6s ease forwards; }
+.switcher .divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
@@ -697,6 +833,6 @@ footer {
   .switcher { top: auto; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   .note:hover, .project:hover { transform: none; }
 }

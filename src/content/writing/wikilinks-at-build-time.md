@@ -1,15 +1,13 @@
 ---
 title: wikilinks at build time
-description: writing a rehype plugin so my notes can gossip about each other
-date: 2026-05-02
-tags: [systems, meta]
+description: how the notes on this site gossip about each other for zero javascript
+date: 2026-07-03
+tags: [meta, astro]
 ---
 
-*(sample post — replace with the real thing.)*
-
 This site's notes section supports `[[wikilinks]]` — Obsidian-style double-bracket
-links between notes. The interesting constraint: **backlinks must cost zero
-JavaScript**. The graph is computed once, at build time, and shipped as plain HTML.
+links between notes. The interesting constraint I set myself: **backlinks must cost
+zero JavaScript**. The graph is computed once, at build time, and shipped as plain HTML.
 
 ## how it works
 
@@ -20,3 +18,6 @@ JavaScript**. The graph is computed once, at build time, and shipped as plain HT
 
 No hydration, no client graph library, no JSON payload. The garden is gossip
 between markdown files, resolved before the site even exists.
+
+If you want the details, the machinery lives in two small files:
+`src/lib/remark-wikilinks.mjs` and `src/lib/garden.ts`.

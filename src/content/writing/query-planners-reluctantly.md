@@ -3,6 +3,7 @@ title: everything i know about query planners, reluctantly
 description: a love letter written under duress
 date: 2026-01-19
 tags: [systems]
+draft: true
 ---
 
 *(sample post — replace with the real thing.)*

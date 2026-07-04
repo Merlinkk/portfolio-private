@@ -9,37 +9,53 @@ export interface Project {
   glyph?: string;
 }
 
-// Sample projects — replace with the real ones.
 export const projects: Project[] = [
   {
-    name: 'pulse',
-    description: 'self-hosted uptime wall for everything i run. green squares, but for servers.',
-    href: '#',
+    name: 'chatmate',
+    description:
+      'ai assistant that joins meetings, records transcripts, answers questions from context, and summarizes channels. hackindia 2024 finalist.',
+    href: 'https://github.com/Merlinkk',
     featured: true,
     thumb: 1,
     glyph: '~>',
   },
   {
-    name: 'inkwell',
-    description: 'markdown → newsletter pipeline. write once, annoy inboxes everywhere.',
-    href: '#',
+    name: 'sahayog',
+    description:
+      'real-time disaster management app — live incident maps, alerts, scraping pipelines, ai analysis. smart india hackathon 2024 finalist.',
+    href: 'https://github.com/Merlinkk',
     featured: true,
     thumb: 2,
     glyph: '##',
   },
   {
-    name: 'gridkeeper',
-    description: "the game-of-life widget in this site's corner, as a component",
-    href: '#',
+    name: 'saral',
+    description:
+      'ai-powered nutrition label simplifier — ocr the packaging, get a plain-language explanation. next.js + tesseract + langchain.',
+    href: 'https://github.com/Merlinkk',
   },
   {
-    name: 'query-doctor',
-    description: 'explains your slow sql like a kind but disappointed mentor',
-    href: '#',
+    name: 'serflow',
+    description:
+      'task management with kanban, real-time chat, google oauth + jwt, and razorpay payments. mern, in progress.',
+    href: 'https://github.com/Merlinkk',
   },
   {
-    name: 'ppc-bench',
-    description: 'reproducible benchmarks for ad-platform apis',
-    href: '#',
+    name: "eternia's labyrinth",
+    description:
+      'text-based rpg with branching storylines — vanilla html/css/js, no frameworks harmed.',
+    href: 'https://github.com/Merlinkk/Eternias-labyrinth',
+  },
+  {
+    name: 'nest',
+    description:
+      'landing page for a pr agency — next.js, supabase auth, resend transactional email. freelance.',
+    href: 'https://github.com/Merlinkk',
+  },
+  {
+    name: 'svaasthya',
+    description:
+      'clean, conversion-focused landing page for a yoga studio. next.js + tailwind. freelance.',
+    href: 'https://github.com/Merlinkk',
   },
 ];
