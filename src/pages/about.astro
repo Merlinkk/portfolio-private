@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro';
+
+const experience = [
+  {
+    company: "Lowe's India",
+    position: "Software Developer Intern — Device Platform Team",
+    duration: "Aug 2024 — Present",
+    location: "Remote (India)",
+    description:
+      "Built internal tooling to streamline device management and improve operational workflows with a focus on reliability and usability.",
+    technologies: ["React", "Node.js", "Express", "MongoDB", "Grafana"],
+    achievements: [
+      "Shipped internal tools used by platform stakeholders",
+      "Improved developer workflow and maintenance ergonomics",
+    ],
+  },
+  {
+    company: "Freelance",
+    position: "Frontend / Full-Stack Developer",
+    duration: "2023 — Present",
+    location: "Remote",
+    description:
+      "Delivered production landing pages and full-stack features for small businesses.",
+    technologies: ["Next.js", "Tailwind CSS", "Supabase", "Resend"],
+    achievements: [
+      "NEST — Landing page for a PR agency (Next.js + Supabase + Resend)",
+      "Svaasthya — Landing page for a yoga studio (Next.js)",
+    ],
+  },
+];
+
+const education = [
+  {
+    institution: "Chitkara University",
+    degree: "B.E. in Computer Science",
+    duration: "2023 — 2027",
+    location: "Baddi, Himachal Pradesh, India",
+    description: "Kalvium UG Program in Computer Science (Software Product Engineering).",
+  },
+];
+
+const highlights = [
+  "Built and shipped multiple full-stack projects end-to-end",
+  "Strong problem-solving foundation (C++, Python)",
+  "Practical experience with React, Next.js, Tailwind",
+  "Worked with MongoDB, PostgreSQL/NeonDB",
+  "Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)",
+];
+---
+
+<Base
+  title="about — anshul"
+  description="anshul kashyap — full-stack developer, cse undergrad, builder of things."
+>
+  <div class="col">
+    <section class="article-head">
+      <p class="eyebrow">~/about <span class="dot-sep">·</span> the person behind the commits</p>
+      <h1 class="article-title">about/</h1>
+    </section>
+
+    <div class="prose about-prose">
+
+      <!-- intro -->
+      <section class="about-section">
+        <p class="about-lead">
+          I'm a full-stack developer focused on building products that help people.
+          I work across the MERN stack and Next.js, and I'm branching into PostgreSQL and modern tooling.
+          I enjoy turning ideas into reliable, scalable apps with clean UX.
+        </p>
+        <ul class="about-highlights">
+          {highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </section>
+
+      <!-- experience -->
+      <section class="about-section">
+        <h2 class="about-sec-title"><span class="sec-prefix">##</span> experience/</h2>
+        <div class="timeline">
+          {experience.map((job) => (
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <div class="timeline-role">{job.position}</div>
+                  <div class="timeline-company">{job.company}</div>
+                </div>
+                <div class="timeline-meta">
+                  <span class="timeline-duration">{job.duration}</span>
+                  <span class="timeline-location">{job.location}</span>
+                </div>
+              </div>
+              <p class="timeline-desc">{job.description}</p>
+              <ul class="timeline-achievements">
+                {job.achievements.map((a) => <li>{a}</li>)}
+              </ul>
+              <div class="proj-tags" style="margin-top: 10px">
+                {job.technologies.map((t) => <span class="tag">{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- education -->
+      <section class="about-section">
+        <h2 class="about-sec-title"><span class="sec-prefix">##</span> education/</h2>
+        <div class="timeline">
+          {education.map((edu) => (
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <div class="timeline-role">{edu.degree}</div>
+                  <div class="timeline-company">{edu.institution}</div>
+                </div>
+                <div class="timeline-meta">
+                  <span class="timeline-duration">{edu.duration}</span>
+                  <span class="timeline-location">{edu.location}</span>
+                </div>
+              </div>
+              <p class="timeline-desc">{edu.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- contact -->
+      <section class="about-section">
+        <h2 class="about-sec-title"><span class="sec-prefix">##</span> contact/</h2>
+        <div class="about-contact">
+          <a href="mailto:anshulkashyap2504@gmail.com" class="contact-link">
+            <span class="contact-label">mail</span>
+            <span>anshulkashyap2504@gmail.com ↗</span>
+          </a>
+          <a href="https://github.com/Merlinkk" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-label">github</span>
+            <span>Merlinkk ↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/anshulkdev" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-label">linkedin</span>
+            <span>anshulkdev ↗</span>
+          </a>
+          <a href="https://x.com/Anshulkpdev" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-label">x / twitter</span>
+            <span>Anshulkpdev ↗</span>
+          </a>
+          <a href="/resume" class="contact-link">
+            <span class="contact-label">resume</span>
+            <span>view pdf ↗</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about-prose {
+    margin-top: 0.5rem;
+  }
+
+  .about-lead {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--body);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .about-highlights li {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+    padding-left: 1.2em;
+    position: relative;
+  }
+
+  .about-highlights li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .about-section {
+    margin-bottom: 3rem;
+  }
+
+  .about-sec-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: lowercase;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  .sec-prefix {
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .timeline-item {
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  .timeline-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .timeline-company {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+
+  .timeline-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .timeline-duration {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .timeline-location {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--body);
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
+  }
+
+  .timeline-achievements {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .timeline-achievements li {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+    padding-left: 1.2em;
+    position: relative;
+  }
+
+  .timeline-achievements li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .about-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    text-decoration: none;
+    color: var(--body);
+    font-size: 13px;
+    transition: background 0.12s;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-link:last-child {
+    border-bottom: none;
+  }
+
+  .contact-link:hover {
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 540px) {
+    .timeline-head {
+      flex-direction: column;
+    }
+    .timeline-meta {
+      align-items: flex-start;
+    }
+  }
+</style>

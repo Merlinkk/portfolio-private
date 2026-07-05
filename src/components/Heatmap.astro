@@ -1,21 +1,100 @@
 ---
-// Contribution heatmap, rendered at build time with a seeded PRNG so the
-// pattern is stable between builds. Swap for real commit data later.
-const WEEKS = 26;
-let seed = 42;
-const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
-const LEVELS = [0.09, 0.28, 0.5, 0.75, 1];
+// Fetches real GitHub contribution data at build time for Merlinkk.
+// Uses the GitHub GraphQL API. Set GITHUB_TOKEN in your environment
+// (or .env file) to avoid rate limits. Without a token it still works
+// but is limited to 60 unauthenticated requests/hour.
 
-const cells = Array.from({ length: WEEKS * 7 }, () => {
-  const r = rand();
-  const level = r < 0.18 ? 0 : r < 0.45 ? 1 : r < 0.72 ? 2 : r < 0.9 ? 3 : 4;
-  return LEVELS[level];
-});
+const GITHUB_USER = 'Merlinkk';
+const WEEKS = 26; // half-year view
+
+let cells: number[] = [];
+let totalContribs = 0;
+let usingReal = false;
+let fetchError = '';
+
+try {
+  const token = import.meta.env.GITHUB_TOKEN;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'User-Agent': 'portfolio-heatmap',
+  };
+  if (token) headers['Authorization'] = `bearer ${token}`;
+
+  const query = `
+    query($user: String!) {
+      user(login: $user) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+                date
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ query, variables: { user: GITHUB_USER } }),
+  });
+
+  if (res.ok) {
+    const json = await res.json();
+    const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar;
+    if (calendar) {
+      totalContribs = calendar.totalContributions;
+      // Take only the last WEEKS weeks from the calendar
+      const allWeeks = calendar.weeks;
+      const recentWeeks = allWeeks.slice(-WEEKS);
+      const maxCount = recentWeeks
+        .flatMap((w: any) => w.contributionDays)
+        .reduce((m: number, d: any) => Math.max(m, d.contributionCount), 1);
+
+      cells = recentWeeks.flatMap((week: any) =>
+        week.contributionDays.map((day: any) => {
+          const n = day.contributionCount;
+          if (n === 0) return 0;
+          // Normalize to opacity buckets: 0.18 / 0.38 / 0.6 / 0.85 / 1.0
+          const ratio = n / maxCount;
+          return ratio < 0.15 ? 0.18 : ratio < 0.35 ? 0.38 : ratio < 0.6 ? 0.6 : ratio < 0.85 ? 0.85 : 1;
+        })
+      );
+      usingReal = true;
+    }
+  } else {
+    fetchError = `GitHub API returned ${res.status}`;
+  }
+} catch (e: any) {
+  fetchError = e?.message ?? 'unknown error';
+}
+
+// Fallback: seeded PRNG if the API call failed
+if (!usingReal) {
+  let seed = 42;
+  const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
+  cells = Array.from({ length: WEEKS * 7 }, () => {
+    const r = rand();
+    return r < 0.18 ? 0 : r < 0.45 ? 0.18 : r < 0.72 ? 0.38 : r < 0.9 ? 0.6 : 1;
+  });
+}
 ---
 
 <div class="heatmap-wrap">
-  <div class="heatmap" aria-label="Contribution heatmap, decorative">
+  <div class="heatmap" aria-label={`GitHub contribution heatmap for ${GITHUB_USER}`}>
     {cells.map((opacity) => <i style={`opacity:${opacity}`}></i>)}
   </div>
 </div>
-<p class="heat-caption">(yes, i commit on weekends. sample data for now)</p>
+<p class="heat-caption">
+  {usingReal
+    ? `${totalContribs.toLocaleString()} contributions this year · github.com/${GITHUB_USER}`
+    : fetchError
+      ? `couldn't reach github api (${fetchError}) — showing sample data`
+      : `sample data — add GITHUB_TOKEN to .env to show real contributions`
+  }
+</p>

@@ -27,6 +27,8 @@ const paletteItems = [
   { title: 'writing/', href: '/writing/', kind: 'page' },
   { title: 'notes/', href: '/notes/', kind: 'page' },
   { title: 'projects/', href: '/projects/', kind: 'page' },
+  { title: 'about/', href: '/about/', kind: 'page' },
+  { title: 'resume/', href: '/resume/', kind: 'page' },
   ...writing.map((p) => ({ title: p.data.title, href: `/writing/${p.id}/`, kind: 'post' })),
   ...notes.map((n) => ({ title: n.data.title, href: `/notes/${n.id}/`, kind: 'note' })),
 ];
@@ -99,6 +101,16 @@ const paletteItems = [
           <li>
             <a href="/projects/" class="has-icon" class:list={{ active: isActive('/projects') }}>
               <span><Icon name="folder" size={14} /> projects/</span> <span class="count">{projects.length}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about/" class="has-icon" class:list={{ active: isActive('/about') }}>
+              <span><Icon name="sprout" size={14} /> about/</span>
+            </a>
+          </li>
+          <li>
+            <a href="/resume/" class="has-icon" class:list={{ active: isActive('/resume') }}>
+              <span><Icon name="pencil" size={14} /> resume/</span>
             </a>
           </li>
         </ul>

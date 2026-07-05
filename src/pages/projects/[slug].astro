@@ -1,0 +1,242 @@
+---
+import { projects } from '../../data/projects';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props;
+
+const statusLabel = {
+  'completed': 'completed',
+  'in-progress': 'in progress',
+  'archived': 'archived',
+} as const;
+---
+
+<Base
+  title={`${p.name} — anshul`}
+  description={p.description}
+>
+  <div class="col">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">
+          <a href="/projects/" style="color:inherit;text-decoration:none">~/projects</a>
+          <span class="dot-sep">·</span>
+          {p.status}
+        </p>
+        <h1 class="article-title">{p.name}</h1>
+        <div class="article-meta proj-meta">
+          <span class="proj-role">{p.role}</span>
+          <span class="status-badge status-{p.status}">{statusLabel[p.status]}</span>
+        </div>
+      </header>
+
+      <div class="prose proj-prose">
+        <p class="proj-lead">{p.longDescription}</p>
+
+        <div class="proj-links">
+          {p.github && (
+            <a class="proj-link-btn" href={p.github} target="_blank" rel="noopener noreferrer">
+              ↗ github repo
+            </a>
+          )}
+          {p.live && (
+            <a class="proj-link-btn proj-link-live" href={p.live} target="_blank" rel="noopener noreferrer">
+              ↗ live demo
+            </a>
+          )}
+          {!p.github && !p.live && (
+            <span class="proj-link-unavailable">links coming soon</span>
+          )}
+        </div>
+
+        <h2>tech stack</h2>
+        <div class="proj-tags">
+          {p.technologies.map((t) => <span class="tag">{t}</span>)}
+        </div>
+
+        <h2>what it does</h2>
+        <ul>
+          {p.features.map((f) => <li>{f}</li>)}
+        </ul>
+
+        <h2>challenges</h2>
+        <ul>
+          {p.challenges.map((c) => <li>{c}</li>)}
+        </ul>
+
+        {p.outcome && (
+          <>
+            <h2>outcome</h2>
+            <p>{p.outcome}</p>
+          </>
+        )}
+      </div>
+
+      <nav class="proj-nav">
+        <a href="/projects/">← back to projects</a>
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .proj-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .proj-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: lowercase;
+    letter-spacing: 0.04em;
+  }
+
+  .status-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: var(--r-sm);
+    border: 1px solid;
+  }
+
+  .status-completed {
+    color: #6aad8e;
+    border-color: rgba(106, 173, 142, 0.3);
+    background: rgba(106, 173, 142, 0.08);
+  }
+
+  .status-in-progress {
+    color: var(--accent);
+    border-color: rgba(216, 138, 80, 0.3);
+    background: rgba(216, 138, 80, 0.08);
+  }
+
+  .status-archived {
+    color: var(--muted);
+    border-color: rgba(145, 135, 124, 0.25);
+    background: rgba(145, 135, 124, 0.06);
+  }
+
+  .proj-lead {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--body);
+    margin-bottom: 1.5rem;
+  }
+
+  .proj-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .proj-link-btn {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    border: 1px solid rgba(216, 138, 80, 0.35);
+    background: rgba(216, 138, 80, 0.07);
+    padding: 5px 14px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .proj-link-btn:hover {
+    background: rgba(216, 138, 80, 0.14);
+    border-color: rgba(216, 138, 80, 0.6);
+  }
+
+  .proj-link-live {
+    color: #6aad8e;
+    border-color: rgba(106, 173, 142, 0.35);
+    background: rgba(106, 173, 142, 0.07);
+  }
+
+  .proj-link-live:hover {
+    background: rgba(106, 173, 142, 0.14);
+    border-color: rgba(106, 173, 142, 0.6);
+  }
+
+  .proj-link-unavailable {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  .proj-nav {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .proj-nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .proj-nav a:hover {
+    color: var(--accent);
+  }
+
+  /* garden skin overrides */
+  [data-skin='garden'] .status-completed {
+    color: #a6e3a1;
+    border-color: rgba(166, 227, 161, 0.3);
+    background: rgba(166, 227, 161, 0.08);
+  }
+
+  [data-skin='garden'] .status-in-progress {
+    color: var(--accent);
+    border-color: rgba(203, 166, 247, 0.3);
+    background: rgba(203, 166, 247, 0.08);
+  }
+
+  [data-skin='garden'] .proj-link-btn {
+    color: var(--accent);
+    border-color: rgba(203, 166, 247, 0.35);
+    background: rgba(203, 166, 247, 0.07);
+  }
+
+  [data-skin='garden'] .proj-link-btn:hover {
+    background: rgba(203, 166, 247, 0.14);
+    border-color: rgba(203, 166, 247, 0.6);
+  }
+
+  [data-skin='garden'] .proj-link-live {
+    color: #a6e3a1;
+    border-color: rgba(166, 227, 161, 0.35);
+    background: rgba(166, 227, 161, 0.07);
+  }
+
+  [data-skin='garden'] .proj-link-live:hover {
+    background: rgba(166, 227, 161, 0.14);
+    border-color: rgba(166, 227, 161, 0.6);
+  }
+</style>
