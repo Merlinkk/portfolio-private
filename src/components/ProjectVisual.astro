@@ -1,0 +1,87 @@
+---
+import type { Project } from '../data/projects';
+interface Props { workflow: NonNullable<Project['workflow']> }
+const { workflow } = Astro.props;
+const audio = workflow.kind === 'audio';
+const paths = {
+  saral: ['M-30-36H30V36H-30Z M-21-24H21M-21-12H7M-21 0H20M-21 12H16M-21 24H12','M-35-10V-28H-18M18-28H35V-10M35 10V28H18M-18 28H-35V10M-42 0H42','M-34-24H34V18H-6L-22 32V18H-34ZM-22-10H22M-22 2H9'],
+  serflow: ['M-32-24H32V24H-32ZM-20 0H20M0-12V12','M-42-32H42V32H-42ZM-14-32V32M14-32V32M-36-22H-20V-8H-36ZM-8 0H8V14H-8Z','M-36-28H18V4H-14L-26 16V4H-36ZM-6 10V20H12L26 32V20H36V-10H24'],
+  nest: ['M-38-27H38V27H-38ZM-38-14H38M-28-21H-26M-26-3H24M-26 9H0','M-26-5H26V32H-26ZM-15-5V-18A15 15 0 0 1 15-18V-5M0 8V20','M-36-25H36V25H-36ZM-36-25L0 4 36-25'],
+  svaasthya: ['M-33-27H33V29H-33ZM-33-12H33M-18-34V-20M18-34V-20M-20 1H-12M-4 1H4M12 1H20M-20 15H-12','M-14-13A14 14 0 1 0 14-13A14 14 0 1 0-14-13M-30 29Q0-13 30 29Z','M-32 0A32 32 0 1 0 32 0A32 32 0 1 0-32 0M-15 0L-3 12 16-11'],
+};
+const amplitudes = [3, 7, 11, 19, 9, 23, 14, 7, 13, 25, 17, 8, 4];
+---
+<figure style={{viewTransitionName:'preview-'+workflow.kind}} class:list={['schematic', { audio }]}>
+  <svg viewBox="0 0 460 156" fill="none" aria-hidden="true">
+    {audio ? <>
+      <path class="trace" d="M124 78H173M283 78H315V47H339M315 78v32h24" />
+      <path class="signal" pathLength="1" d="M124 78H173M283 78H315V47H339M315 78v32h24" />
+      <rect class="node" x="20" y="48" width="104" height="60" rx="5" />
+      {amplitudes.map((height, index) => <path class="wave-bar" d={`M${36 + index * 6} ${78 - height / 2}v${height}`} />)}
+      <rect class="node" x="173" y="40" width="110" height="76" rx="5" />
+      <path class="symbol" d="M193 59h39m-39 12h68m-68 12h53m-53 12h62" />
+      <rect class="node" x="339" y="27" width="101" height="40" rx="5" />
+      <rect class="node" x="339" y="90" width="101" height="40" rx="5" />
+      <path class="symbol" d="M357 47h64m-64 63h46" />
+      <path class="answer" stroke="var(--accent)" opacity="0" stroke-width="4" d="M357 47h64" />
+      <circle cx="315" cy="78" r="3" class="point" />
+    </> : workflow.kind === "map" ? <>
+      <rect class="node" x="20" y="17" width="258" height="122" rx="5" />
+      <path class="map" d="M21 60 69 46l44 8 51-37M20 87l62-14 44 11 75-38 77 6M74 17l-5 29 13 27-16 66M119 139l7-55-13-30M203 17l-2 29 13 39-54 54m54-54 64 13m-196 3 44-17 80 22 72-8" />
+      <path class="map river" d="M146 17c-43 36 20 49 10 73s-3 35 26 49" />
+      <path class="trace" d="M171 81h137V46h34m-34 35v29h34" />
+      <path class="signal" pathLength="1" d="M171 81h137V46h34m-34 35v29h34" />
+      <path class="area" d="M126 84 201 46 214 85 160 139Z" fill="var(--accent)" opacity="0"/>
+      <circle class="point" cx="90" cy="67" r="4" />
+      <circle class="point" cx="171" cy="81" r="4" />
+      <circle class="point" cx="251" cy="100" r="4" />
+      <circle class="map incident-ring" cx="171" cy="81" r="12" />
+      <rect class="node" x="342" y="27" width="98" height="38" rx="5" />
+      <rect class="node" x="342" y="91" width="98" height="38" rx="5" />
+      <path class="symbol" d="M361 52h9m6 0V41m7 11v-7m8 7V37m8 15v-9m8 9v-5m8 5V39M360 115l13-9 13 8 12-11 21 4" />
+    </> : workflow.kind === 'eternias-labyrinth' ? <>
+      <path d="M24 66V20H436V66M436 90V136H24V90M66 20V91H110V60H151V112H202V57H250V102H292V46H345V111H402M66 111V136M175 20V85M225 80V136M315 74V136M370 20V84H404" />
+      <path class="signal" d="M15 78H45V33H162V101H189V37H269V115H303V35H357V96H423V78H445" />
+      <circle class="point" cx="15" cy="78" r="5"/><circle class="point" cx="445" cy="78" r="5"/>
+    </> : <>
+      <path class="trace" d="M120 78H175M285 78H340"/>
+      <path class="signal" d="M120 78H175M285 78H340"/>
+      {paths[workflow.kind as keyof typeof paths].map((d,i) =>
+        <path class="symbol" d={d} transform={'translate('+(65+165*i)+' 78)'} />)}
+    </>}
+  </svg>
+  <figcaption>{workflow.stages.map(stage => <span>{stage}</span>)}</figcaption>
+</figure>
+<script>
+  import '../lib/project-motion';
+</script>
+<style>
+  .schematic {
+    --diagram-ink: var(--secondary);
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    min-height: 208px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+      radial-gradient(circle, var(--guide) 1px, transparent 1.2px) center / 16px 16px,
+      var(--panel-sheen),
+      var(--card);
+    transition: border-color var(--standard);
+  }
+  .audio .wave-bar { stroke:var(--accent); }
+  svg { display: block; width: 100%; color: var(--diagram-ink); stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .node { fill: var(--card); stroke-opacity: .56; }
+  .map { stroke-opacity: .38; }
+  .river { stroke-width: 2.5; }
+  .trace { stroke-opacity: .4; }
+  .signal { opacity: 0; stroke:var(--accent); stroke-width:3; }
+  .point { fill: currentColor; stroke: none; }
+  .schematic:hover { border-color: var(--accent); }
+  .wave-bar, .incident-ring { transform-box: fill-box; transform-origin: center; }
+  figcaption { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font: 11px/1.45 var(--mono); color: var(--body); }
+  figcaption span { min-height:calc(2.9em + 11px); padding-block: 8px 2px; border-top: 1px solid var(--line); }
+  @media (max-width: 520px) { .schematic { min-height: 0; padding: 12px; } }
+</style>

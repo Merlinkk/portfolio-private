@@ -1,33 +1,120 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { publishedPosts, formatDate, readingTime } from '../../lib/collections';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writing', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return (await publishedPosts()).map(post => ({ params: { slug: post.id }, props: { post } }));
 }
-
 const { post } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(post);
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase();
+const posts = await publishedPosts();
+const next = posts[(posts.findIndex(item => item.id === post.id)+1) % posts.length];
+const { Content, headings } = await render(post);
 ---
-
-<Base title={`${post.data.title} — anshul`} description={post.data.description}>
-  <div class="col">
-    <article>
-      <header class="article-head">
-        <p class="eyebrow"><a href="/writing/" style="color:inherit;text-decoration:none">~/writing</a> <span class="dot-sep">·</span> post</p>
-        <h1 class="article-title">{post.data.title}</h1>
-        <div class="article-meta">
-          <span>{fmt(post.data.date)}</span>
-          {post.data.tags.map((t) => <span class="tag">{t}</span>)}
-        </div>
-      </header>
-      <div class="prose">
-        <Content />
-      </div>
-    </article>
-  </div>
+<Base title={`${post.data.title} — Anshul Kashyap`} description={post.data.description} context={post.data.title}>
+  <article id="top" class="reader page" data-post>
+    <header class="page-head">
+      <a href="/writing/" class="link back"><Icon name="back" /> Writing</a>
+      <h1>{post.data.title}</h1>
+      <p class="byline">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span>{readingTime(post.body)}</span>
+        {post.data.tags.map(tag => <a href={`/writing/#${encodeURIComponent(tag)}`}>{tag}</a>)}
+      </p>
+    </header>
+    {headings.some(h => h.depth === 2) && <nav aria-label="Contents" class="contents">
+      {headings.filter(h => h.depth === 2).map(h => <a href={'#'+h.slug}>{h.text}</a>)}
+    </nav>}
+    <div class="prose"><Content /></div>
+    <a class="link block" href="#top">Back to top ↑</a>
+    {next.id !== post.id && <aside class="block"><p class="label">Next article</p>
+      <a href={'/writing/'+next.id+'/'}><h2>{next.data.title}</h2></a><p>{next.data.description}</p>
+    </aside>}
+    <a href="/writing/" class="link block"><Icon name="back" /> All writing</a>
+  </article>
 </Base>
+<style>
+  .contents { display:none; }
+  @media (min-width:1220px) {
+    .contents { display:grid; width:205px; position:sticky; top:110px; float:left; margin-left:-245px; max-height:70vh; overflow:auto; font:13px/1.45 var(--mono); }
+    .contents a { border-left:1px solid var(--line); padding:6px 12px; }
+    .contents a[aria-current] { border-color:var(--accent); color:var(--accent); }
+  }
+  .prose :global(.anchor) { opacity:.35; text-decoration:none; transition:opacity .2s; }
+  .prose :global(h2:hover .anchor), .prose :global(.anchor:focus-visible) { opacity:1; }
+  .prose :global(.copy) { float:right; margin:0 0 8px 10px; font:13px var(--mono); color:var(--accent); }
+  .prose :global(img) { cursor:zoom-in; }
+  dialog { margin:auto; background:var(--canvas); border:0; }
+  dialog img { max-width:94vw; max-height:86vh; cursor:zoom-out; }
+  dialog::backdrop { background:#000c; }
+</style>
+<dialog aria-label="Image preview"><button aria-label="Close preview"><img alt="" /></button></dialog>
+<script>
+  import { onPage } from '../../lib/page';
+  onPage(signal => {
+    if (!document.querySelector('[data-post]')) return;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.contents a')];
+    const headings = [...document.querySelectorAll<HTMLElement>('.prose h2[id]')];
+    for (const heading of headings) {
+      const anchor = document.createElement('a');
+      anchor.className = 'anchor';
+      anchor.href = '#' + heading.id;
+      anchor.textContent = ' #';
+      anchor.ariaLabel = 'Link to ' + heading.textContent;
+      heading.append(anchor);
+    }
+    let current = -1;
+    function updateSection() {
+      let active = 0;
+      headings.forEach((heading,i) => { if (heading.getBoundingClientRect().top <= 125) active = i; });
+      if (active === current) return;
+      links[current]?.removeAttribute('aria-current');
+      links[active]?.setAttribute('aria-current','location');
+      current = active;
+    }
+    updateSection();
+    addEventListener('scroll',updateSection,{passive:true,signal});
+    const key = 'reading:' + location.pathname;
+    try {
+      const saved = Number(sessionStorage.getItem(key));
+      // Back/forward restores its own scroll (scrollY is not 0 then). A fresh visit returns to where you stopped.
+      if (saved && !location.hash && !scrollY) scrollTo({top:saved,behavior:'instant'});
+    } catch {}
+    const save = () => { try { sessionStorage.setItem(key, String(scrollY)); } catch {} };
+    addEventListener('pagehide', save, {signal});
+    for (const pre of document.querySelectorAll('.prose pre')) {
+      const code = pre.textContent!;
+      const button = document.createElement('button');
+      button.className = 'copy';
+      button.textContent = 'Copy';
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = 'Copied ✓';
+          button.animate({opacity:[0,1]},200);
+        } catch { button.textContent = 'Copy unavailable'; }
+        setTimeout(() => button.textContent = 'Copy',1800);
+      };
+      pre.prepend(button);
+    }
+    for (const ref of document.querySelectorAll<HTMLAnchorElement>('[data-footnote-ref]')) {
+      ref.title = document.getElementById(ref.hash.slice(1))?.textContent ?? '';
+    }
+    const dialog = document.querySelector('dialog')!;
+    dialog.onclick = () => dialog.close();
+    for (const image of document.querySelectorAll<HTMLImageElement>('.prose img:not(a img)')) {
+      const button = document.createElement('button');
+      button.ariaLabel = 'Enlarge ' + (image.alt || 'image');
+      image.replaceWith(button);
+      button.append(image);
+      button.onclick = () => {
+        const preview = dialog.querySelector('img')!;
+        preview.src = image.src;
+        preview.alt = image.alt;
+        dialog.showModal();
+      };
+    }
+    return save;
+  });
+</script>

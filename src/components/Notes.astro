@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { backlinkCount } from '../lib/garden';
+import { formatDate } from '../lib/collections';
+import Icon from './Icon.astro';
+interface Props { notes: CollectionEntry<'notes'>[] }
+const { notes } = Astro.props;
+---
+<div class="pair">
+  {notes.map(({ id, data }) => {
+    const count = backlinkCount(id);
+    return (
+      <a href={`/notes/${id}/`}>
+        <h3><Icon name="sprout" size={18} />{data.title}</h3>
+        {data.summary && <p>{data.summary}</p>}
+        <small>Last updated {formatDate(data.tended)} · {count} backlink{count === 1 ? '' : 's'}</small>
+      </a>
+    );
+  })}
+  {!notes.length && <p>No notes yet.</p>}
+</div>
+<style>
+  .pair { gap: 16px; }
+  a { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 5px; padding: 22px; background: var(--card); color: var(--body); }
+  a:hover { border-color: var(--secondary); }
+  h3 { display: flex; align-items: center; gap: 10px; }
+  h3 :global(svg) { color: var(--secondary); }
+  p { margin: 10px 0 0; color: var(--body); }
+  small { margin-top: auto; padding-top: 20px; }
+</style>

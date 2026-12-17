@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#101012"/>
-  <rect x="6" y="6" width="6" height="6" fill="#e78a53"/>
-  <rect x="14" y="6" width="6" height="6" fill="#e78a53" opacity="0.55"/>
-  <rect x="14" y="14" width="6" height="6" fill="#e78a53"/>
-  <rect x="22" y="14" width="6" height="6" fill="#e78a53" opacity="0.35"/>
-  <rect x="6" y="22" width="6" height="6" fill="#e78a53" opacity="0.75"/>
-  <rect x="22" y="22" width="6" height="6" fill="#e78a53"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11"><path fill="#ffa66e" d="M1 2h.92v.92h-.92ZM2 2h.92v.92h-.92ZM3 2h.92v.92h-.92ZM6 2h.92v.92h-.92ZM10 2h.92v.92h-.92ZM0 3h.92v.92h-.92ZM4 3h.92v.92h-.92ZM6 3h.92v.92h-.92ZM9 3h.92v.92h-.92ZM0 4h.92v.92h-.92ZM4 4h.92v.92h-.92ZM6 4h.92v.92h-.92ZM8 4h.92v.92h-.92ZM0 5h.92v.92h-.92ZM1 5h.92v.92h-.92ZM2 5h.92v.92h-.92ZM3 5h.92v.92h-.92ZM4 5h.92v.92h-.92ZM6 5h.92v.92h-.92ZM7 5h.92v.92h-.92ZM0 6h.92v.92h-.92ZM4 6h.92v.92h-.92ZM6 6h.92v.92h-.92ZM8 6h.92v.92h-.92ZM0 7h.92v.92h-.92ZM4 7h.92v.92h-.92ZM6 7h.92v.92h-.92ZM9 7h.92v.92h-.92ZM0 8h.92v.92h-.92ZM4 8h.92v.92h-.92ZM6 8h.92v.92h-.92ZM10 8h.92v.92h-.92Z"/></svg>

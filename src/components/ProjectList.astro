@@ -1,0 +1,36 @@
+---
+import type { Project } from '../data/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+const status = { completed: 'Shipped', 'in-progress': 'In progress', archived: 'Archived' };
+---
+<div class="projects">
+  {projects.map(project => (
+    <a class="project" href={project.href}>
+      <span class="meta">{project.role}<br />{status[project.status]}</span>
+      <div>
+        <h3><span style={{viewTransitionName:'title-'+project.slug}}>{project.name}</span></h3>
+        <p>{project.description}</p>
+        <small>{project.technologies.join(' · ')}</small>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+  /* Same row language as Posts: mono context on the left, title underline grows on hover. */
+  .project { display: grid; grid-template-columns: 170px 1fr; padding: 24px 0; border-top: 1px solid var(--line); color: var(--body); }
+  .project:is(:hover,:focus-visible) { border-top-color: var(--accent); }
+  .project:is(:hover,:focus-visible) .meta { color: var(--ink); }
+  .meta { margin-top: 5px; }
+  h3 { display: inline; font-size: 23px; background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat; transition: background-size .22s; }
+  h3::after { content: ' ↗'; opacity: 0; transition: opacity .18s; color: var(--accent); }
+  .project:is(:hover,:focus-visible) h3 { background-size: 100% 1px; }
+  .project:is(:hover,:focus-visible) h3::after { opacity: 1; }
+  p { margin: 8px 0 10px; max-width: 65ch; }
+  small { display: block; }
+  @media (hover: hover) {
+    .project > div { transition: translate .2s var(--ease-out); }
+    .project:is(:hover,:focus-visible) > div { translate: 4px 0; }
+  }
+  @media (max-width: 680px) { .project { grid-template-columns: 1fr; gap: 8px; } }
+</style>

@@ -1,10 +1,8 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/collections';
 
 export async function GET(context) {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  );
+  const posts = await publishedPosts();
   return rss({
     title: 'anshul — writing',
     description: 'posts about systems, the web, and whatever else needed writing down.',

@@ -1,12 +1,8 @@
 ---
-/**
- * Inline SVG icons with itshover-style hover animations (pure CSS, no runtime).
- * Animations trigger when a parent with class `has-icon` is hovered.
- * Stroke icons follow lucide conventions: currentColor, round caps.
- */
 interface Props {
   name:
-    | 'home' | 'pencil' | 'sprout' | 'folder'
+    | 'mark' | 'menu' | 'arrow' | 'back' | 'work' | 'wave' | 'close'
+    | 'home' | 'user' | 'pencil' | 'sprout' | 'folder'
     | 'github' | 'x' | 'linkedin' | 'mail' | 'rss'
     | 'search' | 'sun' | 'moon' | 'heart';
   size?: number;
@@ -17,7 +13,7 @@ const common = {
   width: size,
   height: size,
   viewBox: '0 0 24 24',
-  'aria-hidden': 'true',
+  'aria-hidden': 'true' as const,
   class: `icon icon-${name} ${extra}`.trim(),
 };
 const stroke = {
@@ -30,6 +26,29 @@ const stroke = {
 };
 ---
 
+{name === 'mark' && (
+  <svg {...common} fill="currentColor">
+    <path d="M1 1h6v6H1zM9 9h6v6H9zM17 17h6v6h-6z" />
+    <path opacity=".56" d="M9 1h6v6H9zM17 9h6v6h-6zM1 17h6v6H1z" />
+  </svg>
+)}
+{name === 'menu' && <svg {...stroke}><path d="M3 8h18M3 16h18" /></svg>}
+{name === 'close' && <svg {...stroke}><path d="m6 6 12 12M6 18 18 6" /></svg>}
+{name === 'arrow' && <svg {...stroke}><path d="M3 12h17m-7-7 7 7-7 7" /></svg>}
+{name === 'back' && <svg {...stroke}><path d="M21 12H4m7-7-7 7 7 7" /></svg>}
+{name === 'work' && (
+  <svg {...stroke}>
+    <rect x="2" y="7" width="20" height="14" rx="2" />
+    <path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 12q10 4 20 0M12 13v3" />
+  </svg>
+)}
+{name === 'wave' && <svg {...stroke}><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4" /></svg>}
+{name === 'user' && (
+  <svg {...stroke}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+)}
 {name === 'home' && (
   <svg {...stroke}>
     <path d="M3 10.5 12 3l9 7.5" />

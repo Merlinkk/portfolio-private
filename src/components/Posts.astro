@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Memory from './Memory.astro';
+import { readingTime, tagsFor, formatDate } from '../lib/collections';
+interface Props { posts: CollectionEntry<'writing'>[]; compact?: boolean }
+const { posts, compact } = Astro.props;
+const tags = tagsFor(posts);
+---
+{posts.length ? (
+  <div class:list={{ compact }}>
+    <div class="filters" aria-label="Filter by tag" role="group">
+      {[['', posts.length], ...tags.slice(0, compact ? 4 : undefined)].map(([tag, count]) => (
+        <a href={tag ? `/writing/#${encodeURIComponent(tag)}` : '/writing/'} data-tag={compact ? undefined : tag}
+          aria-label={`${tag || 'All'}, ${count} ${count === 1 ? 'post' : 'posts'}`}>
+          {tag || 'All'}<span>{count}</span>
+        </a>
+      ))}
+    </div>
+    {posts.slice(0, compact ? 5 : undefined).map(({ id, data, body }, index) => (
+      <a class:list={['post',{ featured:!compact && index === 0 }]} style={{viewTransitionName:'post-'+id}} href={`/writing/${id}/`} data-tags={JSON.stringify(data.tags)}>
+        <time datetime={data.date.toISOString()}>{formatDate(data.date)}<br />{readingTime(body)}</time>
+        <div>
+          {!compact && !index && id.startsWith('kioku-') && <Memory />}
+          <h3>{data.title}</h3>
+          {!compact && <p>{data.description}</p>}
+          <small>{data.tags.join(' · ')}</small>
+        </div>
+      </a>
+    ))}
+  </div>
+) : <p>No published posts yet.</p>}
+<style>
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filters a { padding: 7px; font: 12px var(--mono); border: 1px solid transparent; border-radius: 4px; }
+  .filters a[aria-current], .filters a:hover { border-color: var(--accent); background: var(--tint); }
+  .filters span { margin-left: 4px; color: var(--muted); }
+  .post { display: grid; grid-template-columns: 170px 1fr; padding: 32px 0; border-top: 1px solid var(--line); }
+  .post:is(:hover,:focus-visible) { border-top-color: var(--accent); }
+  .featured { background:var(--panel-sheen), var(--card); padding:clamp(15px,3vw,38px); border-radius:8px; margin-bottom:28px; }
+  .featured :global(svg) { width:128px; margin-bottom:14px; }
+  .featured h3 { font-size:clamp(26px,4vw,46px); max-width:26ch; }
+  .post:is(:hover,:focus-visible) time { color:var(--ink); }
+  h3 { display:inline; background:linear-gradient(var(--accent),var(--accent)) left bottom/0 1px no-repeat; transition:background-size .22s; }
+  h3::after { content:' ↗'; opacity:0; transition:opacity .18s; color:var(--accent); }
+  .post:is(:hover,:focus-visible) h3 { background-size:100% 1px; }
+  .post:is(:hover,:focus-visible) h3::after { opacity:1; }
+  small { display:block; }
+  time { margin-top: 5px; }
+  h3 { font-size: clamp(24px, 3vw, 32px); }
+  p { margin: 12px 0; color: var(--body); max-width: 65ch; }
+  .compact h3 { font-size: 21px; }
+  .compact .post { padding: 21px 0; }
+  @media (hover: hover) {
+    .post > div { transition: translate .2s var(--ease-out); }
+    .post:is(:hover,:focus-visible) > div { translate: 4px 0; }
+  }
+  @media (max-width: 680px) { .post { grid-template-columns: 1fr; gap: 10px; } }
+</style>

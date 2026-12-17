@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { pages, primaryPages, routeMatch } from '../data/navigation';
+import { publishedPosts, tendedNotes } from '../lib/collections';
+import { projects } from '../data/projects';
+import '../styles/island.css';
+
+interface Props { path: string; context?: string }
+const { path, context } = Astro.props;
+const current = (href: string) => routeMatch(path, href);
+const section = pages.find(page => current(page.href));
+const back = context && section;
+const reading = context && path.startsWith('/writing/');
+const railIcons: Record<string, 'home' | 'user' | 'folder' | 'pencil'> = { '/': 'home', '/about/': 'user', '/projects/': 'folder', '/writing/': 'pencil' };
+const label = reading ? 'Reading' : path === '/notes/' ? 'Notes' : context ?? section?.title ?? 'Portfolio';
+const searchEntries = [
+  { title: 'Copy email', href: 'mailto:anshulkp.dev@gmail.com', kind: 'Action' },
+  { title: 'Download resume', href: '/resume.pdf', kind: 'Action' },
+  { title: 'Open GitHub', href: 'https://github.com/Merlinkk', kind: 'Action' },
+  ...pages.map(page => ({ ...page, kind: 'Page' })),
+  ...projects.map(project => ({ title: project.name, href: project.href, kind: 'Project' })),
+  ...(await publishedPosts()).map(post => ({ title: post.data.title, href: `/writing/${post.id}/`, kind: 'Post' })),
+  ...(await tendedNotes()).map(note => ({ title: note.data.title, href: `/notes/${note.id}/`, kind: 'Note' })),
+];
+---
+<header class="island" data-island data-rest={back ? 'reading' : 'compact'}>
+  <details class="island-fallback">
+    <summary><span>{label}</span><i class="island-caret"></i></summary>
+    <nav aria-label="Main">
+      {back && <a href={back.href}>Back to {back.title}</a>}
+      {primaryPages.map(page => <a href={page.href} aria-current={current(page.href)}>{page.title}</a>)}
+    </nav>
+  </details>
+  <div class="island-shade" data-shade hidden></div>
+  <div class="island-stage" data-stage hidden>
+    <div class="island-glass" data-layout data-glass aria-hidden="true"></div>
+    <div class="island-face island-rest" data-face={back ? 'reading' : 'compact'}>
+      {back && (
+        <a class="island-icon island-back" href={back.href} aria-label={`Back to ${back.title}`} title={`Back to ${back.title}`}>
+          <Icon name="back" size={17} />
+        </a>
+      )}
+      <button class="island-trigger" aria-label={`${label} · Open navigation`} aria-controls="island-navigation" aria-expanded="false" data-open-navigation>
+        <span title={label}>{label}</span><i class="island-caret"></i>
+      </button>
+    </div>
+    <nav class="island-face island-navigation" id="island-navigation" data-face="navigation" aria-label="Main" hidden>
+      <div class="island-links">
+        {primaryPages.map(page => <a href={page.href} aria-current={current(page.href)}>{current(page.href) && <span class="island-indicator" data-layout aria-hidden="true"></span>}{page.title}</a>)}
+      </div>
+      <div class="island-tools">
+        <button class="island-icon" data-open-appearance aria-label="Appearance" title="Appearance" aria-controls="island-appearance"><Icon name="sun" size={17} /></button>
+        <button class="island-icon" data-open-search aria-label="Search site" title="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><Icon name="search" size={18} /></button>
+      </div>
+    </nav>
+    <div class="island-face island-appearance" id="island-appearance" data-face="appearance" aria-label="Appearance" role="group" hidden>
+      <div class="island-heading">
+        <button class="island-icon" aria-label="Back to navigation" title="Back to navigation" data-close-appearance><Icon name="back" size={17} /></button>
+        <span>Appearance</span>
+      </div>
+      <div class="island-options">
+        <div role="group" aria-label="Palette">
+          <p class="meta">Palette</p>
+          <button data-setting="skin" value="lab"><i class="swatch lab"></i>Lab</button>
+          <button data-setting="skin" value="garden"><i class="swatch garden"></i>Garden</button>
+        </div>
+        <div role="group" aria-label="Mode">
+          <p class="meta">Mode</p>
+          <button data-setting="mode" value="dark"><Icon name="moon" size={14} />Dark</button>
+          <button data-setting="mode" value="light"><Icon name="sun" size={14} />Light</button>
+        </div>
+      </div>
+    </div>
+    <div class="island-face island-search" data-face="search" role="dialog" aria-modal="true" aria-label="Search portfolio" hidden>
+      <div class="island-search-bar">
+        <span class="island-identity"><Icon name="search" size={18} /></span>
+        <input type="text" inputmode="search" placeholder="Search the portfolio" aria-label="Search the portfolio" autocomplete="off" />
+        <button class="island-icon" aria-label="Close search" title="Close search" data-close-search><Icon name="close" size={18} /></button>
+      </div>
+      <ul class="island-results" data-lenis-prevent>
+        {searchEntries.map(entry => (
+          <li data-search={`${entry.title} ${entry.href} ${entry.kind}`.toLowerCase()}>
+            <a href={entry.href} download={entry.kind === 'Action' && entry.href.endsWith('.pdf') ? 'anshul-kashyap-resume.pdf' : undefined} target={entry.kind === 'Page' && entry.href.endsWith('.pdf') ? '_blank' : undefined}><span>{entry.title}</span><small>{entry.kind}</small></a>
+          </li>
+        ))}
+      </ul>
+      <div class="island-search-footer"><span role="status"></span><kbd aria-hidden="true">Esc</kbd></div>
+    </div>
+    {back && !path.startsWith("/projects/") && <div class="island-progress" aria-hidden="true"><i></i></div>}
+  </div>
+  <nav class="rail" aria-label="Main, docked" data-rail inert>
+    {primaryPages.map((page, i) => (
+      <a href={page.href} aria-current={current(page.href)} style={`--i:${i}`}>
+        <Icon name={railIcons[page.href]} size={17} /><span>{page.title}</span>
+      </a>
+    ))}
+    <i class="rail-rule" style={`--i:${primaryPages.length}`}></i>
+    <button type="button" data-rail-mode style={`--i:${primaryPages.length + 1}`} aria-label="Switch light or dark mode"><Icon name="sun" size={17} /><span>Light / dark</span></button>
+    <button type="button" data-rail-search style={`--i:${primaryPages.length + 2}`} aria-label="Search site" aria-haspopup="dialog"><Icon name="search" size={17} /><span>Search</span></button>
+    {back && !path.startsWith("/projects/") && <b class="rail-progress" aria-hidden="true"><i></i></b>}
+  </nav>
+</header>
+<script>
+  import '../lib/island';
+</script>

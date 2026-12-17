@@ -5,7 +5,7 @@ const experience = [
   {
     company: "Lowe's India",
     position: "Software Developer Intern — Device Platform Team",
-    duration: "Aug 2024 — Present",
+    duration: "Started Aug 2024",
     location: "Remote (India)",
     description:
       "Built internal tooling to streamline device management and improve operational workflows with a focus on reliability and usability.",
@@ -47,310 +47,166 @@ const highlights = [
   "Worked with MongoDB, PostgreSQL/NeonDB",
   "Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)",
 ];
+const email = 'anshulkp.dev@gmail.com';
+const [local, domain] = email.split('@');
+const [host, ...tld] = domain.split('.');
+// a***********@g****.com: same length as the real address, so each character can decode in place.
+const masked = local[0] + '*'.repeat(local.length - 1) + '@' + host[0] + '*'.repeat(host.length - 1) + '.' + tld.join('.');
 ---
-
-<Base
-  title="about — anshul"
-  description="anshul kashyap — full-stack developer, cse undergrad, builder of things."
->
-  <div class="col">
-    <section class="article-head">
-      <p class="eyebrow">~/about <span class="dot-sep">·</span> the person behind the commits</p>
-      <h1 class="article-title">about/</h1>
+<Base title="About — Anshul Kashyap" description="Software engineer at Optmyzr and computer science student at Chitkara University.">
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>About me</h1>
+      <p>I’m Anshul, a software engineer in India studying computer science at Chitkara University. I like finding the step people repeat every day and building a tool that does it for them.</p>
+      <div class="actions">
+        <a class="action" href="/resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+        <a class="action" href="#contact">Contact me</a>
+      </div>
+    </header>
+    <section id="experience">
+      <h2>01 · Currently at Optmyzr</h2>
+      <div class="entry">
+        <span class="label"><i class="live-dot"></i> Software engineer</span>
+        <div><h3>Campaign creation and automation</h3>
+          <p>I work on tools for people who manage pay-per-click advertising. My work spans React interfaces and the C# and PHP code behind them, from setting up campaigns to automating routine changes.</p>
+          <p>I’m particularly interested in where AI can help with repetitive work and where an advertiser needs to see and control each decision.</p>
+        </div>
+      </div>
     </section>
-
-    <div class="prose about-prose">
-
-      <!-- intro -->
-      <section class="about-section">
-        <p class="about-lead">
-          I'm a full-stack developer focused on building products that help people.
-          I work across the MERN stack and Next.js, and I'm branching into PostgreSQL and modern tooling.
-          I enjoy turning ideas into reliable, scalable apps with clean UX.
-        </p>
-        <ul class="about-highlights">
-          {highlights.map((h) => <li>{h}</li>)}
-        </ul>
-      </section>
-
-      <!-- experience -->
-      <section class="about-section">
-        <h2 class="about-sec-title"><span class="sec-prefix">##</span> experience/</h2>
-        <div class="timeline">
-          {experience.map((job) => (
-            <div class="timeline-item">
-              <div class="timeline-head">
-                <div>
-                  <div class="timeline-role">{job.position}</div>
-                  <div class="timeline-company">{job.company}</div>
-                </div>
-                <div class="timeline-meta">
-                  <span class="timeline-duration">{job.duration}</span>
-                  <span class="timeline-location">{job.location}</span>
-                </div>
-              </div>
-              <p class="timeline-desc">{job.description}</p>
-              <ul class="timeline-achievements">
-                {job.achievements.map((a) => <li>{a}</li>)}
-              </ul>
-              <div class="proj-tags" style="margin-top: 10px">
-                {job.technologies.map((t) => <span class="tag">{t}</span>)}
-              </div>
-            </div>
-          ))}
+    <section class="timeline">
+      <h2>02 · Experience</h2>
+      {experience.map(job => (
+        <div class="entry">
+          <div class="meta">{job.duration}<br />{job.location}</div>
+          <div>
+            <details><summary>{job.company}</summary>
+            <p><strong>{job.position}</strong></p>
+            <p>{job.description}</p>
+            <ul>{job.achievements.map(item => <li>{item}</li>)}</ul>
+            <p class="meta">{job.technologies.join(' · ')}</p></details>
+          </div>
         </div>
-      </section>
-
-      <!-- education -->
-      <section class="about-section">
-        <h2 class="about-sec-title"><span class="sec-prefix">##</span> education/</h2>
-        <div class="timeline">
-          {education.map((edu) => (
-            <div class="timeline-item">
-              <div class="timeline-head">
-                <div>
-                  <div class="timeline-role">{edu.degree}</div>
-                  <div class="timeline-company">{edu.institution}</div>
-                </div>
-                <div class="timeline-meta">
-                  <span class="timeline-duration">{edu.duration}</span>
-                  <span class="timeline-location">{edu.location}</span>
-                </div>
-              </div>
-              <p class="timeline-desc">{edu.description}</p>
-            </div>
-          ))}
+      ))}
+    </section>
+    <section>
+      <h2>03 · Education</h2>
+      {education.map(edu => (
+        <div class="entry">
+          <div class="meta">{edu.duration}<br />{edu.location}</div>
+          <div><h3><a href="https://www.chitkara.edu.in">{edu.institution}</a></h3><p>{edu.degree}</p><p>{edu.description}</p></div>
         </div>
-      </section>
-
-      <!-- contact -->
-      <section class="about-section">
-        <h2 class="about-sec-title"><span class="sec-prefix">##</span> contact/</h2>
-        <div class="about-contact">
-          <a href="mailto:anshulkashyap2504@gmail.com" class="contact-link">
-            <span class="contact-label">mail</span>
-            <span>anshulkashyap2504@gmail.com ↗</span>
-          </a>
-          <a href="https://github.com/Merlinkk" target="_blank" rel="noopener" class="contact-link">
-            <span class="contact-label">github</span>
-            <span>Merlinkk ↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/anshulkdev" target="_blank" rel="noopener" class="contact-link">
-            <span class="contact-label">linkedin</span>
-            <span>anshulkdev ↗</span>
-          </a>
-          <a href="https://x.com/Anshulkpdev" target="_blank" rel="noopener" class="contact-link">
-            <span class="contact-label">x / twitter</span>
-            <span>Anshulkpdev ↗</span>
-          </a>
-          <a href="/resume" class="contact-link">
-            <span class="contact-label">resume</span>
-            <span>view pdf ↗</span>
-          </a>
+      ))}
+    </section>
+    <section>
+      <h2>04 · Highlights</h2>
+      <div class="entry">
+        <span class="label">Projects</span>
+        <div>
+          <p>I reached the 2024 finals of Smart India Hackathon with <a class="link" href="/projects/sahayog/">Sahayog</a> and HackIndia with <a class="link" href="/projects/chatmate/">ChatMate</a>.</p>
+          <ul>{highlights.map(item => <li>{item}</li>)}</ul>
         </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
+    <section>
+      <h2>05 · Beyond work</h2>
+      <div class="entry"><span class="label">Personal tools</span><p>I write fiction with an AI co-writer. When I got tired of explaining the same characters every session, I built <a class="link" href="/writing/kioku-giving-my-ai-a-memory/">Kioku</a> to keep track of the story. I also keep <a class="link" href="/notes/">engineering notes</a> on how this site works.</p></div>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="entry">
+        <span class="label">Get in touch</span>
+        <div>
+          <button class="email" type="button" data-copy-email={email} aria-label={`Copy email address, ${email}`}>
+            <span class="address" aria-hidden="true">{[...masked].map(char => <span class:list={{ mark: char === '*' }}>{char}</span>)}</span>
+          </button>
+          <span class="visually-hidden" role="status" data-email-status></span>
+          <p><a href="https://github.com/Merlinkk">GitHub ↗</a> · <a href="https://www.linkedin.com/in/anshulkdev">LinkedIn ↗</a> · <a href="https://x.com/Anshulkpdev">X ↗</a></p>
+        </div>
+      </div>
+    </section>
   </div>
 </Base>
-
 <style>
-  .about-prose {
-    margin-top: 0.5rem;
+  section { margin-top: 56px; }
+  h2 { margin-bottom: 18px; }
+  .entry { display: grid; grid-template-columns: 26% 1fr; gap: 22px; border-top: 1px solid var(--line); padding: 24px 0; }
+  .entry p, ul { margin-top: 10px; }
+  ul { padding-left: 20px; }
+  #contact a { color: var(--accent); }
+  .email { display: inline-flex; padding: 4px 0 8px; color: var(--ink); }
+  .address { display: inline-flex; font: 500 clamp(1.1rem, 2.6vw, 1.5rem) var(--pixel);
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat; transition: background-size .35s var(--ease-out); }
+  /* Fixed-width cells keep the line still while characters scramble. */
+  .address span { display: inline-block; width: .62em; text-align: center; transition: color .2s; }
+  /* The pixel asterisk is small and sits high: enlarge and center it without changing the cell width. */
+  .address .mark { color: var(--accent); scale: 1.5; translate: 0 .24em; }
+  .email:is(:hover, :focus-visible) .address { background-size: 100% 1px; }
+  .email[data-copied] .address span { color: var(--accent); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 670px) { .entry { grid-template-columns: 1fr; gap: 12px; } }
+  summary { font-size:1.3rem; font-weight:650; }
+  .timeline .entry { border-left:1px solid var(--line); padding-left:18px; }
+  .timeline .entry:hover, summary:hover { color:var(--accent); border-left-color:var(--accent); }
+  details[open] > :not(summary) { animation:rise .3s both; }
+  @supports (animation-timeline:view()) {
+    .timeline .entry { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 95%; }
   }
-
-  .about-lead {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--body);
-    margin-bottom: 1.25rem;
-  }
-
-  .about-highlights {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .about-highlights li {
-    font-size: 13px;
-    color: var(--muted);
-    font-family: var(--mono);
-    padding-left: 1.2em;
-    position: relative;
-  }
-
-  .about-highlights li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  .about-section {
-    margin-bottom: 3rem;
-  }
-
-  .about-sec-title {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    text-transform: lowercase;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.5rem;
-  }
-
-  .sec-prefix {
-    color: var(--accent);
-    margin-right: 6px;
-  }
-
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .timeline-item {
-    padding: 1.25rem 1.5rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-  }
-
-  .timeline-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.75rem;
-  }
-
-  .timeline-role {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-
-  .timeline-company {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--accent);
-    margin-top: 3px;
-  }
-
-  .timeline-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 3px;
-    flex-shrink: 0;
-  }
-
-  .timeline-duration {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .timeline-location {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    opacity: 0.7;
-  }
-
-  .timeline-desc {
-    font-size: 13px;
-    color: var(--body);
-    line-height: 1.6;
-    margin: 0 0 0.75rem;
-  }
-
-  .timeline-achievements {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .timeline-achievements li {
-    font-size: 12.5px;
-    color: var(--muted);
-    font-family: var(--mono);
-    padding-left: 1.2em;
-    position: relative;
-  }
-
-  .timeline-achievements li::before {
-    content: '·';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  .proj-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .about-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    overflow: hidden;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.85rem 1.25rem;
-    text-decoration: none;
-    color: var(--body);
-    font-size: 13px;
-    transition: background 0.12s;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .contact-link:last-child {
-    border-bottom: none;
-  }
-
-  .contact-link:hover {
-    background: var(--card);
-    color: var(--ink);
-  }
-
-  .contact-label {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    min-width: 80px;
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 540px) {
-    .timeline-head {
-      flex-direction: column;
-    }
-    .timeline-meta {
-      align-items: flex-start;
-    }
-  }
+  @keyframes rise { from { opacity:.5; translate:0 8px; } }
 </style>
+<script>
+  import { animate, stagger } from 'motion';
+  import { easing } from '../lib/motion';
+  import { onPage } from '../lib/page';
+  onPage(signal => {
+    const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    if (!button) return;
+    const real = button.dataset.copyEmail!;
+    const cells = [...button.querySelectorAll<HTMLElement>('.address span')];
+    const masked = cells.map(cell => cell.textContent).join('');
+    const status = document.querySelector<HTMLElement>('[data-email-status]')!;
+    const glyphs = '*#%&$@<>/=+01';
+    let frame = 0;
+    let timer = 0;
+    let copied = false;
+
+    // Characters that differ flicker through random glyphs, then settle on the target, left to right.
+    function decode(target: string, step = 20) {
+      cancelAnimationFrame(frame);
+      const start = performance.now();
+      const tick = (now: number) => {
+        let done = true;
+        cells.forEach((cell, i) => {
+          const char = target[i] ?? ' ';
+          if (now - start >= 60 + i * step) cell.textContent = char;
+          else if (cell.textContent !== char) { done = false; cell.textContent = glyphs[(Math.random() * glyphs.length) | 0]; }
+          cell.classList.toggle('mark', cell.textContent === '*');
+        });
+        if (!done) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+    const rest = () => { if (!copied) decode(button.matches(':hover, :focus-visible') ? real : masked, 12); };
+    button.addEventListener('pointerenter', () => { if (!copied) decode(real); }, { signal });
+    button.addEventListener('focus', () => { if (!copied) decode(real); }, { signal });
+    button.addEventListener('pointerleave', rest, { signal });
+    button.addEventListener('blur', rest, { signal });
+
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(real); }
+      catch { location.href = 'mailto:' + real; return; }
+      copied = true;
+      button.dataset.copied = '';
+      status.textContent = 'Email address copied';
+      animate(cells, { y: [0, -8, 0] }, { duration: 0.45, delay: stagger(0.016), ease: easing });
+      decode('copied to clipboard', 14);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copied = false;
+        delete button.dataset.copied;
+        status.textContent = '';
+        rest();
+      }, 1500);
+    }, { signal });
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+  });
+</script>

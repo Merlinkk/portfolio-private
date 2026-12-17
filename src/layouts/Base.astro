@@ -1,259 +1,88 @@
 ---
-import { getCollection } from 'astro:content';
-import { projects } from '../data/projects';
+import Island from '../components/Island.astro';
 import Icon from '../components/Icon.astro';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
+  context?: string;
 }
 
-const { title, description = "anshul kashyap — full-stack developer. react, next.js, node; notes, projects, and handmade web things." } = Astro.props;
-
-const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-const notes = (await getCollection('notes')).sort(
-  (a, b) => b.data.tended.valueOf() - a.data.tended.valueOf()
-);
-
-const path = Astro.url.pathname;
-const isActive = (prefix: string) =>
-  prefix === '/' ? path === '/' : path.startsWith(prefix);
-
-const paletteItems = [
-  { title: '~/ home', href: '/', kind: 'page' },
-  { title: 'writing/', href: '/writing/', kind: 'page' },
-  { title: 'notes/', href: '/notes/', kind: 'page' },
-  { title: 'projects/', href: '/projects/', kind: 'page' },
-  { title: 'about/', href: '/about/', kind: 'page' },
-  { title: 'resume/', href: '/resume/', kind: 'page' },
-  ...writing.map((p) => ({ title: p.data.title, href: `/writing/${p.id}/`, kind: 'post' })),
-  ...notes.map((n) => ({ title: n.data.title, href: `/notes/${n.id}/`, kind: 'note' })),
-];
+const { title, context, description = "Anshul Kashyap, software engineer at Optmyzr. Web projects and writing." } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="lab" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Anshul’s writing" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-pixel-triangle.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
-      // Runs before paint so the chosen skin/mode never flashes.
-      document.documentElement.dataset.skin = localStorage.getItem('skin') || 'lab';
-      document.documentElement.dataset.mode = localStorage.getItem('mode') || 'dark';
+      try {
+        const root = document.documentElement;
+        // Lets CSS paint the island in its scripted state before island.ts runs (no jump on navigation).
+        root.dataset.js = '';
+        if (matchMedia('(min-width: 521px)').matches) root.dataset.wide = '';
+        if (localStorage.getItem('skin') === 'garden') root.dataset.skin = 'garden';
+        if (localStorage.getItem('mode') === 'light') root.dataset.mode = 'light';
+        // The client router copies <html> attributes from each new page. Keep the ones set in the browser.
+        document.addEventListener('astro:before-swap', event => {
+          const next = event.newDocument.documentElement;
+          for (const name of ['class', 'data-skin', 'data-mode', 'data-js', 'data-wide']) {
+            const value = root.getAttribute(name);
+            if (value === null) next.removeAttribute(name);
+            else next.setAttribute(name, value);
+          }
+        });
+      } catch {}
     </script>
+    {path === '/' && <script is:inline>
+      try {
+        // Intro only on a real page load, never after a client-side navigation.
+        if (document.readyState === 'loading' && !sessionStorage.getItem('intro-seen')) {
+          document.documentElement.dataset.intro = '';
+          window.setTimeout(() => delete document.documentElement.dataset.intro, 240);
+          sessionStorage.setItem('intro-seen', '1');
+        }
+      } catch {}
+    </script>}
   </head>
   <body>
-    <div class="switcher" role="group" aria-label="Design skin and theme">
-      <button class="mode-toggle tip" data-mode-toggle data-tip="toggle theme" aria-label="Toggle light/dark mode">
-        <Icon name="sun" size={15} />
-        <Icon name="moon" size={14} />
-      </button>
-      <div class="skin-menu" role="group" aria-label="Choose design skin">
-        <button class="skin-option tip" data-skin-btn="lab" data-tip="lab notebook" aria-label="Use lab notebook skin" aria-pressed="true">
-          <span class="skin-swatch skin-swatch-lab" aria-hidden="true"></span>
-        </button>
-        <button class="skin-option tip" data-skin-btn="garden" data-tip="catppuccin garden" aria-label="Use catppuccin garden skin" aria-pressed="false">
-          <span class="skin-swatch skin-swatch-garden" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-id">
-          <a class="rail-id-link" href="/">
-            <div class="avatar" aria-hidden="true"></div>
-            <div>
-              <div class="rail-name">anshul</div>
-              <div class="rail-sub">~ makes things</div>
-            </div>
-          </a>
-        </div>
-        <button class="search has-icon" data-palette-open>
-          <span style="display:inline-flex;align-items:center;gap:7px"><Icon name="search" size={13} /> search…</span>
-          <span class="kbd">ctrl k</span>
-        </button>
-        <p class="tree-label">// filesystem</p>
-        <ul class="tree">
-          <li>
-            <a href="/" class="has-icon" class:list={{ active: isActive('/') }}>
-              <span><Icon name="home" size={14} /> ~/</span>
-            </a>
-          </li>
-          <li>
-            <a href="/writing/" class="has-icon" class:list={{ active: isActive('/writing') }}>
-              <span><Icon name="pencil" size={14} /> writing/</span> <span class="count">{writing.length}</span>
-            </a>
-          </li>
-          <li>
-            <a href="/notes/" class="has-icon" class:list={{ active: isActive('/notes') }}>
-              <span><Icon name="sprout" size={14} /> notes/</span> <span class="count">{notes.length}</span>
-            </a>
-          </li>
-          <li>
-            <a href="/projects/" class="has-icon" class:list={{ active: isActive('/projects') }}>
-              <span><Icon name="folder" size={14} /> projects/</span> <span class="count">{projects.length}</span>
-            </a>
-          </li>
-          <li>
-            <a href="/about/" class="has-icon" class:list={{ active: isActive('/about') }}>
-              <span><Icon name="sprout" size={14} /> about/</span>
-            </a>
-          </li>
-          <li>
-            <a href="/resume/" class="has-icon" class:list={{ active: isActive('/resume') }}>
-              <span><Icon name="pencil" size={14} /> resume/</span>
-            </a>
-          </li>
-        </ul>
-        <div class="rail-foot">
-          <a class="has-icon" href="https://github.com/Merlinkk" rel="me noopener"><Icon name="github" size={13} /> github ↗</a>
-          <a class="has-icon" href="https://x.com/Anshulkpdev" rel="me noopener"><Icon name="x" size={12} /> x dot com ↗</a>
-          <a class="has-icon" href="https://www.linkedin.com/in/anshulkdev" rel="me noopener"><Icon name="linkedin" size={13} /> linkedin ↗</a>
-          <a class="has-icon" href="mailto:anshulkashyap2504@gmail.com"><Icon name="mail" size={13} /> mail ↗</a>
-          <a class="has-icon" href="/rss.xml"><Icon name="rss" size={13} /> rss ↗</a>
-        </div>
-      </aside>
-
-      <main class="main">
-        <slot />
-
-        <div class="col">
-          <footer>
-            <div class="badges" aria-label="88 by 31 pixel badges">
-              <span class="badge"><span class="led"></span>MERLINKK</span>
-              <span class="badge alt"><span class="led"></span>MADE W/ ASTRO</span>
-              <span class="badge"><span class="led"></span>BUN POWERED</span>
-              <span class="badge alt"><span class="led"></span>CTRL·K OK</span>
-            </div>
-            <div class="webring">
-              <span class="ring-label">uni webring:</span>
-              <a href="#">← prev</a>
-              <a href="#">ring</a>
-              <a href="#">next →</a>
-              <span class="ring-label">threadlocked:</span>
-              <a href="#">← prev</a>
-              <a href="#">next →</a>
-            </div>
-            <div class="colophon">
-              <span class="has-icon">made with <span class="icon-heart-wrap"><Icon name="heart" size={13} /></span> and build-time optimizations</span>
-              <span>© {new Date().getFullYear()} · <a href="/colophon/">colophon</a></span>
-            </div>
-          </footer>
-        </div>
-      </main>
-    </div>
-
-    <div class="palette" id="palette" hidden>
-      <div class="palette-box">
-        <input
-          class="palette-input"
-          id="palette-input"
-          type="text"
-          placeholder="jump to…"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <ul class="palette-list" id="palette-list">
-          {paletteItems.map((item) => (
-            <li data-search={item.title.toLowerCase()}>
-              <a href={item.href}>
-                <span>{item.title}</span>
-                <span class="palette-kind">{item.kind}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true"><div class="field"><i class="dots"></i><i class="trail"></i><i class="glow"></i></div><i class="ripple"></i></div>
+    <Island path={path} context={context} />
     <script>
-      // ---- skin switcher (persisted) ----
-      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]');
-      function applySkin(skin: string) {
-        document.documentElement.dataset.skin = skin;
-        localStorage.setItem('skin', skin);
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skinBtn === skin)));
-      }
-      buttons.forEach((b) => b.addEventListener('click', () => applySkin(b.dataset.skinBtn!)));
-      applySkin(document.documentElement.dataset.skin || 'lab');
-
-      // ---- light/dark mode toggle (persisted) ----
-      const modeBtn = document.querySelector<HTMLButtonElement>('[data-mode-toggle]');
-      modeBtn?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
-        document.documentElement.dataset.mode = next;
-        localStorage.setItem('mode', next);
-      });
-
-      // ---- command palette ----
-      const palette = document.getElementById('palette')!;
-      const input = document.getElementById('palette-input') as HTMLInputElement;
-      const list = document.getElementById('palette-list')!;
-      const items = [...list.querySelectorAll('li')];
-
-      function openPalette() {
-        palette.hidden = false;
-        input.value = '';
-        filter('');
-        input.focus();
-      }
-      function closePalette() {
-        palette.hidden = true;
-      }
-      function visibleItems() {
-        return items.filter((li) => !li.classList.contains('hidden'));
-      }
-      function select(li: Element | undefined) {
-        items.forEach((el) => el.classList.remove('selected'));
-        li?.classList.add('selected');
-      }
-      function filter(q: string) {
-        const query = q.trim().toLowerCase();
-        items.forEach((li) => {
-          li.classList.toggle('hidden', !li.dataset.search!.includes(query));
-        });
-        select(visibleItems()[0]);
-      }
-
-      document.querySelectorAll('[data-palette-open]').forEach((el) =>
-        el.addEventListener('click', openPalette)
-      );
-      palette.addEventListener('click', (e) => {
-        if (e.target === palette) closePalette();
-      });
-      input.addEventListener('input', () => filter(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-          e.preventDefault();
-          palette.hidden ? openPalette() : closePalette();
-          return;
-        }
-        if (palette.hidden) return;
-        if (e.key === 'Escape') closePalette();
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          const vis = visibleItems();
-          const current = vis.findIndex((li) => li.classList.contains('selected'));
-          const next = e.key === 'ArrowDown'
-            ? Math.min(current + 1, vis.length - 1)
-            : Math.max(current - 1, 0);
-          select(vis[next]);
-          vis[next]?.scrollIntoView({ block: 'nearest' });
-        }
-        if (e.key === 'Enter') {
-          const selected = list.querySelector('li.selected a') as HTMLAnchorElement | null;
-          if (selected) location.href = selected.href;
-        }
-      });
+      import '../lib/feedback';
+      import '../lib/smooth-scroll';
+      import '../lib/backdrop';
+      const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      const tick = () => {
+        // The footer is replaced on every navigation, so look the clock up each time.
+        const clock = document.querySelector('[data-clock]');
+        if (clock) clock.textContent = `${format.format(new Date()).replace(',', ' ·')} · Himachal Pradesh, India`;
+      };
+      document.addEventListener('astro:page-load', tick);
+      setInterval(tick, 30_000);
     </script>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} Anshul Kashyap<br /><small data-clock>Himachal Pradesh, India</small></span>
+      <a href="https://github.com/Merlinkk" rel="me"><Icon name="github" />GitHub</a>
+      <a href="https://www.linkedin.com/in/anshulkdev" rel="me"><Icon name="linkedin" />LinkedIn</a>
+      <a href="https://x.com/Anshulkpdev" rel="me"><Icon name="x" size={13} />X</a>
+      <a href="mailto:anshulkp.dev@gmail.com"><Icon name="mail" />Email</a>
+      <a href="/rss.xml"><Icon name="rss" />RSS</a>
+      <a href="/colophon/">Colophon</a>
+    </footer>
   </body>
 </html>

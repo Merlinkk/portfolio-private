@@ -1,0 +1,45 @@
+# Portfolio redesign
+
+- 2026-12-13 · Inspected the clean Astro-build checkout, all page templates, content, project data, shared layout and build scripts. Found seven projects, three posts and three notes. Astro requested its undeclared checker.
+- 2026-12-13 · Replaced the rail with sticky navigation, menu, search and footer. Preserved both palettes, font files and storage keys.
+- 2026-12-13 · Built the centered hero, responsive work and project widgets and the homepage sections. Edited project display names and summaries in the data file.
+- 2026-12-13 · Added generated waveform and contour illustrations, the project comparison index and case studies with optional actions.
+- 2026-12-13 · Unified public writing and RSS selection, preserved hash filters and added compact note previews and incoming links.
+- 2026-12-13 · Updated the profile, résumé controls, colophon and chart. GitHub counts use only displayed days and the offline chart says sample data.
+- 2026-12-13 · Token-free build generated 20 pages. Astro check passed with temporary @astrojs/check 0.9.12 and TypeScript 5.9.3. Verified 22 preview responses, internal destinations, RSS and note links. Deferred interactive and visual review per usage preference.
+- 2026-12-13 · Removed Garden notes from Home, navigation and search while preserving existing note URLs. Moved both featured projects below the intro and added smooth anchor scrolling, interaction feedback and an animated island disclosure.
+- 2026-12-13 · Captured first-pass Home at desktop, laptop, tablet and phone sizes. Reworked it around a centered two-line name, a local drafting grid and differently weighted Optmyzr and latest-writing modules.
+- 2026-12-13 · Added a glass island with deliberate hover, pinned navigation, active link feedback, modal search opening from the island and article progress.
+- 2026-12-13 · Replaced decorative project previews with documented ChatMate and Sahayog workflows. Added quieter article and case-study layouts, and moved the manual Game of Life demo to Colophon.
+- 2026-12-13 · Build produced 20 static pages and three RSS entries. Astro check found no diagnostics. Chromium checked six viewport widths, keyboard and touch interactions, progress, notes, filters, persisted appearance and reduced motion. Fixed Escape dismissal during testing.
+- 2026-12-13 · Replaced the seeded GitHub fallback chart with a profile link. The chart now appears only when contribution data is available.
+- 2026-12-13 · Rebuilt the island around compact route context, capsule-wide hover intent, pinned navigation, inline appearance controls and measured search transitions.
+- 2026-12-13 · Timed the drafting frame, masked name, widget entrances and scroll cue. Added eased pointer lighting, widget edge highlights and SVG signal feedback.
+- 2026-12-13 · Chromium captures exposed a production time-unit conversion issue. Normalized both milliseconds and seconds before handing CSS timing tokens to Web Animations.
+- 2026-12-13 · Captured five-frame studies of arrival and search. Chromium verified hover and pinning, timed search, focus return, reading progress, widget feedback, tablet and touch layouts, static navigation and reduced motion from 320 to 1440 pixels.
+- 2026-12-13 · Centered a single island surface with separate text layers, consolidated routes and adopted Motion for layout, the homepage sequence, pointer springs and project diagrams.
+- 2026-12-13 · Inspected the Motion documentation and live examples, verified the Motion 15.0.2 vanilla exports, and kept cross-document navigation on the native View Transition API.
+- 2026-12-13 · Verified the production build, centered geometry during an interrupted morph, and a real Chromium route transition. Captured live animation frames for review.
+- 2026-12-17 · Audited staged Motion sequences, native page transitions, project data and the existing reading indicator before refining them.
+- 2026-12-17 · Added the pixel AK and glider, short reading label, recent pages, highlighted matches and palette actions.
+- 2026-12-17 · Retimed the hero to 1.1 seconds, added widget drift and a memory diagram, and expanded About with Optmyzr work and personal tooling.
+- 2026-12-17 · Verified all seven workflow concepts against local project descriptions and added linked SVG previews with finite playback.
+- 2026-12-17 · Added replayable sample meetings and incidents, engineering trade-offs, named project transitions and next-project links.
+- 2026-12-17 · Added a featured article, quieter hash filters, reading estimates, anchored contents, position recovery, code copying and image zoom.
+- 2026-12-17 · Added the interactive Colophon, renamed Engineering notes and used the embedded PDF modification date for the résumé.
+- 2026-12-17 · Astro check and production build passed. Chrome verified touch, reduced motion, glider shape, keyboard search and reading progress. Moved navigation opt-in to the document head after a transition warning.
+- 2026-12-17 · Added bounded grid afterglow, a short boundary glider, architecture summaries and animated answer and incident highlights.
+- 2026-12-17 · Added pointer-directed arrows and restrained button movement with reduced-motion and touch guards.
+- 2026-12-17 · Verified Chrome rendered the embedded one-page PDF and corrected wrapped caption alignment and contrast on project cards.
+- 2026-12-17 · Final Astro check passed across 41 files and built 20 pages. Chrome verified history, filter selection, focus return, Life controls, static navigation, seven static previews and reduced-motion touch layouts at 320, 390, 768, 1061 and 1440 px. Captures are in assets/portfolio-motion.
+- 2026-12-17 · Motion ignores the OS reduced-motion setting by user decision. Motion's internal flag is pinned off in `src/lib/motion.ts`, and the router's reduced-motion CSS is overridden in `global.css`.
+- 2026-12-17 · The navbar has no AK mark and is always open on desktop. Resume is a text link to `/resume.pdf`. The résumé page is removed, and `/resume` redirects to the PDF.
+- 2026-12-17 · Added Lenis smooth scroll, Geist Pixel for `.label` only, a footer clock and a list layout for projects (`ProjectList.astro`). The original hero is kept.
+- 2026-12-17 · Switched to Astro's ClientRouter. Page scripts set up through `onPage` in `src/lib/page.ts`. A head script carries `<html>` attributes across swaps. Writing tag filters also run after the tag click, because the router fires no hashchange.
+- 2026-12-17 · Production preview verified: no reloads across navigation, the navbar, theme, filters, article tools, case-study replay, Life widget and back/forward all work.
+- 2026-12-17 · Contact email is a copy button with a ✱ marker in Geist Pixel. Same-page #links glide through Lenis only; the router no longer also jumps.
+- 2026-12-17 · Desktop navbar docks: past 120px of scroll the top island tucks up and a vertical rail slides in from the right edge (icons, hover labels, theme, search, reading progress).
+- 2026-12-17 · Lenis honored the OS reduced-motion setting and cut the wheel glide. Set `respectReducedMotion: false` and a 1.2s expo glide. Measured 0.85s glide per step at 60fps with no dropped frames.
+- 2026-12-17 · The dotted grid is now one fixed backdrop on every page (`Base.astro`, `src/lib/backdrop.ts`), with larger dots, the mouse spotlight and trail, and one accent ripple per page view. The ripple starts at the click that led to the page, or at the center on a fresh load. Measured 60fps during the ripple.
+- 2026-12-17 · Added a theme-aware SVG cursor (inline data URLs in `global.css`, link variant with a dot), stack chips with Simple Icons logos read at build time (text badges for C#, AWS and Photoshop), dots shown only in the side margins except under the home hero, and a masked email that decodes on hover and copies on click.
+- 2026-12-17 · Type changed: Geist for body text, Geist Pixel Triangle for headings, labels and the contact email (one weight, faked bold switched off), JetBrains Mono kept for meta and code. Hanken Grotesk and Pixel Square files removed. Dark-mode links get a hollow arrow cursor; light mode keeps the dot.

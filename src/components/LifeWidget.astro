@@ -1,56 +1,111 @@
 ---
-// Conway's Game of Life, 26×26, drawn in the active skin's accent color.
+const size = 12;
+const initial = [27, 40, 50, 51, 52];
 ---
-
-<canvas class="life-widget" data-life width="26" height="26" aria-hidden="true"></canvas>
+<figure data-life data-size={size} data-seed={initial.join(',')}>
+  <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Conway’s Game of Life grid">
+    {Array.from({ length: size * size }, (_, cell) => (
+      <rect x={cell % size + .1} y={Math.floor(cell / size) + .1} width=".8" height=".8" rx=".07"
+        data-live={initial.includes(cell) ? '' : undefined} />
+    ))}
+  </svg>
+  <figcaption>
+    <h3>Conway’s Game of Life</h3>
+    <p>Step through a glider and watch five cells move diagonally across the grid.</p>
+    <div class="controls" hidden>
+      <button class="action" data-play>Play</button>
+      <label>Speed <select><option value="800">Slow</option><option value="400" selected>Normal</option><option value="160">Fast</option></select></label>
+      <button class="action" data-step>Step</button>
+      <button class="action" data-reset>Reset</button>
+      <span class="meta" role="status">Generation 0</span>
+    </div>
+  </figcaption>
+</figure>
 
 <script>
-  document.querySelectorAll<HTMLCanvasElement>('[data-life]').forEach((canvas) => {
-    if (canvas.dataset.lifeReady === 'true') return;
-    canvas.dataset.lifeReady = 'true';
+  import { onPage } from '../lib/page';
+  onPage(signal => {
+    const cleanups: (() => void)[] = [];
+    for (const widget of document.querySelectorAll<HTMLElement>('[data-life]')) {
+      const size = Number(widget.dataset.size);
+      const seed = new Set(widget.dataset.seed!.split(',').map(Number));
+      const cells = [...widget.querySelectorAll('rect')];
+      const status = widget.querySelector<HTMLElement>('[role="status"]')!;
+      let live = seed;
+      let generation = 0;
 
-    const ctx = canvas.getContext('2d')!;
-    const N = 26;
-    let grid = Array.from({ length: N * N }, () => (Math.random() < 0.22 ? 1 : 0));
-
-    const accent = () =>
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-
-    function draw() {
-      ctx.clearRect(0, 0, N, N);
-      ctx.fillStyle = accent();
-      for (let i = 0; i < N * N; i++) {
-        if (grid[i]) ctx.fillRect(i % N, Math.floor(i / N), 1, 1);
+      function render() {
+        cells.forEach((cell, index) => cell.toggleAttribute('data-live', live.has(index)));
+        status.textContent = `Generation ${generation}`;
       }
-    }
-
-    function step() {
-      const next = new Array(N * N).fill(0);
-      for (let y = 0; y < N; y++) {
-        for (let x = 0; x < N; x++) {
-          let alive = 0;
-          for (let dy = -1; dy <= 1; dy++)
+      function step() {
+        const next = new Set<number>();
+        cells.forEach((_, index) => {
+          const column = index % size;
+          const row = Math.floor(index / size);
+          let neighbors = 0;
+          for (let dy = -1; dy <= 1; dy++) {
             for (let dx = -1; dx <= 1; dx++) {
               if (!dx && !dy) continue;
-              alive += grid[((y + dy + N) % N) * N + ((x + dx + N) % N)]!;
+              const x = (column + dx + size) % size;
+              const y = (row + dy + size) % size;
+              if (live.has(y * size + x)) neighbors++;
             }
-          const i = y * N + x;
-          next[i] = grid[i] ? (alive === 2 || alive === 3 ? 1 : 0) : alive === 3 ? 1 : 0;
-        }
+          }
+          if (neighbors === 3 || (neighbors === 2 && live.has(index))) next.add(index);
+        });
+        live = next;
+        generation++;
+        render();
       }
-      // keep it alive: sprinkle a cell when population gets low
-      if (next.reduce((a, b) => a + b, 0) < N) next[Math.floor(Math.random() * N * N)] = 1;
-      grid = next;
-      draw();
+      const play = widget.querySelector('button')!;
+      const speed = widget.querySelector('select')!;
+      let timer = 0;
+      function playback(enabled: boolean) {
+        clearInterval(timer);
+        timer = enabled ? window.setInterval(step, Number(speed.value)) : 0;
+        play.textContent = enabled ? 'Pause' : 'Play';
+        status.setAttribute('aria-live', enabled ? 'off' : 'polite');
+      }
+      play.onclick = () => playback(!timer);
+      speed.onchange = () => playback(!!timer);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) playback(false);
+      });
+      observer.observe(widget);
+      cleanups.push(() => { observer.disconnect(); clearInterval(timer); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) playback(false); }, { signal });
+      widget.querySelector('[data-step]')!.addEventListener('click', () => { playback(false); step(); });
+      widget.querySelector('[data-reset]')!.addEventListener('click', () => {
+        playback(false);
+        live = seed;
+        generation = 0;
+        render();
+      });
+      widget.querySelector<HTMLElement>('.controls')!.hidden = false;
     }
-
-    draw();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(step, 450);
-    }
-    new MutationObserver(draw).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-skin', 'data-mode'],
-    });
+    return () => cleanups.forEach(cleanup => cleanup());
   });
 </script>
+
+<style>
+  figure {
+    display: grid;
+    grid-template-columns: min(35%, 150px) 1fr;
+    align-items: center;
+    gap: clamp(12px, 4vw, 26px);
+    padding: clamp(14px, 3vw, 22px);
+    margin-top: 42px;
+    background: var(--panel-sheen), var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  svg { display: block; width: 100%; }
+  rect { fill: var(--line); transition: fill var(--quick); }
+  rect[data-live] { fill: var(--accent); }
+  p { margin-top: 8px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .action { padding: 5px 10px; }
+  select { font:inherit; background:var(--card); color:var(--ink); }
+  @media(max-width:520px) { figure {grid-template-columns:1fr} svg {max-width:155px} }
+</style>

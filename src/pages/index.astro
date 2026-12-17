@@ -1,165 +1,252 @@
 ---
-import { getCollection } from 'astro:content';
+import Memory from '../components/Memory.astro';
 import Base from '../layouts/Base.astro';
-import LifeWidget from '../components/LifeWidget.astro';
+import Icon from '../components/Icon.astro';
 import Heatmap from '../components/Heatmap.astro';
-import Cloud from '../components/decor/Cloud.astro';
-import InkWash from '../components/decor/InkWash.astro';
-import Petal from '../components/decor/Petal.astro';
-import SakuraBranch from '../components/decor/SakuraBranch.astro';
-import Stamp from '../components/decor/Stamp.astro';
-import Torii from '../components/decor/Torii.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Posts from '../components/Posts.astro';
 import { projects } from '../data/projects';
-import { backlinkCount } from '../lib/garden';
+import { publishedPosts, formatDate, readingTime } from '../lib/collections';
+import * as icons from 'simple-icons';
 
-const posts = (await getCollection('writing', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
-
-const notes = (await getCollection('notes'))
-  .sort((a, b) => b.data.tended.valueOf() - a.data.tended.valueOf())
-  .slice(0, 2);
-
-const allPosts = await getCollection('writing', ({ data }) => !data.draft);
-const tagCounts = new Map<string, number>();
-for (const p of allPosts) for (const t of p.data.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
-const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
-
-const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
-
-const stack = [
-  'typescript', 'javascript', 'python', 'java', 'php',
-  'react', 'next.js', 'tailwind', 'node.js', 'express', 'bun',
-  'mongodb', 'postgresql', 'firebase', 'aws',
-  'git', 'docker', 'figma', 'photoshop', 'blender',
+const selected = projects.filter(project => project.featured);
+const posts = await publishedPosts();
+// Logos from Simple Icons, read at build time. Brands it does not carry get a short text badge instead.
+const stack: [name: string, icon: keyof typeof icons | null, badge?: string][] = [
+  ['TypeScript', 'siTypescript'], ['JavaScript', 'siJavascript'], ['C#', null, 'C#'], ['Python', 'siPython'], ['Java', 'siOpenjdk'], ['PHP', 'siPhp'],
+  ['React', 'siReact'], ['Next.js', 'siNextdotjs'], ['Tailwind', 'siTailwindcss'], ['Node.js', 'siNodedotjs'], ['Express', 'siExpress'], ['Bun', 'siBun'],
+  ['MongoDB', 'siMongodb'], ['PostgreSQL', 'siPostgresql'], ['Firebase', 'siFirebase'], ['AWS', null, 'aws'],
+  ['Git', 'siGit'], ['Docker', 'siDocker'], ['Figma', 'siFigma'], ['Photoshop', null, 'Ps'], ['Blender', 'siBlender'],
 ];
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toLowerCase();
+const latest = posts[0];
 ---
 
-<Base title="anshul — makes things">
-  <div class="hero">
-    <div class="hero-decor" aria-hidden="true">
-      <InkWash class="decor decor-wash" />
-      <Cloud class="decor decor-cloud" />
-      <SakuraBranch class="decor decor-branch" />
-      <Torii class="decor decor-torii" />
-      <Petal class="decor decor-petal petal-a" />
-      <Petal class="decor decor-petal petal-b" />
-      <Petal class="decor decor-petal petal-c" />
-      <Stamp class="decor-stamp stamp-a" mark="◈" />
-      <Stamp class="decor-stamp stamp-b" mark="┼" />
+<Base title="Anshul Kashyap — Software engineer">
+  <header class="hero" data-blueprint>
+    <div class="boundary" aria-hidden="true">
+      <svg viewBox="0 0 5 5">
+        {['M1 0h1v1H1zM2 1h1v1H2zM0 2h3v1H0z','M0 1h1v1H0zM2 1h1v1H2zM1 2h2v1H1zM1 3h1v1H1z','M2 1h1v1H2zM0 2h1v1H0zM2 2h1v1H2zM1 3h2v1H1z','M1 1h1v1H1zM2 2h2v1H2zM1 3h2v1H1z'].map((d,i) => <path d={d} style={{animationDelay:2+i*.25+'s'}} />)}
+      </svg>
     </div>
-    <div class="col">
-      <LifeWidget />
-      <div class="life-widget-mirror">
-        <LifeWidget />
+    <div class="draft-frame" aria-hidden="true"><b class="draft-line"></b><b class="draft-line"></b><span></span><i></i><i></i><i></i><i></i></div>
+    <div class="composition">
+      <div class="identity">
+        <h1><span><b>Anshul</b></span> <span><b>Kashyap</b></span></h1>
+        <p>I build web products, automation tools and AI workflows at Optmyzr.</p>
       </div>
-      <p class="eyebrow">anshul kashyap <span class="dot-sep">·</span> full-stack dev <span class="dot-sep">·</span> india</p>
-      <h1>
-        <span class="name">hey, i'm anshul.</span><br />
-        i build for the <span class="kw1">web</span> and ship things that <span class="kw2">matter</span>.
-      </h1>
-      <ul class="bio">
-        <li>cse undergrad at <a href="https://www.chitkara.edu.in">Chitkara University</a> (kalvium software product engineering, class of 2027).</li>
-        <li>software developer intern on the device platform team at <a href="https://www.lowes.com">Lowe's India</a> — internal tooling with react, node, and grafana.</li>
-        <li>i freelance too — <a href="/projects/">landing pages and full-stack builds</a> for small businesses.</li>
-        <li>hackathon finalist ×2 — <a href="/projects/">sahayog</a> at smart india hackathon 2024, <a href="/projects/">chatmate</a> at hackindia 2024.</li>
-        <li>open to interesting work — mail me at <a href="mailto:anshulkashyap2504@gmail.com">anshulkashyap2504@gmail.com</a>.</li>
-      </ul>
+      <a class="module current" href="/about/#experience">
+        <div class="module-top"><span class="label">Current work</span><span class="emblem live-dot"></span></div>
+        <div class="work-title"><h2>Optmyzr</h2><p>Software engineer</p><p class="detail">I help advertisers build campaigns and automate repetitive tasks.</p></div>
+        <div class="module-foot"><span class="meta">C# / React / PHP</span><Icon name="arrow" size={18} /></div>
+      </a>
+      <a class="module writing" href={latest ? `/writing/${latest.id}/` : '/writing/'}>
+        <div class="module-top"><span class="label">{latest ? 'Latest writing' : 'Writing'}</span>{latest?.id.startsWith('kioku-') && <Memory />}</div>
+        <h2>{latest?.id.startsWith('kioku-') ? 'How I gave my AI co‑writer a memory' : latest?.data.title ?? 'Browse writing'}</h2>
+        <span class="editorial-rule" aria-hidden="true"></span>
+        <div class="module-foot">
+          {latest && <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}<br />{readingTime(latest.body)}</time>}
+          <Icon name="arrow" size={18} />
+        </div>
+      </a>
     </div>
-  </div>
+    <a href="#selected-work" class="explore"><span class="label">Explore selected work</span><Icon name="arrow" size={16} /></a>
+  </header>
 
-  <div class="col">
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-label"><b>##</b> writing/</h2>
-        <a class="sec-more" href="/writing/">all posts <span class="mv">→</span></a>
+  <div class="wrap home-content">
+    <section id="selected-work" data-work-entry>
+      <div class="row">
+        <h2>Selected work</h2>
+        <a class="link" href="/projects/">All projects <Icon name="arrow" /></a>
       </div>
-      <div class="pills">
-        <a class="pill active" href="/writing/">all <span class="n">({allPosts.length})</span></a>
-        {topTags.map(([tag, count]) => (
-          <a class="pill" href={`/writing/#${tag}`}>{tag} <span class="n">({count})</span></a>
-        ))}
-      </div>
-      <ul class="posts">
-        {posts.map((post) => (
-          <li>
-            <a href={`/writing/${post.id}/`}>
-              <span class="post-title">{post.data.title}</span>
-              <span class="post-date">{fmt(post.data.date)}</span>
-              <span class="post-desc">
-                {post.data.description}
-                <span class="post-tags">
-                  {post.data.tags.map((t) => <span class="tag">{t}</span>)}
-                </span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ProjectList projects={selected} />
     </section>
-
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-label"><b>##</b> notes/ <span class="sec-aside">— the garden</span></h2>
-        <a class="sec-more" href="/notes/">wander in <span class="mv">→</span></a>
+    <section class="block">
+      <div class="row">
+        <h2>Writing</h2>
+        <a class="link" href="/writing/">All posts <Icon name="arrow" /></a>
       </div>
-      <p class="garden-note-intro">
-        rougher than the blog, tended irregularly. notes link to each other; backlinks are computed at build time.
-      </p>
-      <div class="notes">
-        {notes.map((note) => (
-          <a class="note" href={`/notes/${note.id}/`}>
-            <span class="note-title">{note.data.title}</span>
-            <span class="note-body">{note.data.summary}</span>
-            <span class="note-meta">
-              <b>{backlinkCount(note.id)} backlink{backlinkCount(note.id) === 1 ? '' : 's'}</b> · tended {fmt(note.data.tended)}
-            </span>
-          </a>
-        ))}
-      </div>
+      <Posts posts={posts} compact />
     </section>
-
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-label"><b>##</b> projects/</h2>
-        <a class="sec-more" href="/projects/">all projects <span class="mv">→</span></a>
-      </div>
-      <div class="projects">
-        {featured.map((p) => (
-          <a class="project" href={p.href}>
-            <div class={`thumb thumb-${p.thumb}`} data-glyph={p.glyph} aria-hidden="true"></div>
-            <div class="project-info">
-              <div class="project-title">{p.name} <span class="arrow">↗</span></div>
-              <div class="project-desc">{p.description}</div>
-            </div>
-          </a>
-        ))}
-      </div>
-      <ul class="project-list">
-        {rest.map((p) => (
-          <li><a href={p.href}>{p.name}</a> <span class="dash">—</span> {p.description}</li>
-        ))}
-      </ul>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-label"><b>##</b> stack</h2>
-      </div>
-      <div class="pills" style="margin-bottom: 8px">
-        {stack.map((t) => <span class="tag" style="font-size: 11.5px; padding: 3px 10px">{t}</span>)}
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-label"><b>##</b> activity</h2>
-      </div>
-      <Heatmap />
-    </section>
+    <div class="lower block">
+      <section>
+        <h2 class="label">My stack</h2>
+        <ul class="stack">
+          {stack.map(([name, icon, badge]) => (
+            <li>{icon ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={(icons[icon] as { path: string }).path} /></svg> : <b aria-hidden="true">{badge}</b>}{name}</li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2 class="label">GitHub activity</h2>
+        <Heatmap />
+      </section>
+    </div>
   </div>
 </Base>
+
+<script>
+  import '../lib/home-motion';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - var(--island-space));
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding: 58px var(--edge) 35px;
+  }
+  .boundary { display:none; }
+  @media (min-width:1061px) {
+    .boundary { display:block; position:absolute; bottom:120px; left:9%; width:32px; fill:var(--accent); opacity:.42; animation:travel 3s steps(3) 2s; }
+    .boundary path { opacity:0; animation:blink 1s steps(1) 3; }
+  }
+  @keyframes blink { 0% {opacity:1} 25%,100% {opacity:0} }
+  @keyframes travel { to { translate:19.2px 19.2px; } }
+  .draft-frame {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 46px var(--edge) 86px;
+  }
+  .draft-line {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--guide);
+  }
+  .draft-line:first-child { top: 0; }
+  .draft-line:nth-child(2) { bottom: 0; }
+  .draft-frame span { position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--guide); transform-origin: center top; }
+  .draft-frame i { position: absolute; width: 13px; height: 13px; border-color: var(--line-strong); border-style: solid; }
+  .draft-frame i:nth-of-type(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+  .draft-frame i:nth-of-type(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+  .draft-frame i:nth-of-type(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+  .draft-frame i:nth-of-type(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+  .composition {
+    width: min(100%, 1270px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 30px clamp(24px, 4vw, 70px);
+  }
+  .identity { grid-area: 1 / 2; text-align: center; padding-block: 16px 24px; }
+  h1 {
+    font-size: clamp(98px, 11.8vw, 180px);
+    font-kerning: normal;
+    line-height: .9;
+    text-wrap: nowrap;
+  }
+  h1 span { display: block; overflow: clip; padding: .055em .12em .12em; margin-block: -.04em; }
+  h1 b { display: block; font-weight: inherit; }
+  .identity p {
+    color: var(--body);
+    font-size: clamp(16px, 1.45vw, 21px);
+    letter-spacing: -.02em;
+    margin-top: 26px;
+  }
+
+  .module {
+    grid-row: 1;
+    width: min(100%, 236px);
+    position: relative;
+    display: grid;
+    gap: 13px;
+    padding: 17px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--panel-sheen), var(--card);
+    box-shadow: 0 10px 28px #0002;
+    translate: calc(var(--dx, 0px) + var(--drift, 0px)) calc(var(--lift, 0px) + var(--dy, 0px));
+    transition: border-color var(--standard), box-shadow var(--standard);
+  }
+  .module:is(:hover,:focus-visible) { border-color: var(--line-strong); box-shadow: 0 13px 30px #0004; }
+  .module::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120px 86px at var(--edge-x,50%) var(--edge-y,50%), var(--accent), transparent);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .module:hover::after { opacity: .66; }
+  }
+  .editorial-rule { display: block; width: 100%; height: 1px; background: color-mix(in srgb, var(--accent) 64%, transparent); transform: scaleX(.22); transform-origin: left; }
+  .module :is(.module-top,.module-foot) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .module :global(svg) { color: var(--accent); }
+  .module h2 { font-size: 21px; }
+  .current { grid-column: 1; justify-self: end; margin-bottom: 126px; }
+  .work-title h2 { font-size: 28px; }
+  .work-title p { font-size: 15px; margin-top: 4px; }
+  .identity p { max-width: 39ch; margin-inline: auto; text-wrap: balance; }
+  .work-title .detail { margin-top:10px; color:var(--body); font-size:14px; }
+  .module-foot .meta { transition: translate .24s; }
+  .current:is(:hover,:focus-visible) .meta { translate:4px; }
+  .hero[data-lit] .draft-frame i { border-color:color-mix(in srgb,var(--accent) 45%,var(--guide)); }
+  .draft-frame i { transition:border-color .24s; }
+  .module { transition:translate .22s ease-out, border-color .25s; }
+  .current .module-foot { border-top: 1px solid var(--line); padding-top: 11px; }
+  .writing { grid-column: 3; margin-top: 126px; width: min(100%, 220px); }
+  .writing h2::first-letter { text-transform: uppercase; }
+  .writing .module-foot { margin-top: 4px; }
+  .explore { justify-self: center; display: inline-flex; align-items: center; gap: 12px; padding: 8px 12px; }
+  .explore :global(.icon-arrow) { color: var(--accent); rotate: 90deg; }
+  .explore:is(:hover,:focus-visible) :global(.icon-arrow) { transform: translateX(3px); }
+  .home-content { padding-top: clamp(46px, 8vw, 108px); }
+  #selected-work::before {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-bottom: 22px;
+    background: linear-gradient(90deg, var(--accent) 22px, var(--line) 22px);
+    transform-origin: left;
+  }
+  .home-content .row h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; border-top: 1px solid var(--line); padding-top: 30px; font-size: 16px; }
+  .lower h2 { margin-bottom: 14px; }
+
+  :global(html[data-intro] .backdrop), :global(html[data-intro]) :is(.draft-frame,.identity p,.module,.explore) { opacity: 0; }
+  :global(html[data-intro]) h1 b { transform: translateY(112%); }
+  #selected-work[data-entered]::before { animation: draw-line 540ms var(--arrival-ease) both; }
+  @keyframes draw-line { from { transform: scaleX(.025); } to { transform: scaleX(1); } }
+  @media (max-width: 1060px) {
+    .composition { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 680px); gap: 26px 16px; }
+    .identity { grid-area: 1 / 1 / 2 / -1; padding: 0; }
+    h1 { font-size: clamp(76px, 14vw, 145px); }
+    .module { grid-row: 2; align-self: stretch; margin: 0; }
+    .writing { grid-column: 2; }
+  }
+  @media (max-width: 680px) { .lower { grid-template-columns: 1fr; } }
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+  .stack li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--body); font-size: 14px; line-height: 1.3; transition: border-color var(--quick), color var(--quick), translate .2s var(--ease-out); }
+  .stack svg { width: 14px; height: 14px; flex: none; fill: var(--muted); transition: fill var(--quick); }
+  .stack b { display: grid; place-items: center; min-width: 14px; height: 14px; padding: 0 2px; border-radius: 3px; background: var(--muted); color: var(--card); font: 700 8.5px/1 var(--mono); transition: background-color var(--quick); }
+  .stack li:hover { border-color: var(--accent); color: var(--ink); translate: 0 -1px; }
+  .stack li:hover svg { fill: var(--accent); }
+  .stack li:hover b { background: var(--accent); }
+  @media (max-width: 520px) {
+    .hero { padding-block: 36px 18px; }
+    .draft-frame { inset: 24px var(--edge) 57px; }
+    .composition { grid-template-columns: 1fr; gap: 12px; max-width: 350px; padding: 0 12px; }
+    .identity { margin: 10px 0 16px; }
+    h1 { font-size: clamp(61px, 17.6vw, 91px); }
+    .identity p { margin-top: 14px; }
+    .module { grid-area: auto; width: 100%; padding: 12px 14px; gap: 9px; }
+    .module h2 { font-size: 19px; }
+    .work-title h2 { font-size: 24px; }
+    .current .module-foot { padding-top: 7px; }
+
+    .explore { margin-top: 16px; }
+  }
+</style>

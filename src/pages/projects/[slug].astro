@@ -1,242 +1,121 @@
 ---
 import { projects } from '../../data/projects';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
 
-export async function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
-
 const { project: p } = Astro.props;
-
-const statusLabel = {
-  'completed': 'completed',
-  'in-progress': 'in progress',
-  'archived': 'archived',
-} as const;
+const next = projects[(projects.findIndex(item => item.slug === p.slug) + 1) % projects.length];
+const sample = p.workflow.kind === 'audio' ? [
+  'Maya · The release moves to Thursday.',
+  'Dev · I’ll update the calendar today.',
+  'When do we ship?',
+  'Thursday. Dev will update the calendar today.',
+] : p.workflow.kind === 'map' ? [
+  'Official update · River Road is closed.',
+  'Map · The crossing is marked as closed.',
+  'Impact estimate · Nearby routes may see delays.',
+  'Broadcast · River Road closure reported near the crossing.',
+] : [];
+const status = { completed: 'Completed', 'in-progress': 'In progress', archived: 'Archived' };
 ---
-
-<Base
-  title={`${p.name} — anshul`}
-  description={p.description}
->
-  <div class="col">
-    <article>
-      <header class="article-head">
-        <p class="eyebrow">
-          <a href="/projects/" style="color:inherit;text-decoration:none">~/projects</a>
-          <span class="dot-sep">·</span>
-          {p.status}
-        </p>
-        <h1 class="article-title">{p.name}</h1>
-        <div class="article-meta proj-meta">
-          <span class="proj-role">{p.role}</span>
-          <span class="status-badge status-{p.status}">{statusLabel[p.status]}</span>
-        </div>
-      </header>
-
-      <div class="prose proj-prose">
-        <p class="proj-lead">{p.longDescription}</p>
-
-        <div class="proj-links">
-          {p.github && (
-            <a class="proj-link-btn" href={p.github} target="_blank" rel="noopener noreferrer">
-              ↗ github repo
-            </a>
-          )}
-          {p.live && (
-            <a class="proj-link-btn proj-link-live" href={p.live} target="_blank" rel="noopener noreferrer">
-              ↗ live demo
-            </a>
-          )}
-          {!p.github && !p.live && (
-            <span class="proj-link-unavailable">links coming soon</span>
-          )}
-        </div>
-
-        <h2>tech stack</h2>
-        <div class="proj-tags">
-          {p.technologies.map((t) => <span class="tag">{t}</span>)}
-        </div>
-
-        <h2>what it does</h2>
-        <ul>
-          {p.features.map((f) => <li>{f}</li>)}
-        </ul>
-
-        <h2>challenges</h2>
-        <ul>
-          {p.challenges.map((c) => <li>{c}</li>)}
-        </ul>
-
-        {p.outcome && (
-          <>
-            <h2>outcome</h2>
-            <p>{p.outcome}</p>
-          </>
-        )}
+<Base title={`${p.name} — Projects — Anshul Kashyap`} description={p.description} context={p.name}>
+  <article class="wrap page">
+    <header class="page-head case-head">
+      <a class="link back" href="/projects/"><Icon name="back" /> Projects</a>
+      <h1 style={{width:"fit-content",viewTransitionName:'title-'+p.slug}}>{p.name}</h1>
+      <p>{p.description}</p>
+      <dl>
+        <div><dt class="label">Role</dt><dd>{p.role}</dd></div>
+        <div><dt class="label">Status</dt><dd>{status[p.status]}</dd></div>
+        <div><dt class="label">Stack</dt><dd>{p.technologies.join(' · ')}</dd></div>
+      </dl>
+      {(p.github || p.live) && <div class="actions">
+        {p.github && <a class="action" href={p.github}>GitHub ↗</a>}
+        {p.live && <a class="action" href={p.live}>Live site ↗</a>}
+      </div>}
+    </header>
+    <div class="case-layout">
+      <aside class="case-figure">
+        <p class="label">Product workflow</p>
+        <ProjectVisual workflow={p.workflow} />
+        {sample.length > 0 && <div class="sample">
+          <h3 class="label">{p.workflow.kind === 'audio' ? 'Sample meeting' : 'Sample incident'}</h3>
+          <ol aria-live="polite">{sample.map(line => <li>{line}</li>)}</ol>
+          <button class="action" hidden>Replay sample</button>
+        </div>}
+      </aside>
+      <div class="prose">
+        <section id="approach">
+          <h2>Problem</h2>
+          <p>{p.workflow.problem}</p>
+          </section>
+        <section><h2>Solution</h2><p>{p.workflow.description}</p>
+        </section>
+        <section><h2>Architecture</h2><p>{p.architecture}</p></section>
+        <section id="features">
+          <h2>What it does</h2>
+          <ul>{p.features.map(feature => <li>{feature}</li>)}</ul>
+        </section>
+        <section id="challenges">
+          <h2>Engineering trade-offs</h2>
+          <p>{p.decision}</p>
+          <ul>{p.challenges.map(challenge => <li>{challenge}</li>)}</ul>
+        </section>
+        {p.outcome && <section id="outcome"><h2>Outcome</h2><p>{p.outcome}</p></section>}
       </div>
-
-      <nav class="proj-nav">
-        <a href="/projects/">← back to projects</a>
-      </nav>
-    </article>
-  </div>
+    </div>
+    <a class="link block" href={next.href}>Next project · {next.name} <Icon name="arrow" /></a>
+  </article>
 </Base>
-
+<script>
+  import { onPage } from '../../lib/page';
+  onPage(() => {
+    const sample = document.querySelector<HTMLElement>('.sample');
+    if (sample) {
+      const button = sample.querySelector('button')!;
+      const lines = [...sample.querySelectorAll('li')];
+      const diagram = document.querySelector<HTMLElement>('.schematic')!;
+      button.hidden = false;
+      let animations: Animation[] = [];
+      button.onclick = () => {
+        animations.forEach(animation => animation.cancel());
+        diagram.dispatchEvent(new Event('replay'));
+        animations = lines.map((line,i) => line.animate({opacity:[0,1], translate:['0 5px','0 0']},
+          {duration:320, delay:250+i*720, fill:'backwards'}));
+        animations.push(lines[0].animate({backgroundColor:['transparent','var(--tint)','transparent']},{delay:1650,duration:1500}));
+      };
+      const observer = new IntersectionObserver(([entry]) => {
+        for (const animation of animations) {
+          if (!entry.isIntersecting && animation.playState === 'running') animation.pause();
+          else if (entry.isIntersecting && animation.playState === 'paused') animation.play();
+        }
+      });
+      observer.observe(sample);
+      return () => { observer.disconnect(); animations.forEach(animation => animation.cancel()); };
+    }
+  });
+</script>
 <style>
-  .proj-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .proj-role {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: lowercase;
-    letter-spacing: 0.04em;
-  }
-
-  .status-badge {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: var(--r-sm);
-    border: 1px solid;
-  }
-
-  .status-completed {
-    color: #6aad8e;
-    border-color: rgba(106, 173, 142, 0.3);
-    background: rgba(106, 173, 142, 0.08);
-  }
-
-  .status-in-progress {
-    color: var(--accent);
-    border-color: rgba(216, 138, 80, 0.3);
-    background: rgba(216, 138, 80, 0.08);
-  }
-
-  .status-archived {
-    color: var(--muted);
-    border-color: rgba(145, 135, 124, 0.25);
-    background: rgba(145, 135, 124, 0.06);
-  }
-
-  .proj-lead {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--body);
-    margin-bottom: 1.5rem;
-  }
-
-  .proj-links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 1.5rem 0 2rem;
-  }
-
-  .proj-link-btn {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    border: 1px solid rgba(216, 138, 80, 0.35);
-    background: rgba(216, 138, 80, 0.07);
-    padding: 5px 14px;
-    border-radius: var(--r-sm);
-    text-decoration: none;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .proj-link-btn:hover {
-    background: rgba(216, 138, 80, 0.14);
-    border-color: rgba(216, 138, 80, 0.6);
-  }
-
-  .proj-link-live {
-    color: #6aad8e;
-    border-color: rgba(106, 173, 142, 0.35);
-    background: rgba(106, 173, 142, 0.07);
-  }
-
-  .proj-link-live:hover {
-    background: rgba(106, 173, 142, 0.14);
-    border-color: rgba(106, 173, 142, 0.6);
-  }
-
-  .proj-link-unavailable {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  .proj-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0.75rem 0 1.5rem;
-  }
-
-  .proj-nav {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .proj-nav a {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .proj-nav a:hover {
-    color: var(--accent);
-  }
-
-  /* garden skin overrides */
-  [data-skin='garden'] .status-completed {
-    color: #a6e3a1;
-    border-color: rgba(166, 227, 161, 0.3);
-    background: rgba(166, 227, 161, 0.08);
-  }
-
-  [data-skin='garden'] .status-in-progress {
-    color: var(--accent);
-    border-color: rgba(203, 166, 247, 0.3);
-    background: rgba(203, 166, 247, 0.08);
-  }
-
-  [data-skin='garden'] .proj-link-btn {
-    color: var(--accent);
-    border-color: rgba(203, 166, 247, 0.35);
-    background: rgba(203, 166, 247, 0.07);
-  }
-
-  [data-skin='garden'] .proj-link-btn:hover {
-    background: rgba(203, 166, 247, 0.14);
-    border-color: rgba(203, 166, 247, 0.6);
-  }
-
-  [data-skin='garden'] .proj-link-live {
-    color: #a6e3a1;
-    border-color: rgba(166, 227, 161, 0.35);
-    background: rgba(166, 227, 161, 0.07);
-  }
-
-  [data-skin='garden'] .proj-link-live:hover {
-    background: rgba(166, 227, 161, 0.14);
-    border-color: rgba(166, 227, 161, 0.6);
+  .sample { margin-top:18px; }
+  .sample ol { list-style:none; padding:0; font-size:15px; }
+  .sample li { padding:7px 0; border-bottom:1px solid var(--line); }
+  .sample li:last-child { color:var(--accent); }
+  .sample button { margin-top:12px; }
+  dl { display: flex; flex-wrap: wrap; gap: 14px 48px; border-block: 1px solid var(--line); margin-top: 28px; padding: 18px 0; }
+  dd { margin-top: 4px; color: var(--ink); }
+  .case-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+  .case-layout .prose { max-width: 68ch; }
+  .case-figure > p { margin-bottom: 11px; }
+  .case-layout section + section { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; }
+  .case-layout section > h2 { margin-block: 0 12px; font-size: 1.45em; }
+  .case-layout section > p + p { margin-top: 14px; }
+  @media (min-width: 920px) and (min-height: 840px) {
+    .case-layout:has(.case-figure) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; }
+    .case-figure { grid-area: 1 / 2; position: sticky; top: 114px; }
+    .case-layout:has(.case-figure) .prose { grid-area: 1 / 1; }
   }
 </style>

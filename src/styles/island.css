@@ -1,0 +1,274 @@
+/* The glass is the only projected surface. Each face keeps its own type size. */
+.island {
+  position: sticky;
+  top: 16px;
+  z-index: 5;
+  align-self: center;
+  width: 0;
+  height: var(--island-height);
+  margin-top: var(--island-margin);
+  --glass-bg: color-mix(in srgb, var(--card) 94%, transparent);
+  --glass-edge: color-mix(in srgb, var(--ink) 23%, transparent);
+  --glass-floor: color-mix(in srgb, var(--ink) 8%, transparent);
+  --glass-light: linear-gradient(145deg, color-mix(in srgb, var(--ink) 8%, transparent), transparent 56%), var(--glass-bg);
+}
+.island-stage, .island-fallback {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  translate: -50%;
+}
+.island-stage {
+  width: min(var(--island-width, 136px), calc(100vw - 28px));
+  isolation: isolate;
+}
+.island-glass, .island-fallback {
+  border: 1px solid var(--glass-edge);
+  border-bottom-color: var(--glass-floor);
+  background: var(--glass-light);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+}
+.island-glass {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 26px;
+  pointer-events: auto;
+  view-transition-name: island-material;
+}
+.island-glass::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--guide);
+  pointer-events: none;
+  content: '';
+}
+.island-face {
+  position: relative;
+  width: 100%;
+  padding: 5px 7px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 570;
+}
+.island-face[data-exiting] {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: var(--exit-width);
+  translate: -50%;
+  pointer-events: none;
+  z-index: 2;
+}
+.island-face[data-exiting] * { pointer-events: none; }
+.island-stage :is(a, button, input):focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+.island-stage :is(a, button) { -webkit-tap-highlight-color: transparent; }
+
+.island-rest {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: var(--island-height);
+}
+.island-identity { display: grid; place-items: center; flex: none; width: 36px; color: var(--accent); }
+.island-trigger {
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 11px;
+  min-width: 0;
+  padding: 0 11px 0 12px;
+  border-radius: 22px;
+  text-align: left;
+}
+.island-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.island-caret {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  translate: 0 -2px;
+  rotate: 45deg;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+}
+.island-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 39px;
+  padding: 0;
+  border-radius: 19px;
+  color: var(--muted);
+}
+.island-icon:is(:hover,:focus-visible), .island-icon[aria-current] { color: var(--accent); background: var(--tint); }
+.island-back { color: var(--accent); }
+
+.island-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: var(--island-height);
+}
+.island-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+}
+.island-links a {
+  display: grid;
+  place-items: center;
+  min-height: 39px;
+  padding: 0 11px;
+  border-radius: 19px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 0;
+}
+.island-links a[aria-current] { color: var(--accent); }
+.island-tools { display: flex; align-items: center; gap: 3px; padding-inline-start: 6px; }
+.island-tools::before { content: ''; width: 1px; height: 19px; background: var(--line); margin-right: 4px; }
+.island-indicator {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 2px 0;
+  border-radius: 19px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--guide);
+}
+
+.island-heading { display: flex; align-items: center; gap: 4px; height: 41px; }
+.island-heading span { font-weight: 650; }
+.island-appearance { padding-bottom: 12px; }
+.island-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 9px 6px 1px; border-top: 1px solid var(--line); }
+.island-options > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.island-options p { grid-column: 1/-1; padding: 0 4px 1px; font-size: 10px; }
+.island-options button { justify-content: center; gap: 5px; padding: 0 4px; min-height: 37px; border-radius: 7px; border: 1px solid var(--guide); font-size: 12px; }
+.island-options button[aria-pressed=true] { background: var(--tint); border-color: var(--line-strong); color: var(--accent); }
+.swatch { width: 9px; height: 9px; flex: none; border-radius: 50%; }
+.swatch.lab { background: #ff9f65; }
+.swatch.garden { background: #c29aeb; }
+
+.island-search { padding: 5px 7px 7px; }
+.island-shade { backdrop-filter:blur(4px); position: fixed; inset: 0; background: #0006; }
+html:has(.island[data-state=search]) { overflow: hidden; }
+.island-search-bar { display: flex; align-items: center; gap: 2px; min-height: 45px; padding-bottom: 3px; }
+.island-search-bar input { min-width: 0; flex: 1; width: 100%; height: 39px; padding: 0 8px; border-radius: 6px; }
+.island-search-bar input:focus-visible { outline: 0; }
+.island-search-bar input::placeholder { color: var(--muted); opacity: 1; }
+.island-search-bar:focus-within { box-shadow: 0 1px 0 var(--line-strong); }
+.island-results { list-style: none; margin: 0; padding: 4px 0; max-height: min(300px, calc(100dvh - 145px)); overflow-y: auto; overscroll-behavior: contain; }
+.island-results:empty { display: none; }
+.island-results li { position: relative; isolation: isolate; }
+.island-results li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 42px; padding: 6px 10px; border-radius: 8px; }
+.island-results li.selected .island-indicator { border-radius: 8px; inset-inline: 1px; }
+.island-results li small { flex: none; }
+.island-search-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; min-height: 31px; }
+.island-search-footer > span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.island-search-footer kbd { font: 10px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
+
+.island-progress { position: absolute; inset: auto 18px 4px; height: 2px; background: var(--guide); border-radius: 4px; pointer-events: none; overflow: hidden; }
+.island-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+.island-fallback { width: min(155px, calc(100vw - 28px)); border-radius: 24px; box-shadow: 0 7px 22px var(--shadow); }
+.island[data-rest=reading] .island-fallback { width: min(325px, calc(100vw - 28px)); }
+.island .island-fallback[open] { width: min(310px, calc(100vw - 28px)); }
+.island-fallback summary { display: flex; align-items: center; gap: 10px; min-height: calc(var(--island-height) - 2px); padding: 0 16px; list-style: none; outline-offset: -3px; border-radius: 24px; }
+.island-fallback summary::-webkit-details-marker { display: none; }
+.island-fallback summary span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.island-fallback summary svg { color: var(--accent); }
+.island-fallback nav { display: grid; grid-template-columns: repeat(2,1fr); padding: 5px 12px 12px; }
+.island-fallback nav a { padding: 7px 9px; }
+
+@media (max-width: 520px) {
+  .island { top: 10px; }
+  .island-navigation { padding-inline: 5px; font-size: 14px; }
+  .island-links a { padding-inline: 7px; }
+  .island-tools { gap: 1px; padding-inline-start: 2px; }
+  .island-tools::before { margin-right: 1px; }
+  .island-icon { width: 33px; min-height: 40px; }
+}
+@media (max-width: 360px) {
+  .island-navigation { font-size: 13px; gap: 2px; }
+  .island-links a { padding-inline: 5px; }
+}
+@media (hover: none) { .island-search-footer kbd { display: none; } }
+html[data-intro] .island { opacity: 0; }
+::view-transition-group(island-material) { animation-duration: 280ms; }
+
+.island-caret { transition: rotate .15s; }
+.island-trigger[aria-expanded=true] .island-caret { rotate:225deg; }
+.island-trigger span { view-transition-name:island-title; }
+.island-results mark { background:var(--tint); color:var(--accent); }
+
+/* First paint matches what island.ts sets up, so a page load does not flash the fallback or jump width. */
+html[data-js] .island-fallback { display: none; }
+html[data-js] .island:not([data-ready]) .island-stage[hidden] { display: block !important; }
+.island[data-rest=reading]:not([data-ready]) .island-stage { --island-width: 176px; }
+html[data-wide] .island:not([data-ready]) .island-stage { --island-width: 430px; }
+html[data-wide] .island:not([data-ready]) .island-rest { display: none; }
+html[data-wide] .island:not([data-ready]) .island-navigation[hidden] { display: flex !important; }
+
+/* Docking (desktop). island.ts sets html[data-docked] once you scroll past 120px:
+   the top island tucks up out of view, and the rail slides in from the right wall. */
+.island-stage { transition: translate .45s var(--ease-morph), opacity .25s; }
+.rail { display: none; }
+@media (min-width: 521px) {
+  html[data-docked] .island:not([data-state=search]) .island-stage { translate: -50% calc(-100% - 30px); opacity: 0; pointer-events: none; }
+  .rail {
+    position: fixed;
+    top: 50%;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid var(--glass-edge);
+    border-right-color: var(--glass-floor);
+    border-radius: 22px;
+    background: var(--glass-light);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px var(--shadow);
+    translate: calc(100% + 28px) -50%;
+    transition: translate .6s cubic-bezier(.2, 1.15, .3, 1);
+  }
+  html[data-docked] .rail { translate: 0 -50%; }
+  .rail > :is(a, button, .rail-rule) {
+    opacity: 0;
+    translate: 16px 0;
+    transition: opacity .25s, translate .5s cubic-bezier(.2, 1.2, .3, 1), color var(--quick), background-color var(--quick);
+    transition-delay: calc(var(--i) * 35ms + 90ms), calc(var(--i) * 35ms + 90ms), 0s, 0s;
+  }
+  html[data-docked] .rail > :is(a, button, .rail-rule) { opacity: 1; translate: 0; }
+  .rail :is(a, button) { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 15px; color: var(--muted); }
+  .rail :is(a, button):is(:hover, :focus-visible) { color: var(--accent); }
+  .rail [aria-current] { color: var(--accent); background: var(--tint); box-shadow: inset 0 0 0 1px var(--guide); }
+  .rail :is(a, button):focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+  /* Labels slide out to the left of each icon on hover. */
+  .rail span {
+    position: absolute;
+    right: calc(100% + 12px);
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 570;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    translate: 8px 0;
+    transition: opacity .15s, translate .25s var(--ease-out);
+  }
+  .rail :is(a, button):is(:hover, :focus-visible) span { opacity: 1; translate: 0; }
+  .rail-rule { width: 18px; height: 1px; margin: 3px 0; background: var(--line); }
+  .rail-progress { position: absolute; left: -1px; top: 16px; bottom: 16px; width: 2px; border-radius: 2px; background: var(--guide); overflow: hidden; }
+  .rail-progress i { display: block; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+}

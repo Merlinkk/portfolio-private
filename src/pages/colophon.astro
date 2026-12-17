@@ -1,31 +1,74 @@
 ---
+import Mark from '../components/Mark.astro';
 import Base from '../layouts/Base.astro';
+import LifeWidget from '../components/LifeWidget.astro';
 ---
-
-<Base title="colophon — anshul" description="how this site is made.">
-  <div class="col">
-    <article>
-      <header class="article-head">
-        <p class="eyebrow">~/colophon</p>
-        <h1 class="article-title">colophon</h1>
-      </header>
-      <div class="prose">
-        <p>
-          this site is built with <a href="https://astro.build">Astro</a> and served as plain html —
-          almost nothing runs in your browser except the game-of-life widget, the skin switcher,
-          and the <span class="kbd">ctrl k</span> palette.
-        </p>
-        <ul>
-          <li><strong>type</strong> — Hanken Grotesk for reading, JetBrains Mono for the machinery.</li>
-          <li><strong>skins</strong> — "lab notebook" (warm orange on layered near-black) and "catppuccin garden" (mocha + mauve). one skeleton, two coats of paint.</li>
-          <li><strong>garden</strong> — notes link with wikilinks; backlinks are computed at build time. nothing is hydrated.</li>
-          <li><strong>tooling</strong> — bun for everything npm-shaped, and an unreasonable number of screenshots.</li>
-        </ul>
-        <p>
-          design owes a debt to the small-web corners of the internet: 88×31 badges, webrings,
-          and personal sites that feel like someone actually lives there.
-        </p>
+<Base title="Colophon — Anshul Kashyap" description="How I built this site.">
+  <article class="reader page">
+    <header class="page-head"><h1>Colophon</h1></header>
+    <div class="prose">
+      <p>I like personal sites that feel like someone actually lives there. This one started with an unreasonable number of screenshots and a soft spot for the small web.</p>
+      <h2>Type and paper</h2>
+      <p>I set the pages in Geist, the headings and labels in Geist Pixel Triangle, and dates and code in JetBrains Mono. All three fonts live here. The homepage grid is CSS, with a second layer of dots that lights up near the pointer.</p>
+      <p>Lab pairs warm orange with an AMOLED black canvas in dark mode. Garden keeps its mauve palette, and both skins have a light mode. The island menu remembers your appearance settings.</p>
+      <div class="specimen" role="textbox" aria-label="Editable type specimen" contenteditable="plaintext-only">Anshul Kashyap</div>
+      <div class="actions">
+        {['accent','canvas','body'].map(token => <button class="action" data-color={token} hidden>{token}</button>)}
       </div>
-    </article>
-  </div>
+      <h2>From initials to a glider</h2>
+      <p>Hover over the AK or focus it with Tab. The letters fold into five cells. Four generations later, the glider has moved one square diagonally. Try it one step at a time below.</p>
+      <div class="mini"><Mark /></div>
+      <button class="action" id="spring" hidden>Try the island spring <span>→</span></button>
+      <h2>Under the hood</h2>
+      <p>I use Bun and <a href="https://astro.build/">Astro</a> to turn Markdown and a little TypeScript into static HTML. Astro highlights code and builds the <a href="/rss.xml">RSS feed</a> before you visit.</p>
+      <div class="pipeline meta">Markdown → Astro + Bun → HTML + RSS</div>
+      <p>The browser handles appearance settings, tag filters and navigation. My favorite shortcut is <kbd>Ctrl K</kbd> or <kbd>⌘ K</kbd> to jump straight to a page, project, post or note.</p>
+    </div>
+    <LifeWidget />
+  </article>
 </Base>
+<style>
+  .specimen { font:500 clamp(30px,6vw,60px)/1.1 var(--pixel); overflow-wrap:anywhere; }
+  .mini { display:grid; place-items:center; padding:28px; background:radial-gradient(circle,var(--guide) 1px,transparent 1.5px) center / 16px 16px; }
+  .mini:hover { background-image:radial-gradient(circle,var(--accent) 1px,transparent 1.5px); mask-image:radial-gradient(circle 150px at var(--x) var(--y),black, #0008); }
+  .mini :global(.ak) { width:150px; }
+  .pipeline { border-block:1px solid var(--line); padding:20px 0; }
+  [data-color]::before { content:''; background:var(--chip); width:16px; height:16px; border:1px solid var(--line); }
+</style>
+<script>
+  import { animate } from 'motion';
+  import { islandSpring, reducedMotion } from '../lib/motion';
+  import { onPage } from '../lib/page';
+  onPage(() => {
+    const spring = document.querySelector<HTMLButtonElement>('#spring');
+    if (!spring) return;
+    spring.hidden = reducedMotion.matches;
+    spring.onclick = () => { if (!reducedMotion.matches) animate(spring.querySelector('span')!, {x:[-40,0]}, islandSpring); };
+    const mini = document.querySelector<HTMLElement>('.mini')!;
+    mini.onpointermove = event => {
+      if (reducedMotion.matches) return;
+      const box = mini.getBoundingClientRect();
+      mini.style.setProperty('--x',event.clientX-box.left+'px');
+      mini.style.setProperty('--y',event.clientY-box.top+'px');
+    };
+    function colors() {
+      for (const button of document.querySelectorAll<HTMLButtonElement>('[data-color]')) {
+        const value = getComputedStyle(document.documentElement).getPropertyValue('--'+button.dataset.color).trim();
+        button.style.setProperty('--chip',value);
+        button.hidden = false;
+        button.textContent = value;
+        button.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = 'Copied ✓';
+            setTimeout(colors,1400);
+          } catch { button.textContent = value; }
+        };
+      }
+    }
+    colors();
+    const observer = new MutationObserver(colors);
+    observer.observe(document.documentElement,{attributeFilter:['data-mode','data-skin']});
+    return () => observer.disconnect();
+  });
+</script>
