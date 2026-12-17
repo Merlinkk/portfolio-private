@@ -18,7 +18,7 @@
   translate: -50%;
 }
 .island-stage {
-  width: min(var(--island-width, 136px), calc(100vw - 28px));
+  width: min(var(--island-width, 430px), calc(100vw - 28px));
   isolation: isolate;
 }
 .island-glass, .island-fallback {
@@ -64,25 +64,7 @@
 .island-stage :is(a, button, input):focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
 .island-stage :is(a, button) { -webkit-tap-highlight-color: transparent; }
 
-.island-rest {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  min-height: var(--island-height);
-}
 .island-identity { display: grid; place-items: center; flex: none; width: 36px; color: var(--accent); }
-.island-trigger {
-  min-height: 40px;
-  align-items: center;
-  justify-content: space-between;
-  flex: 1;
-  gap: 11px;
-  min-width: 0;
-  padding: 0 11px 0 12px;
-  border-radius: 22px;
-  text-align: left;
-}
-.island-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .island-caret {
   width: 7px;
   height: 7px;
@@ -103,7 +85,6 @@
   color: var(--muted);
 }
 .island-icon:is(:hover,:focus-visible), .island-icon[aria-current] { color: var(--accent); background: var(--tint); }
-.island-back { color: var(--accent); }
 
 .island-navigation {
   display: flex;
@@ -152,7 +133,7 @@
 .island-options button[aria-pressed=true] { background: var(--tint); border-color: var(--line-strong); color: var(--accent); }
 .swatch { width: 9px; height: 9px; flex: none; border-radius: 50%; }
 .swatch.lab { background: #ff9f65; }
-.swatch.garden { background: #c29aeb; }
+.swatch.garden { background: linear-gradient(135deg, #c88cff 50%, #a6e3a1 50%); }
 
 .island-search { padding: 5px 7px 7px; }
 .island-shade { backdrop-filter:blur(4px); position: fixed; inset: 0; background: #0006; }
@@ -173,7 +154,7 @@ html:has(.island[data-state=search]) { overflow: hidden; }
 .island-search-footer kbd { font: 10px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
 
 .island-progress { position: absolute; inset: auto 18px 4px; height: 2px; background: var(--guide); border-radius: 4px; pointer-events: none; overflow: hidden; }
-.island-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.island-progress i { display: block; height: 100%; background: var(--pop); transform: scaleX(0); transform-origin: left; }
 
 .island-fallback { width: min(155px, calc(100vw - 28px)); border-radius: 24px; box-shadow: 0 7px 22px var(--shadow); }
 .island[data-rest=reading] .island-fallback { width: min(325px, calc(100vw - 28px)); }
@@ -201,25 +182,19 @@ html:has(.island[data-state=search]) { overflow: hidden; }
 html[data-intro] .island { opacity: 0; }
 ::view-transition-group(island-material) { animation-duration: 280ms; }
 
-.island-caret { transition: rotate .15s; }
-.island-trigger[aria-expanded=true] .island-caret { rotate:225deg; }
-.island-trigger span { view-transition-name:island-title; }
 .island-results mark { background:var(--tint); color:var(--accent); }
 
 /* First paint matches what island.ts sets up, so a page load does not flash the fallback or jump width. */
 html[data-js] .island-fallback { display: none; }
 html[data-js] .island:not([data-ready]) .island-stage[hidden] { display: block !important; }
-.island[data-rest=reading]:not([data-ready]) .island-stage { --island-width: 176px; }
-html[data-wide] .island:not([data-ready]) .island-stage { --island-width: 430px; }
-html[data-wide] .island:not([data-ready]) .island-rest { display: none; }
-html[data-wide] .island:not([data-ready]) .island-navigation[hidden] { display: flex !important; }
 
-/* Docking (desktop). island.ts sets html[data-docked] once you scroll past 120px:
-   the top island tucks up out of view, and the rail slides in from the right wall. */
+/* island.ts sets one of these on <html> once you scroll past 120px, and the top island slides up out of view.
+   data-docked (desktop): the rail slides in from the right wall.
+   data-tucked (phones): set on scroll down, cleared on scroll up. */
 .island-stage { transition: translate .45s var(--ease-morph), opacity .25s; }
+html:is([data-docked], [data-tucked]) .island:not([data-state=search]) .island-stage { translate: -50% calc(-100% - 30px); opacity: 0; pointer-events: none; }
 .rail { display: none; }
 @media (min-width: 521px) {
-  html[data-docked] .island:not([data-state=search]) .island-stage { translate: -50% calc(-100% - 30px); opacity: 0; pointer-events: none; }
   .rail {
     position: fixed;
     top: 50%;
@@ -270,5 +245,5 @@ html[data-wide] .island:not([data-ready]) .island-navigation[hidden] { display: 
   .rail :is(a, button):is(:hover, :focus-visible) span { opacity: 1; translate: 0; }
   .rail-rule { width: 18px; height: 1px; margin: 3px 0; background: var(--line); }
   .rail-progress { position: absolute; left: -1px; top: 16px; bottom: 16px; width: 2px; border-radius: 2px; background: var(--guide); overflow: hidden; }
-  .rail-progress i { display: block; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+  .rail-progress i { display: block; height: 100%; background: var(--pop); transform: scaleY(0); transform-origin: top; }
 }

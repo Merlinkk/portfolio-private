@@ -24,6 +24,8 @@
   --body: #c5c0ba;
   --muted: #a59f97;
   --accent: #ffa66e;
+  /* Second accent for marks that are not controls: rules, dots, charts, progress. Lab has one accent, so it is the same there. */
+  --pop: var(--accent);
   --secondary: #acc0d8;
   --mono: JetBrains, monospace;
   /* Geist Pixel Triangle: headings, small uppercase labels and the contact email. */
@@ -63,12 +65,13 @@
   --shadow-deep: #17152334;
 }
 [data-skin=garden] {
-  --canvas: #181825;
-  --card: #212132;
-  --ink: #cdd6f4;
-  --body: #bac2de;
-  --muted: #a6adc8;
-  --accent: #cba6f7;
+  --canvas: #0c0912;
+  --card: #17121f;
+  --ink: #f3edf7;
+  --body: #c9bfd3;
+  --muted: #a297ae;
+  --accent: #c88cff;
+  --pop: #a6e3a1;
   --secondary: #89dceb;
 }
 [data-skin=garden][data-mode=light] {
@@ -78,6 +81,7 @@
   --body: #50536c;
   --muted: #64667e;
   --accent: #7732cd;
+  --pop: #2c7a22;
   --secondary: #235bba;
 }
 
@@ -117,6 +121,15 @@
   from { --ripple: 0px; opacity: 1; }
   to { --ripple: 110vmax; opacity: 0; }
 }
+/* Garden only: mauve light at the top and bottom, green dots near the pointer, and heading lines that run mauve to green. */
+[data-skin=garden] .backdrop {
+  --haze: color-mix(in srgb, var(--accent) 17%, transparent);
+  /* Each ellipse ends at the side edge: past it is the scrollbar gutter, where the light would cut off in a hard line. */
+  background: radial-gradient(35% 60% at 35% 0, var(--haze), transparent), radial-gradient(35% 60% at 65% 100%, var(--haze), transparent);
+}
+[data-skin=garden] .backdrop :is(.glow, .trail) { --c: var(--pop); }
+[data-skin=garden] .page-head::before { width: 64px; background: linear-gradient(90deg, var(--accent), var(--pop)); }
+html[data-skin=garden] #selected-work::before { background: linear-gradient(90deg, var(--accent), var(--pop) 96px, var(--line) 96px); }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 100px; scroll-behavior: smooth; scrollbar-gutter: stable both-edges; }
 body {
@@ -155,7 +168,7 @@ a:is(:hover,:focus-visible) .icon-back { transform: translateX(-3px); }
 .reader { max-width: 690px; }
 .page { margin-top: clamp(48px, 8vh, 94px); }
 .page-head { margin-bottom: clamp(28px, 5vw, 52px); position: relative; }
-.page-head::before { content: ''; display: block; width: 22px; height: 2px; margin-bottom: 18px; background: var(--accent); }
+.page-head::before { content: ''; display: block; width: 22px; height: 2px; margin-bottom: 18px; background: var(--pop); }
 .page-head p, .intro { font-size: 1.2rem; margin-top: 15px; max-width: 60ch; }
 .meta, small, kbd, time, .label { font: 12px/1.6 var(--mono); color: var(--muted); }
 .label { font-family: var(--pixel); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
@@ -211,8 +224,8 @@ footer span { margin-right: auto; color: var(--muted); }
 .prose .wikilink { color: var(--secondary); }
 .prose :is(ul,ol) { padding-left: 1.35em; }
 .prose li + li { margin-top: .42em; }
-.prose li::marker { color: var(--accent); }
-.prose blockquote { border-left: 3px solid var(--accent); margin-inline: 0; padding: 8px 20px; color: var(--ink); }
+.prose li::marker { color: var(--pop); }
+.prose blockquote { border-left: 3px solid var(--pop); margin-inline: 0; padding: 8px 20px; color: var(--ink); }
 .prose code { font: .84em/1.65 var(--mono); }
 .prose :not(pre) > code { padding: .1em .25em; background: var(--tint); border-radius: 3px; }
 .prose pre { max-width: 100%; overflow-x: auto; padding: 22px; border: 1px solid var(--line-strong); border-radius: 8px; tab-size: 2; }
@@ -220,7 +233,7 @@ footer span { margin-right: auto; color: var(--muted); }
 .prose table { display: block; overflow-x: auto; }
 .prose hr { border: 0; border-top: 1px solid var(--line); }
 
-.live-dot { display:inline-block; width:8px; height:8px; background:var(--accent); border-radius:50%; margin-inline:5px; box-shadow:0 0 0 5px var(--tint); }
+.live-dot { display:inline-block; width:8px; height:8px; background:var(--pop); border-radius:50%; margin-inline:5px; box-shadow:0 0 0 5px color-mix(in srgb, var(--pop) 12%, var(--card)); }
 .live-dot { animation:ping 1.6s ease-out 3; }
 .action { translate:var(--pull,0 0); transition:translate .18s, transform .1s, border-color .22s; }
 .module .icon-arrow { translate:var(--pull,0 0); transition:translate .17s,transform .17s; }

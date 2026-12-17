@@ -2,8 +2,7 @@ import { animate, animateLayout, hover, motionValue, press, scroll, springValue,
 import { easing, indicatorSpring, islandSpring, reducedMotion, timings } from './motion';
 import { onPage } from './page';
 
-type Rest = 'compact' | 'reading' | 'navigation';
-type State = Rest | 'navigation' | 'search' | 'appearance';
+type State = 'navigation' | 'search' | 'appearance';
 
 onPage(signal => {
   const island = document.querySelector<HTMLElement>('[data-island]');
@@ -16,14 +15,9 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   const shade = island.querySelector<HTMLElement>('[data-shade]')!;
   const fallback = island.querySelector<HTMLElement>('.island-fallback')!;
   const faces = Array.from(stage.querySelectorAll<HTMLElement>('[data-face]'));
-  // Desktop keeps the full navigation open at rest; phones get the compact label.
-  // ponytail: chosen once at load, a resize across 520px needs a reload.
-  const rest = (matchMedia('(min-width: 521px)').matches ? 'navigation' : island.dataset.rest) as Rest;
-  const restingFace = faces.find(face => face.dataset.face === rest)!;
   const navigation = stage.querySelector<HTMLElement>('[data-face="navigation"]')!;
   const appearance = stage.querySelector<HTMLElement>('[data-face="appearance"]')!;
   const search = stage.querySelector<HTMLElement>('[data-face="search"]')!;
-  const trigger = stage.querySelector<HTMLButtonElement>('[data-open-navigation]')!;
   const appearanceButton = stage.querySelector<HTMLButtonElement>('[data-open-appearance]')!;
   const searchButton = stage.querySelector<HTMLButtonElement>('[data-open-search]')!;
   const input = search.querySelector('input')!;
@@ -35,34 +29,30 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   const settings = Array.from(appearance.querySelectorAll<HTMLButtonElement>('[data-setting]'));
   const maskTargets = Array.from(document.querySelectorAll<HTMLElement>('main, footer, .skip'));
   const options = { signal };
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const rail = island.querySelector<HTMLElement>('[data-rail]')!;
   const wide = matchMedia('(min-width: 521px)');
   let docked = false;
+  let tucked = false;
+  let lastY = scrollY;
   const cleanups: (() => void)[] = [];
 
   const geometries: Record<State, { width: number; radius: number }> = {
-    compact: { width: 136, radius: 26 },
-    reading: { width: 176, radius: 26 },
     navigation: { width: 430, radius: 26 },
     appearance: { width: 336, radius: 20 },
     search: { width: 500, radius: 21 },
   };
-  let state: State = rest;
-  let current = restingFace;
-  let pinned = false;
-  let pointerInside = false;
-  let deferred = 0;
+  let state: State = 'navigation';
+  let current = navigation;
   let visible = results;
   let selectedIndex = 0;
-  let searchReturn: { state: State; focus: HTMLElement } = { state: rest, focus: trigger };
+  let searchReturn: { state: State; focus: HTMLElement } = { state, focus: searchButton };
   let activeAnimation: ReturnType<typeof animate> | undefined;
   let exitAnimation: ReturnType<typeof animate> | undefined;
   let shadeAnimation: ReturnType<typeof animate> | undefined;
   let labelAnimation: ReturnType<typeof animate> | undefined;
   let radiusAnimation: ReturnType<typeof animate> | undefined;
 
-  const radius = motionValue(geometries[rest].radius);
+  const radius = motionValue(geometries[state].radius);
   const shadow = motionValue('0px 8px 24px rgba(0, 0, 0, 0.25)');
   const navIndicator = activeLink?.querySelector<HTMLElement>('.island-indicator') ?? document.createElement('span');
   const searchIndicator = document.createElement('span');
@@ -72,12 +62,10 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     marker.setAttribute('aria-hidden', 'true');
   }
   if (activeLink) activeLink.prepend(navIndicator);
-  stage.style.setProperty('--island-width', `${geometries[rest].width}px`);
-  island.dataset.state = rest;
+  stage.style.setProperty('--island-width', `${geometries[state].width}px`);
+  island.dataset.state = state;
   stage.hidden = false;
-  releaseFaces(restingFace);
-  restingFace.hidden = false;
-  restingFace.inert = false;
+  releaseFaces(navigation);
   island.dataset.ready = '';
   fallback.hidden = true;
   cleanups.push(styleEffect(glass, { borderRadius: radius, boxShadow: shadow }));
@@ -86,7 +74,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     island.dataset.state = next;
     stage.inert = docked && next !== 'search';
     stage.style.setProperty('--island-width', `${geometries[next].width}px`);
-    trigger.setAttribute('aria-expanded', String(next === 'navigation'));
   }
   function releaseFaces(keep: HTMLElement) {
     for (const face of faces) {
@@ -113,7 +100,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     });
   }
   function show(next: State, focus?: HTMLElement) {
-    clearTimeout(deferred);
     if (next === state) return;
     const previous = current;
     const fromSearch = state === 'search';
@@ -175,36 +161,7 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     }, islandSpring);
   }
 
-  function closeNavigation(restoreFocus = false) {
-    pinned = false;
-    show(rest, restoreFocus ? trigger : undefined);
-  }
-  function scheduleCollapse() {
-    clearTimeout(deferred);
-    if (state !== 'navigation' || pinned || pointerInside || stage.contains(document.activeElement)) return;
-    deferred = window.setTimeout(() => closeNavigation(), 175);
-  }
-  cleanups.push(hover(trigger, () => {
-    pointerInside = true;
-    clearTimeout(deferred);
-    if (finePointer.matches && state === rest) {
-      deferred = window.setTimeout(() => show('navigation'), 85);
-    }
-    return () => clearTimeout(deferred);
-  }));
-  cleanups.push(hover(stage, () => {
-    pointerInside = true;
-    return () => {
-      pointerInside = false;
-      scheduleCollapse();
-    };
-  }));
-  trigger.addEventListener('click', () => {
-    pinned = true;
-    show('navigation', activeLink ?? links[0]);
-  }, options);
   appearanceButton.addEventListener('click', () => {
-    pinned = true;
     show('appearance', appearance.querySelector('button')!);
   }, options);
   appearance.querySelector('[data-close-appearance]')!.addEventListener('click', () => {
@@ -229,7 +186,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   navigation.addEventListener('focusout', event => {
     if (!navigation.contains(event.relatedTarget as Node)) setNavMarker();
   }, options);
-  stage.addEventListener('focusout', () => queueMicrotask(scheduleCollapse), options);
 
   function syncPreferences() {
     settings.forEach(button => {
@@ -319,9 +275,7 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   }
   function openSearch(from: HTMLElement) {
     if (state === 'search') return;
-    const keep = state === 'appearance' || state === 'navigation' && (pinned || from === searchButton);
-    searchReturn = { state: keep ? state : rest, focus: keep || !stage.contains(from) ? from : trigger };
-    if (keep) pinned = true;
+    searchReturn = { state, focus: from };
     input.value = '';
     filter();
     show('search');
@@ -348,20 +302,19 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     if (index >= 0) select(index);
   }));
   document.addEventListener('pointerdown', event => {
-    if (state !== 'search' && state !== rest && !stage.contains(event.target as Node)) {
-      closeNavigation(stage.contains(document.activeElement));
+    if (state === 'appearance' && !stage.contains(event.target as Node)) {
+      show('navigation', stage.contains(document.activeElement) ? appearanceButton : undefined);
     }
   }, options);
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (state === 'search') closeSearch();
-      else openSearch(document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : trigger);
-    } else if (event.key === 'Escape' && state !== rest) {
+      else openSearch(document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : searchButton);
+    } else if (event.key === 'Escape' && state !== 'navigation') {
       event.preventDefault();
       if (state === 'search') closeSearch();
-      else if (state === 'appearance') show('navigation', appearanceButton);
-      else closeNavigation(true);
+      else show('navigation', appearanceButton);
     } else if (event.key === 'Tab' && state === 'search') {
       const targets = [input, search.querySelector('button')!, ...visible.map(row => row.querySelector('a')!)];
       if (event.shiftKey && document.activeElement === targets[0]) {
@@ -374,19 +327,38 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     }
   }, options);
 
-  // Docking (desktop): past the first screen the top island tucks up and the rail slides in from the right edge.
-  // CSS does the motion off html[data-docked]. Search still opens in the top island, which comes back for it.
-  function dock() {
-    const next = wide.matches && scrollY > 120;
-    if (next === docked) return;
-    docked = next;
+  // The top island shows in full at the top of the page. CSS does the motion off two <html> attributes.
+  // Desktop, past 120px: it docks (data-docked) and the rail slides in from the right edge.
+  // Phones, past 120px: it tucks away on scroll down (data-tucked) and comes back on scroll up.
+  // Search opens in the top island in every case, which comes back for it.
+  function place() {
+    // Clamped, so the iOS bounce at either end does not read as a change of direction.
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    const moved = y - lastY;
+    const turned = Math.abs(moved) > 6;
+    if (turned) lastY = y;
+    const below = y > 120;
+    setPlace(wide.matches && below, !wide.matches && below && (turned ? moved > 0 : tucked));
+  }
+  function setPlace(nextDocked: boolean, nextTucked: boolean) {
+    if (nextDocked === docked && nextTucked === tucked) return;
+    docked = nextDocked;
+    tucked = nextTucked;
     document.documentElement.toggleAttribute('data-docked', docked);
+    document.documentElement.toggleAttribute('data-tucked', tucked);
     rail.inert = !docked;
     stage.inert = docked && state !== 'search';
-    if (docked && state === 'appearance') show(rest);
+    if ((docked || tucked) && state === 'appearance') {
+      // Drop focus first: show() would hand it to a nav link, and focus brings a tucked island back.
+      (document.activeElement as HTMLElement | null)?.blur();
+      show('navigation');
+    }
   }
-  dock();
-  addEventListener('scroll', dock, { passive: true, signal });
+  place();
+  addEventListener('scroll', place, { passive: true, signal });
+  wide.addEventListener('change', place, options);
+  // Phones have no rail, so a tucked island stays in the tab order and shows itself when focused.
+  stage.addEventListener('focusin', () => { if (tucked) setPlace(false, false); }, options);
   rail.querySelector('[data-rail-mode]')!.addEventListener('click', () => {
     const mode = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
     document.documentElement.dataset.mode = mode;
@@ -409,7 +381,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   }
 
   return () => {
-    clearTimeout(deferred);
     for (const cleanup of cleanups) cleanup();
     activeAnimation?.stop();
     exitAnimation?.stop();

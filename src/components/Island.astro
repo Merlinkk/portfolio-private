@@ -34,17 +34,7 @@ const searchEntries = [
   <div class="island-shade" data-shade hidden></div>
   <div class="island-stage" data-stage hidden>
     <div class="island-glass" data-layout data-glass aria-hidden="true"></div>
-    <div class="island-face island-rest" data-face={back ? 'reading' : 'compact'}>
-      {back && (
-        <a class="island-icon island-back" href={back.href} aria-label={`Back to ${back.title}`} title={`Back to ${back.title}`}>
-          <Icon name="back" size={17} />
-        </a>
-      )}
-      <button class="island-trigger" aria-label={`${label} · Open navigation`} aria-controls="island-navigation" aria-expanded="false" data-open-navigation>
-        <span title={label}>{label}</span><i class="island-caret"></i>
-      </button>
-    </div>
-    <nav class="island-face island-navigation" id="island-navigation" data-face="navigation" aria-label="Main" hidden>
+    <nav class="island-face island-navigation" id="island-navigation" data-face="navigation" aria-label="Main">
       <div class="island-links">
         {primaryPages.map(page => <a href={page.href} aria-current={current(page.href)}>{current(page.href) && <span class="island-indicator" data-layout aria-hidden="true"></span>}{page.title}</a>)}
       </div>
