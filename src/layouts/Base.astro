@@ -15,7 +15,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
-<html lang="en" data-skin="lab" data-mode="dark">
+<html lang="en" data-skin="garden" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,7 +32,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
         const root = document.documentElement;
         // Lets CSS paint the island in its scripted state before island.ts runs (no jump on navigation).
         root.dataset.js = '';
-        if (localStorage.getItem('skin') === 'garden') root.dataset.skin = 'garden';
+        if (localStorage.getItem('skin') === 'lab') root.dataset.skin = 'lab';
         if (localStorage.getItem('mode') === 'light') root.dataset.mode = 'light';
         // The client router copies <html> attributes from each new page. Keep the ones set in the browser.
         document.addEventListener('astro:before-swap', event => {
