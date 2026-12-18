@@ -1,0 +1,142 @@
+---
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { sample: 'compare' } }] : [];
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AK · Colour studies</title>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#111112;color:#f5f4f1;font:14px system-ui;padding:20px 2.4vw}
+header,nav,footer,.controls,summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between}h1{font-size:18px;letter-spacing:-.5px;margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}
+button{font:inherit;color:#c0bfc4;background:#1d1d20;border:1px solid #38383b;border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#eee;color:white;background:#303033}
+nav button{text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px}
+em{color:#aaa;font:11px monospace}strong{font-weight:550}
+i{display:flex;margin-left:auto}b{width:16px;height:16px;border-radius:50%;border:1px solid #ffffff35;margin-left:-2px}
+main{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+article{min-width:0}section{overflow:hidden;border-radius:10px;outline:1px solid #ffffff20}
+iframe{display:block;border:0;transform-origin:0 0}summary,footer{font:12px monospace;color:#bdbcc4;padding:10px 0}
+summary span{margin-left:auto}footer{margin-top:6px;line-height:1.6}p{margin:0;color:#d6d5d9}
+@media(max-width:780px){nav{display:flex;flex-wrap:nowrap;overflow:auto}nav button{min-width:142px}header{gap:14px}button{padding:6px 8px}summary{font-size:10px}}
+</style>
+</head>
+<body>
+<header><h1>AK &nbsp; / &nbsp; Colour studies</h1><div class="controls">
+<button id="device">Mobile</button>
+<button data-view="both">Both</button><button data-view="dark">Dark</button><button data-view="light">Light</button>
+<select aria-label="Preview page" style="font:inherit;background:#242426;color:white;border:1px solid #494949;border-radius:8px;padding:7px"><option value="/">Home</option><option value="/about/">About</option><option value="/projects/">Projects</option></select>
+</div></header>
+<nav aria-label="Palettes"></nav>
+<div id="backgrounds" class="controls" role="group" aria-label="Koi light background">
+  <strong>Light background</strong>
+</div>
+<div id="accents" class="controls" role="group" aria-label="Koi accent" style="margin-top:8px">
+  <strong>Jade pairs</strong>
+</div>
+<main></main>
+<footer><p></p><span>← → Change palette · Scroll inside each preview</span></footer>
+<script is:inline>
+const sets=[
+['Poppy','Flower field · Pale sky, golden petals and a poppy-red accent.','151411 211f19 fff4d9 ffa585 ffd15c 9aded7','fff9e9 fffef8 124544 b63416 995600 166c6a'],
+['Sumi','Ink drawing · Charcoal and warm paper with a single vermilion mark.','101112 1b1c1c e8dcbf ff9171 ff9171 d8c6a3','eee5d1 f8f2e4 22292c 9c311b 9c311b 484538'],
+['Koi','Pond · Jade lettering and flashes of orange on a neutral base.','0c1011 171c1c eaf7ed 78e4c5 ff9660 90e6cd','f2f6ef fffff9 103e38 006459 b53b13 16584c'],
+['Skyline','Mountain print · Graphite, chalk and a clear stripe of sky blue.','101014 1b1b21 f5f4fc 76bcff a5cfff c9c2eb','faf9fd ffffff 201f2b 005cb7 0066c8 484072'],
+['Afterglow','Summer evening · Peach light, deep plum shadows and hibiscus.','171218 241c22 ffdfbf ff8493 ffb465 85d9d3','fff0e1 fff9ef 362131 9e1641 a53c10 00616a'],
+['Koi Paper','Jade links stay fixed. Compare the status dot, rules and progress marks.','0c1011 171c1c eaf7ed 78e4c5 ff9660 90e6cd','fafafa fffaf0 202729 00705c f58232 006657'],
+['Sea Glass','Skyline contrast · Clear mint, near-black ink and a coral underline.','111115 1d1c22 f8f7fe 89e7dc ff8976 89e7dc','d7f4ee f8fffd 102626 005e58 b53721 005e58'],
+['Red Seal','Ink drawing · A vermilion surname with jade details on chalk white.','101012 1c1b1c fff5e8 83ddc5 ff8662 ff8662','fcfbf7 ffffff 181820 00665b b8371e b8371e']
+]
+let index=5,view='both',mobile=innerWidth<700
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const frames=['dark','light'].map(mode=>{
+ let a=document.createElement('article')
+ a.innerHTML='<summary>'+mode.toUpperCase()+'<span></span></summary><section><iframe title="'+mode+' portfolio"></iframe></section>'
+ $('main').append(a)
+ let f=a.querySelector('iframe')
+ f.onload=()=>paint(a,mode)
+ f.src='/'
+ return {a,mode,f}
+})
+function paint(a,mode){
+ let f=a.querySelector('iframe'),d=f.contentDocument
+ if(!d?.head)return
+ let [bg,card,ink,accent,pop,second]=sets[index][mode==='dark'?2:3].split(' ').map(c=>'#'+c)
+ a.querySelector('span').textContent=[bg,ink,accent,pop].join('  ')
+ let s=d.getElementById('study')||d.createElement('style')
+ s.id='study'
+ s.textContent='html:root{color-scheme:'+mode+';--canvas:'+bg+';--card:'+card+';--ink:'+ink+';--accent:'+accent+';--pop:'+pop+';--secondary:'+second+';--body:color-mix(in srgb,var(--ink) 84%,var(--canvas));--muted:color-mix(in srgb,var(--ink) 72%,var(--canvas));--dot:color-mix(in srgb,var(--ink) 14%,transparent);--guide:color-mix(in srgb,var(--ink) 10%,transparent);--panel-sheen:linear-gradient(transparent,transparent);--shadow:#0001;--shadow-deep:#0002;--cursor:auto;--cursor-link:pointer}html .island{--glass-light:linear-gradient(transparent,transparent)}.backdrop{background:none!important}.hero h1 span:last-child b{color:'+([0,2,4].includes(index)?second:ink)+'}.island-links [aria-current],.module-top .label{color:var(--accent)}astro-dev-toolbar{display:none!important}'
+ if(index>=5)s.textContent+='.hero h1 span:last-child b{color:var(--secondary)}html .editorial-rule{background:var(--pop)}'
+ if(index===6)s.textContent+='.hero h1 span:last-child b{color:var(--ink)}.hero .identity p:before{content:"";display:block;width:44px;height:3px;background:var(--pop);margin:0 auto 14px}'
+ d.head.append(s)
+ d.documentElement.dataset.mode=mode
+ d.documentElement.removeAttribute('data-skin')
+}
+function layout(){
+ const both=view==='both'&&innerWidth>780,w=mobile?390:1440,h=mobile?844:850
+ const scale=Math.min(($('main').clientWidth-(both?12:0))/(both?2:1)/w,mobile?1:1.3)
+ frames.forEach(({a,mode,f})=>{
+ a.hidden=view!=='both'&&view!==mode
+ a.style.width=w*scale+'px';f.parentElement.style.height=h*scale+'px'
+ f.width=w;f.height=h;f.style.transform='scale('+scale+')'
+ })
+ $('#device').textContent=mobile?'Show desktop':'Show mobile'
+ all('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===view))
+}
+function select(i){
+ index=(i+sets.length)%sets.length
+ $('#backgrounds').style.display=index===5?'flex':'none'
+ $('#accents').style.display=index===5?'flex':'none'
+ all('nav button').forEach((x,n)=>x.setAttribute('aria-pressed',n===index))
+ $('footer p').textContent=sets[index][1]
+ frames.forEach(({a,mode})=>paint(a,mode))
+}
+for(const [name,hex] of Object.entries({'Chalk':'fafafa','Cloud':'f5f6fa','Porcelain':'faf9f5','White':'ffffff','Original':'fff2d8'})){
+ const button=document.createElement('button')
+ button.innerHTML='<b style="display:inline-block;vertical-align:middle;background:#'+hex+'"></b> '+name
+ button.setAttribute('aria-pressed',String(hex==='fafafa'))
+ button.onclick=()=>{
+   sets[5][3]=hex+sets[5][3].slice(6)
+   all('#backgrounds button').forEach(x=>x.setAttribute('aria-pressed',String(x===button)))
+   all('nav button')[5].querySelectorAll('b')[1].style.background='#'+hex
+   if(view==='dark'){view='both';layout()}
+   select(5)
+ }
+ $('#backgrounds').append(button)
+}
+sets.forEach(([name,,dark,light],i)=>{
+ let x=document.createElement('button')
+ x.innerHTML='<em>0'+(i+1)+'</em><strong>'+name+'</strong><i>'+[dark.split(' ')[0],light.split(' ')[0],...dark.split(' ').slice(3,5)].map(c=>'<b style="background:#'+c+'"></b>').join('')+'</i>'
+ if(i>=5)x.querySelector('i').innerHTML=[dark.split(' ')[5],...light.split(' ').filter((_,j)=>[0,3,5].includes(j))].map(c=>'<b style="background:#'+c+'"></b>').join('')
+ x.onclick=()=>select(i);$('nav').append(x)
+})
+$('#device').onclick=()=>{mobile=!mobile;layout()}
+all('[data-view]').forEach(x=>x.onclick=()=>{view=x.dataset.view;layout()})
+$('select').onchange=e=>frames.forEach(({f})=>f.src=e.target.value)
+onresize=layout
+onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))select(index+(e.key==='ArrowLeft'?-1:1))}
+for(const [name,dark,light] of [
+ ['Wisteria','c5b4ff','7252b4'],['Rose','e47897','bd4e76'],['Champagne','e3d09f','856b31'],['Jade only','78e4c5','00705c'],['Orange','ff9660','f58232']
+]){
+ const button=document.createElement('button')
+ button.innerHTML='<b style="display:inline-block;vertical-align:middle;background:#'+dark+'"></b> '+name
+ button.onclick=()=>{
+   for(const [mode,color] of [[2,dark],[3,light]]){
+     const tokens=sets[5][mode].split(' ')
+     tokens[4]=color
+     sets[5][mode]=tokens.join(' ')
+   }
+   all('#accents button').forEach(x=>x.setAttribute('aria-pressed',String(x===button)))
+   all('nav button')[5].querySelectorAll('b')[3].style.background='#'+dark
+   select(5)
+ }
+ $('#accents').append(button)
+}
+$('#accents button').click();layout()
+</script>
+</body></html>

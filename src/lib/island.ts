@@ -2,7 +2,7 @@ import { animate, animateLayout, hover, motionValue, press, scroll, springValue,
 import { easing, indicatorSpring, islandSpring, reducedMotion, timings } from './motion';
 import { onPage } from './page';
 
-type State = 'navigation' | 'search' | 'appearance';
+type State = 'navigation' | 'search';
 
 onPage(signal => {
   const island = document.querySelector<HTMLElement>('[data-island]');
@@ -16,9 +16,7 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   const fallback = island.querySelector<HTMLElement>('.island-fallback')!;
   const faces = Array.from(stage.querySelectorAll<HTMLElement>('[data-face]'));
   const navigation = stage.querySelector<HTMLElement>('[data-face="navigation"]')!;
-  const appearance = stage.querySelector<HTMLElement>('[data-face="appearance"]')!;
   const search = stage.querySelector<HTMLElement>('[data-face="search"]')!;
-  const appearanceButton = stage.querySelector<HTMLButtonElement>('[data-open-appearance]')!;
   const searchButton = stage.querySelector<HTMLButtonElement>('[data-open-search]')!;
   const input = search.querySelector('input')!;
   const resultList = search.querySelector('ul')!;
@@ -26,7 +24,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   const results = Array.from(resultList.querySelectorAll('li'));
   const links = Array.from(navigation.querySelectorAll<HTMLAnchorElement>('.island-links a'));
   const activeLink = links.find(link => link.hasAttribute('aria-current'));
-  const settings = Array.from(appearance.querySelectorAll<HTMLButtonElement>('[data-setting]'));
   const maskTargets = Array.from(document.querySelectorAll<HTMLElement>('main, footer, .skip'));
   const options = { signal };
   const rail = island.querySelector<HTMLElement>('[data-rail]')!;
@@ -37,8 +34,7 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
   const cleanups: (() => void)[] = [];
 
   const geometries: Record<State, { width: number; radius: number }> = {
-    navigation: { width: 430, radius: 26 },
-    appearance: { width: 336, radius: 20 },
+    navigation: { width: 488, radius: 26 },
     search: { width: 500, radius: 21 },
   };
   let state: State = 'navigation';
@@ -161,12 +157,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     }, islandSpring);
   }
 
-  appearanceButton.addEventListener('click', () => {
-    show('appearance', appearance.querySelector('button')!);
-  }, options);
-  appearance.querySelector('[data-close-appearance]')!.addEventListener('click', () => {
-    show('navigation', appearanceButton);
-  }, options);
 
   function moveMarker(marker: HTMLElement, target: HTMLElement | undefined, scope: HTMLElement) {
     if (marker.parentElement === target) return;
@@ -187,18 +177,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     if (!navigation.contains(event.relatedTarget as Node)) setNavMarker();
   }, options);
 
-  function syncPreferences() {
-    settings.forEach(button => {
-      button.setAttribute('aria-pressed', String(document.documentElement.dataset[button.dataset.setting!] === button.value));
-    });
-  }
-  settings.forEach(button => button.addEventListener('click', () => {
-    const key = button.dataset.setting!;
-    document.documentElement.dataset[key] = button.value;
-    syncPreferences();
-    try { localStorage.setItem(key, button.value); } catch {}
-  }, options));
-  syncPreferences();
   cleanups.push(press(stage.querySelectorAll<HTMLButtonElement>('button'), button => {
     if (reducedMotion.matches) return;
     animate(button, { scale: 0.94 }, { duration: timings.press });
@@ -301,11 +279,6 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     const index = visible.indexOf(row as HTMLLIElement);
     if (index >= 0) select(index);
   }));
-  document.addEventListener('pointerdown', event => {
-    if (state === 'appearance' && !stage.contains(event.target as Node)) {
-      show('navigation', stage.contains(document.activeElement) ? appearanceButton : undefined);
-    }
-  }, options);
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
@@ -313,8 +286,7 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
       else openSearch(document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : searchButton);
     } else if (event.key === 'Escape' && state !== 'navigation') {
       event.preventDefault();
-      if (state === 'search') closeSearch();
-      else show('navigation', appearanceButton);
+      closeSearch();
     } else if (event.key === 'Tab' && state === 'search') {
       const targets = [input, search.querySelector('button')!, ...visible.map(row => row.querySelector('a')!)];
       if (event.shiftKey && document.activeElement === targets[0]) {
@@ -348,23 +320,30 @@ function setupIsland(island: HTMLElement, signal: AbortSignal) {
     document.documentElement.toggleAttribute('data-tucked', tucked);
     rail.inert = !docked;
     stage.inert = docked && state !== 'search';
-    if ((docked || tucked) && state === 'appearance') {
-      // Drop focus first: show() would hand it to a nav link, and focus brings a tucked island back.
-      (document.activeElement as HTMLElement | null)?.blur();
-      show('navigation');
-    }
   }
   place();
   addEventListener('scroll', place, { passive: true, signal });
   wide.addEventListener('change', place, options);
   // Phones have no rail, so a tucked island stays in the tab order and shows itself when focused.
   stage.addEventListener('focusin', () => { if (tucked) setPlace(false, false); }, options);
-  rail.querySelector('[data-rail-mode]')!.addEventListener('click', () => {
+  const toggles = island.querySelectorAll<HTMLButtonElement>('[data-toggle-mode]');
+  function updateModeLabels() {
+    const target = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
+    toggles.forEach(button => {
+      const label = 'Switch to ' + target + ' mode';
+      button.setAttribute('aria-label', label);
+      const tooltip = button.querySelector('span');
+      if (tooltip) tooltip.textContent = label;
+      else button.title = label;
+    });
+  }
+  updateModeLabels();
+  toggles.forEach(button => button.addEventListener('click', () => {
     const mode = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light';
     document.documentElement.dataset.mode = mode;
     try { localStorage.setItem('mode', mode); } catch {}
-    syncPreferences();
-  }, options);
+    updateModeLabels();
+  }, options));
   rail.querySelector('[data-rail-search]')!.addEventListener('click', event => openSearch(event.currentTarget as HTMLElement), options);
 
   const article = document.querySelector<HTMLElement>('article.reader .prose');

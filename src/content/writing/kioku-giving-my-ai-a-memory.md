@@ -1,6 +1,6 @@
 ---
-title: i gave my ai co-writer amnesia for a year. then i built it a memory.
-description: building kioku — a persistent memory layer for long-form storytelling, on cognee, in one hackathon week
+title: Building persistent memory for AI with Kioku
+description: How Kioku uses a knowledge graph to track changes over time and retrieve relevant context.
 date: 2026-07-05
 tags: [ai, systems, hackathon]
 ---

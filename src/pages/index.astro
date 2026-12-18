@@ -32,16 +32,16 @@ const latest = posts[0];
     <div class="composition">
       <div class="identity">
         <h1><span><b>Anshul</b></span> <span><b>Kashyap</b></span></h1>
-        <p>I build web products, automation tools and AI workflows at Optmyzr.</p>
+        <p>I work across the stack at Optmyzr and build tools for my own projects.</p>
       </div>
       <a class="module current" href="/about/#experience">
         <div class="module-top"><span class="label">Current work</span><span class="emblem live-dot"></span></div>
-        <div class="work-title"><h2>Optmyzr</h2><p>Software engineer</p><p class="detail">I help advertisers build campaigns and automate repetitive tasks.</p></div>
+        <div class="work-title"><h2>Optmyzr</h2><p>Software engineering intern</p><p class="detail">I work on campaign creation, account audits and reporting.</p></div>
         <div class="module-foot"><span class="meta">C# / React / PHP</span><Icon name="arrow" size={18} /></div>
       </a>
       <a class="module writing" href={latest ? `/writing/${latest.id}/` : '/writing/'}>
         <div class="module-top"><span class="label">{latest ? 'Latest writing' : 'Writing'}</span>{latest?.id.startsWith('kioku-') && <Memory />}</div>
-        <h2>{latest?.id.startsWith('kioku-') ? 'How I gave my AI co‑writer a memory' : latest?.data.title ?? 'Browse writing'}</h2>
+        <h2>{latest?.data.title ?? 'Browse writing'}</h2>
         <span class="editorial-rule" aria-hidden="true"></span>
         <div class="module-foot">
           {latest && <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}<br />{readingTime(latest.body)}</time>}
@@ -143,6 +143,8 @@ const latest = posts[0];
     text-wrap: nowrap;
   }
   h1 span { display: block; overflow: clip; padding: .055em .12em .12em; margin-block: -.04em; }
+  h1 span:last-child b { color: var(--secondary); }
+  .module-top .label { color: var(--accent); }
   h1 b { display: block; font-weight: inherit; }
   .identity p {
     color: var(--body);
@@ -182,7 +184,7 @@ const latest = posts[0];
   @media (hover: hover) and (pointer: fine) {
     .module:hover::after { opacity: .66; }
   }
-  .editorial-rule { display: block; width: 100%; height: 1px; background: color-mix(in srgb, var(--pop) 64%, transparent); transform: scaleX(.22); transform-origin: left; }
+  .editorial-rule { display: block; width: 100%; height: 1px; background: var(--pop); transform: scaleX(.22); transform-origin: left; }
   .module :is(.module-top,.module-foot) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .module :global(svg) { color: var(--accent); }
   .module h2 { font-size: 21px; }

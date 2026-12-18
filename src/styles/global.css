@@ -18,28 +18,27 @@
 
 :root {
   color-scheme: dark;
-  --canvas: #000;
-  --card: #101010;
-  --ink: #f8f5ee;
-  --body: #c5c0ba;
-  --muted: #a59f97;
-  --accent: #ffa66e;
-  /* Second accent for marks that are not controls: rules, dots, charts, progress. Lab has one accent, so it is the same there. */
-  --pop: var(--accent);
-  --secondary: #acc0d8;
+  --canvas: #0c1011;
+  --card: #171c1c;
+  --ink: #eaf7ed;
+  --body: color-mix(in srgb, var(--ink) 84%, var(--canvas));
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--canvas));
+  --accent: #78e4c5;
+  --pop: #c5b4ff;
+  --secondary: #90e6cd;
   --mono: JetBrains, monospace;
   /* Geist Pixel Triangle: headings, small uppercase labels and the contact email. */
   --pixel: GeistPixel, JetBrains, monospace;
   --edge: clamp(20px, 5vw, 64px);
   --line: color-mix(in srgb, var(--ink) 15%, var(--canvas));
   --line-strong: color-mix(in srgb, var(--ink) 33%, var(--canvas));
-  --guide: color-mix(in srgb, var(--ink) 8%, transparent);
+  --guide: color-mix(in srgb, var(--ink) 10%, transparent);
   --tint: color-mix(in srgb, var(--accent) 12%, var(--card));
-  --dot: color-mix(in srgb, var(--ink) 19%, transparent);
+  --dot: color-mix(in srgb, var(--ink) 14%, transparent);
   --glass: color-mix(in srgb, var(--card) 89%, transparent);
-  --panel-sheen: linear-gradient(145deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent 57%);
-  --shadow: #0005;
-  --shadow-deep: #0007;
+  --panel-sheen: none;
+  --shadow: #0001;
+  --shadow-deep: #0002;
   --quick: 145ms;
   --standard: 235ms;
   --slow: 430ms;
@@ -53,36 +52,12 @@
 }
 [data-mode=light] {
   color-scheme: light;
-  --canvas: #f8f4ee;
-  --card: #fffcf7;
-  --ink: #24242a;
-  --body: #514f53;
-  --muted: #68646a;
-  --accent: #a34717;
-  --secondary: #405e94;
-  --dot: #50638736;
-  --shadow: #17152320;
-  --shadow-deep: #17152334;
-}
-[data-skin=garden] {
-  --canvas: #0c0912;
-  --card: #17121f;
-  --ink: #f3edf7;
-  --body: #c9bfd3;
-  --muted: #a297ae;
-  --accent: #c88cff;
-  --pop: #a6e3a1;
-  --secondary: #89dceb;
-}
-[data-skin=garden][data-mode=light] {
-  --canvas: #eff1f5;
-  --card: #fbfcfe;
-  --ink: #41435e;
-  --body: #50536c;
-  --muted: #64667e;
-  --accent: #7732cd;
-  --pop: #2c7a22;
-  --secondary: #235bba;
+  --canvas: #fafafa;
+  --card: #fffaf0;
+  --ink: #202729;
+  --accent: #00705c;
+  --pop: #7252b4;
+  --secondary: #006657;
 }
 
 * { box-sizing: border-box; }
@@ -121,15 +96,6 @@
   from { --ripple: 0px; opacity: 1; }
   to { --ripple: 110vmax; opacity: 0; }
 }
-/* Garden only: mauve light at the top and bottom, green dots near the pointer, and heading lines that run mauve to green. */
-[data-skin=garden] .backdrop {
-  --haze: color-mix(in srgb, var(--accent) 17%, transparent);
-  /* Each ellipse ends at the side edge: past it is the scrollbar gutter, where the light would cut off in a hard line. */
-  background: radial-gradient(35% 60% at 35% 0, var(--haze), transparent), radial-gradient(35% 60% at 65% 100%, var(--haze), transparent);
-}
-[data-skin=garden] .backdrop :is(.glow, .trail) { --c: var(--pop); }
-[data-skin=garden] .page-head::before { width: 64px; background: linear-gradient(90deg, var(--accent), var(--pop)); }
-html[data-skin=garden] #selected-work::before { background: linear-gradient(90deg, var(--accent), var(--pop) 96px, var(--line) 96px); }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 100px; scroll-behavior: smooth; scrollbar-gutter: stable both-edges; }
 body {
@@ -244,20 +210,12 @@ footer span { margin-right: auto; color: var(--muted); }
    on any background. Links: a dot in light mode, a hollow arrow in dark mode. Generated SVGs, inline
    so they show before any file loads. Keep # encoded (%23) in these URLs or the cursor silently falls back. */
 :root {
-  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc48f'/%3E%3Cstop offset='1' stop-color='%23ff8a47'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='%230b0b0b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
-  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc48f'/%3E%3Cstop offset='1' stop-color='%23ff8a47'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='%230b0b0b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2378e4c5'/%3E%3Cstop offset='1' stop-color='%23c5b4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='%230b0b0b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2378e4c5'/%3E%3Cstop offset='1' stop-color='%23c5b4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='%230b0b0b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%230b0b0b' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
 }
 [data-mode=light] {
-  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c8561a'/%3E%3Cstop offset='1' stop-color='%238e3510'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fffcf7' stroke='%23fffcf7' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
-  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c8561a'/%3E%3Cstop offset='1' stop-color='%238e3510'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fffcf7' stroke='%23fffcf7' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3Ccircle cx='11.55' cy='11.55' r='1.85' fill='%23fffcf7'/%3E%3C/svg%3E") 3 3, pointer;
-}
-[data-skin=garden] {
-  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23dcc2fb'/%3E%3Cstop offset='1' stop-color='%2389dceb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%2311111b' stroke='%2311111b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
-  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23dcc2fb'/%3E%3Cstop offset='1' stop-color='%2389dceb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%2311111b' stroke='%2311111b' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%2311111b' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
-}
-[data-skin=garden][data-mode=light] {
-  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b46df'/%3E%3Cstop offset='1' stop-color='%232c64c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fbfcfe' stroke='%23fbfcfe' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
-  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b46df'/%3E%3Cstop offset='1' stop-color='%232c64c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fbfcfe' stroke='%23fbfcfe' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3Ccircle cx='11.55' cy='11.55' r='1.85' fill='%23fbfcfe'/%3E%3C/svg%3E") 3 3, pointer;
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300705c'/%3E%3Cstop offset='1' stop-color='%237252b4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fffcf7' stroke='%23fffcf7' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300705c'/%3E%3Cstop offset='1' stop-color='%237252b4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='%23fffcf7' stroke='%23fffcf7' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpolygon points='4.81,4.81 23.89,12.42 17.76,16.28 12.42,23.89' fill='url%28%23g%29' stroke='url%28%23g%29' stroke-width='3.15' stroke-linejoin='round'/%3E%3Ccircle cx='11.55' cy='11.55' r='1.85' fill='%23fffcf7'/%3E%3C/svg%3E") 3 3, pointer;
 }
 html { cursor: var(--cursor); }
 a, button, summary, select, label, [role=button] { cursor: var(--cursor-link); }

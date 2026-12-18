@@ -10,7 +10,7 @@ import LifeWidget from '../components/LifeWidget.astro';
       <p>I like personal sites that feel like someone actually lives there. This one started with an unreasonable number of screenshots and a soft spot for the small web.</p>
       <h2>Type and paper</h2>
       <p>I set the pages in Geist, the headings and labels in Geist Pixel Triangle, and dates and code in JetBrains Mono. All three fonts live here. The homepage grid is CSS, with a second layer of dots that lights up near the pointer.</p>
-      <p>Lab pairs warm orange with an AMOLED black canvas in dark mode. Garden pairs mauve with leaf green, and both skins have a light mode. The island menu remembers your appearance settings.</p>
+      <p>Jade marks links and navigation. Wisteria highlights status dots, rules and reading progress. The sun and moon button remembers your choice of light or dark mode.</p>
       <div class="specimen" role="textbox" aria-label="Editable type specimen" contenteditable="plaintext-only">Anshul Kashyap</div>
       <div class="actions">
         {['accent','canvas','body'].map(token => <button class="action" data-color={token} hidden>{token}</button>)}
@@ -68,7 +68,7 @@ import LifeWidget from '../components/LifeWidget.astro';
     }
     colors();
     const observer = new MutationObserver(colors);
-    observer.observe(document.documentElement,{attributeFilter:['data-mode','data-skin']});
+    observer.observe(document.documentElement,{attributeFilter:['data-mode']});
     return () => observer.disconnect();
   });
 </script>

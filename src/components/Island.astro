@@ -11,7 +11,7 @@ const current = (href: string) => routeMatch(path, href);
 const section = pages.find(page => current(page.href));
 const back = context && section;
 const reading = context && path.startsWith('/writing/');
-const railIcons: Record<string, 'home' | 'user' | 'folder' | 'pencil'> = { '/': 'home', '/about/': 'user', '/projects/': 'folder', '/writing/': 'pencil' };
+const pageIcons: Record<string, 'home' | 'user' | 'folder' | 'pencil'> = { '/': 'home', '/about/': 'user', '/projects/': 'folder', '/writing/': 'pencil' };
 const label = reading ? 'Reading' : path === '/notes/' ? 'Notes' : context ?? section?.title ?? 'Portfolio';
 const searchEntries = [
   { title: 'Copy email', href: 'mailto:anshulkp.dev@gmail.com', kind: 'Action' },
@@ -36,31 +36,19 @@ const searchEntries = [
     <div class="island-glass" data-layout data-glass aria-hidden="true"></div>
     <nav class="island-face island-navigation" id="island-navigation" data-face="navigation" aria-label="Main">
       <div class="island-links">
-        {primaryPages.map(page => <a href={page.href} aria-current={current(page.href)}>{current(page.href) && <span class="island-indicator" data-layout aria-hidden="true"></span>}{page.title}</a>)}
+        {primaryPages.map(page => (
+          <a href={page.href} aria-current={current(page.href)} aria-label={page.title}>
+            {current(page.href) && <span class="island-indicator" data-layout aria-hidden="true"></span>}
+            <Icon name={pageIcons[page.href]} size={19} />
+            <span class="page-label">{page.title}</span>
+          </a>
+        ))}
       </div>
       <div class="island-tools">
-        <button class="island-icon" data-open-appearance aria-label="Appearance" title="Appearance" aria-controls="island-appearance"><Icon name="sun" size={17} /></button>
+        <button type="button" class="island-icon" data-toggle-mode aria-label="Switch to light mode"><i class="mode-icons" aria-hidden="true"><Icon name="sun" size={18} /><Icon name="moon" size={18} /></i></button>
         <button class="island-icon" data-open-search aria-label="Search site" title="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><Icon name="search" size={18} /></button>
       </div>
     </nav>
-    <div class="island-face island-appearance" id="island-appearance" data-face="appearance" aria-label="Appearance" role="group" hidden>
-      <div class="island-heading">
-        <button class="island-icon" aria-label="Back to navigation" title="Back to navigation" data-close-appearance><Icon name="back" size={17} /></button>
-        <span>Appearance</span>
-      </div>
-      <div class="island-options">
-        <div role="group" aria-label="Palette">
-          <p class="meta">Palette</p>
-          <button data-setting="skin" value="lab"><i class="swatch lab"></i>Lab</button>
-          <button data-setting="skin" value="garden"><i class="swatch garden"></i>Garden</button>
-        </div>
-        <div role="group" aria-label="Mode">
-          <p class="meta">Mode</p>
-          <button data-setting="mode" value="dark"><Icon name="moon" size={14} />Dark</button>
-          <button data-setting="mode" value="light"><Icon name="sun" size={14} />Light</button>
-        </div>
-      </div>
-    </div>
     <div class="island-face island-search" data-face="search" role="dialog" aria-modal="true" aria-label="Search portfolio" hidden>
       <div class="island-search-bar">
         <span class="island-identity"><Icon name="search" size={18} /></span>
@@ -81,11 +69,11 @@ const searchEntries = [
   <nav class="rail" aria-label="Main, docked" data-rail inert>
     {primaryPages.map((page, i) => (
       <a href={page.href} aria-current={current(page.href)} style={`--i:${i}`}>
-        <Icon name={railIcons[page.href]} size={17} /><span>{page.title}</span>
+        <Icon name={pageIcons[page.href]} size={17} /><span>{page.title}</span>
       </a>
     ))}
     <i class="rail-rule" style={`--i:${primaryPages.length}`}></i>
-    <button type="button" data-rail-mode style={`--i:${primaryPages.length + 1}`} aria-label="Switch light or dark mode"><Icon name="sun" size={17} /><span>Light / dark</span></button>
+    <button type="button" data-toggle-mode style={`--i:${primaryPages.length + 1}`} aria-label="Switch to light mode"><i class="mode-icons" aria-hidden="true"><Icon name="sun" size={18} /><Icon name="moon" size={18} /></i><span>Light mode</span></button>
     <button type="button" data-rail-search style={`--i:${primaryPages.length + 2}`} aria-label="Search site" aria-haspopup="dialog"><Icon name="search" size={17} /><span>Search</span></button>
     {back && !path.startsWith("/projects/") && <b class="rail-progress" aria-hidden="true"><i></i></b>}
   </nav>

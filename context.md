@@ -45,3 +45,20 @@
 - 2026-12-17 · Type changed: Geist for body text, Geist Pixel Triangle for headings, labels and the contact email (one weight, faked bold switched off), JetBrains Mono kept for meta and code. Hanken Grotesk and Pixel Square files removed. Dark-mode links get a hollow arrow cursor; light mode keeps the dot.
 - 2026-12-17 · Phones show the full navbar at the top. It hides on scroll down and returns on scroll up (`data-tucked`), and the collapsed pill is removed. Garden gained a second accent, leaf green (`--pop`), for marks that are not controls. Lab maps `--pop` to its orange.
 - 2026-12-17 · Garden dark mode moved to a near-black plum canvas with a stronger mauve. Garden also has mauve light at the top and bottom, green pointer dots and mauve-to-green heading lines. Lab is unchanged.
+
+## 2026-12-18 — Profile review
+- Checked LinkedIn through Chrome and recorded selected findings in assets/profile-review/README.md.
+- Drafted profile-copy.md against the current layout and Kioku article. No live edits.
+
+- 2026-12-18 — Revised homepage, About and metadata using confirmed internship responsibilities. Trimmed personal details and replaced the earlier profile draft with concise LinkedIn copy.
+- 2026-12-18 — Checked the Optmyzr board, reporting notes and Product Bot handover. Revised the homepage, About and LinkedIn draft with public-facing examples.
+- 2026-12-18 — Replaced the detailed reporting example with five concise areas of selected work in About and the LinkedIn draft.
+- 2026-12-18 — Updated experience, highlights, homepage, notes and seven projects. Verified metadata, Astro syntax, styles and scripts.
+- 2026-12-18 — Applied Blueprint and Night Bloom in both modes, reused rail icons for mobile navigation and checked Astro syntax, CSS breakpoints and palette contrast.
+- 2026-12-18 — Compared five wallpaper-inspired pairs in a development-only preview. Checked the palette selector and viewport dimensions in Chrome.
+- 2026-12-18 — Added three Koi and Skyline variations to the preview and checked Koi Paper light in Chrome.
+- 2026-12-18 — Isolated the Koi light background for comparison and checked the five controls in Chrome.
+- 2026-12-18 — Matched Koi light accent roles to dark and verified both in Chrome.
+- 2026-12-18 — Compared complementary hues using the Sessions College color wheel and added accent controls to the preview.
+- 2026-12-18 — Applied Jade and Wisteria with Chalk light mode. Removed palette selection and added desktop icons. Checked both modes and measured navigation at 390, 521 and 1280 pixels in Chrome. CSS and Astro parsing passed.
+- 2026-12-18 — Replaced Appearance panel with synchronized sun/moon controls. Chrome verified both switches and persistence. Reduced motion suppressed rotation. Syntax checks passed.

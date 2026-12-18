@@ -8,7 +8,7 @@ Rule for this site: every `<script>` must justify itself out loud.
 
 Current spend:
 
-- **skin switcher** — needs localStorage, genuinely client-side. allowed.
+- **mode switcher** — needs localStorage, genuinely client-side. allowed.
 - **game of life widget** — decorative, ~60 lines, no deps. allowed (it's the mascot).
 - **command palette** — progressive enhancement over real links. allowed.
 - **tag filter on /writing** — hides list items; the page works without it. allowed.

@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Notes from '../../components/Notes.astro';
 import { tendedNotes } from '../../lib/collections';
 ---
-<Base title="Engineering notes — Anshul Kashyap" description="A collection of working ideas.">
+<Base title="Engineering notes — Anshul Kashyap" description="Notes on Astro, interactive components and content organization.">
   <div class="wrap page">
     <header class="page-head">
       <h1>Engineering notes</h1>
-      <p>A collection of working ideas. I revisit these ideas as I learn, linking one note to the next.</p>
+      <p>Short notes on the engineering decisions behind this site, from rendering interactive components to linking articles automatically.</p>
     </header>
     <Notes notes={await tendedNotes()} />
   </div>

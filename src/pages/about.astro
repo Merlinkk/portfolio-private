@@ -4,15 +4,16 @@ import Base from '../layouts/Base.astro';
 const experience = [
   {
     company: "Lowe's India",
-    position: "Software Developer Intern — Device Platform Team",
-    duration: "Started Aug 2024",
+    position: "Software Engineer Intern — Device Platform Team",
+    duration: "Aug 2024 — Feb 2026",
     location: "Remote (India)",
     description:
-      "Built internal tooling to streamline device management and improve operational workflows with a focus on reliability and usability.",
+      "I worked on the software that connects employee kiosks to in-store hardware.",
     technologies: ["React", "Node.js", "Express", "MongoDB", "Grafana"],
     achievements: [
-      "Shipped internal tools used by platform stakeholders",
-      "Improved developer workflow and maintenance ergonomics",
+      ["Kiosk software", "Maintained existing features and contributed small updates for store employees."],
+      ["Device integrations", "Fixed issues in how kiosks communicate with scanners, PIN pads and card readers."],
+      ["Vendor coordination", "Worked with Ingenico and Verifone on payment device software."],
     ],
   },
   {
@@ -21,11 +22,11 @@ const experience = [
     duration: "2023 — Present",
     location: "Remote",
     description:
-      "Delivered production landing pages and full-stack features for small businesses.",
+      "I built websites for a PR agency and a yoga studio.",
     technologies: ["Next.js", "Tailwind CSS", "Supabase", "Resend"],
     achievements: [
-      "NEST — Landing page for a PR agency (Next.js + Supabase + Resend)",
-      "Svaasthya — Landing page for a yoga studio (Next.js)",
+      ["NEST", "Integrated client sign-in and automated onboarding emails."],
+      ["Svaasthya", "Designed a mobile class schedule with instructor profiles and booking links."],
     ],
   },
 ];
@@ -41,11 +42,9 @@ const education = [
 ];
 
 const highlights = [
-  "Built and shipped multiple full-stack projects end-to-end",
-  "Strong problem-solving foundation (C++, Python)",
-  "Practical experience with React, Next.js, Tailwind",
-  "Worked with MongoDB, PostgreSQL/NeonDB",
-  "Integrated OAuth, payments (Razorpay), emails (Resend/Nodemailer)",
+  ["Mumbai Hacks 2025", "Runner-up for an AI phone assistant that handles clinic bookings."],
+  ["HackIndia 2025", "Winner of the Spark 5 round."],
+  ["Hack This Fall", "Added multilingual support to our healthcare app with Lingo.dev."],
 ];
 const email = 'anshulkp.dev@gmail.com';
 const [local, domain] = email.split('@');
@@ -53,11 +52,11 @@ const [host, ...tld] = domain.split('.');
 // a***********@g****.com: same length as the real address, so each character can decode in place.
 const masked = local[0] + '*'.repeat(local.length - 1) + '@' + host[0] + '*'.repeat(host.length - 1) + '.' + tld.join('.');
 ---
-<Base title="About — Anshul Kashyap" description="Software engineer at Optmyzr and computer science student at Chitkara University.">
+<Base title="About — Anshul Kashyap" description="Software engineering intern at Optmyzr and computer science student at Chitkara University.">
   <div class="wrap page">
     <header class="page-head">
       <h1>About me</h1>
-      <p>I’m Anshul, a software engineer in India studying computer science at Chitkara University. I like finding the step people repeat every day and building a tool that does it for them.</p>
+      <p>I’m a full-stack developer and computer science student at Chitkara University. I work with React, C# and PHP, with a growing interest in AI for internal tools.</p>
       <div class="actions">
         <a class="action" href="/resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
         <a class="action" href="#contact">Contact me</a>
@@ -66,10 +65,15 @@ const masked = local[0] + '*'.repeat(local.length - 1) + '@' + host[0] + '*'.rep
     <section id="experience">
       <h2>01 · Currently at Optmyzr</h2>
       <div class="entry">
-        <span class="label"><i class="live-dot"></i> Software engineer</span>
-        <div><h3>Campaign creation and automation</h3>
-          <p>I work on tools for people who manage pay-per-click advertising. My work spans React interfaces and the C# and PHP code behind them, from setting up campaigns to automating routine changes.</p>
-          <p>I’m particularly interested in where AI can help with repetitive work and where an advertiser needs to see and control each decision.</p>
+        <span class="label"><i class="live-dot"></i> Software engineering intern</span>
+        <div><h3>Selected work · Since March 2026</h3>
+          <ul>
+            <li><strong>AI Campaign Creator</strong> — Improved the reliability of AI-assisted campaign setup.</li>
+            <li><strong>PPC Audits</strong> — Helped advertisers assess the quality of audience signals in Performance Max campaigns.</li>
+            <li><strong>Reporting</strong> — Added dynamic date ranges and year-over-year performance comparisons.</li>
+            <li><strong>Product Bot</strong> — Built a Slack assistant that draws on multiple sources to answer product questions.</li>
+            <li><strong>Platform engineering</strong> — Improved shared UI components and helped migrate legacy code to modern C#.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -82,7 +86,7 @@ const masked = local[0] + '*'.repeat(local.length - 1) + '@' + host[0] + '*'.rep
             <details><summary>{job.company}</summary>
             <p><strong>{job.position}</strong></p>
             <p>{job.description}</p>
-            <ul>{job.achievements.map(item => <li>{item}</li>)}</ul>
+            <ul>{job.achievements.map(([area, work]) => <li><strong>{area}</strong> — {work}</li>)}</ul>
             <p class="meta">{job.technologies.join(' · ')}</p></details>
           </div>
         </div>
@@ -100,16 +104,16 @@ const masked = local[0] + '*'.repeat(local.length - 1) + '@' + host[0] + '*'.rep
     <section>
       <h2>04 · Highlights</h2>
       <div class="entry">
-        <span class="label">Projects</span>
+        <span class="label">Hackathons</span>
         <div>
-          <p>I reached the 2024 finals of Smart India Hackathon with <a class="link" href="/projects/sahayog/">Sahayog</a> and HackIndia with <a class="link" href="/projects/chatmate/">ChatMate</a>.</p>
-          <ul>{highlights.map(item => <li>{item}</li>)}</ul>
+          <p>2024 finalist · Smart India Hackathon with <a class="link" href="/projects/sahayog/">Sahayog</a> and HackIndia with <a class="link" href="/projects/chatmate/">ChatMate</a>.</p>
+          <ul>{highlights.map(([event, result]) => <li><strong>{event}</strong> — {result}</li>)}</ul>
         </div>
       </div>
     </section>
     <section>
-      <h2>05 · Beyond work</h2>
-      <div class="entry"><span class="label">Personal tools</span><p>I write fiction with an AI co-writer. When I got tired of explaining the same characters every session, I built <a class="link" href="/writing/kioku-giving-my-ai-a-memory/">Kioku</a> to keep track of the story. I also keep <a class="link" href="/notes/">engineering notes</a> on how this site works.</p></div>
+      <h2>05 · Side projects</h2>
+      <div class="entry"><span class="label">Personal tools</span><p>I experiment with AI and developer tools. My <a class="link" href="/notes/">engineering notes</a> cover how I built this site, from content collections to automatic backlinks.</p></div>
     </section>
     <section id="contact">
       <h2>Contact</h2>

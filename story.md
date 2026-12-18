@@ -9,3 +9,19 @@ All seven projects have SVG previews based on the portfolio descriptions. ChatMa
 Writing keeps filter state in the URL. Article pages show reading progress in the island, a wide-screen contents list and a next article. Engineering notes keep their original URLs, backlinks and wikilinks. The optional Garden palette stays available alongside Lab.
 
 The embedded résumé dates to 23 February 2026 and omits Optmyzr. The résumé page links to current experience on About. Confirm the Lowe’s end date before adding it to About.
+
+Content review · 2026-12-18 — See profile-copy.md for proposed portfolio and LinkedIn wording. Confirm role examples and award associations before publication.
+
+The portfolio now leads with full-stack work and internal tools. The LinkedIn draft is in profile-copy.md. The live profile and existing writing remain unchanged.
+The Kioku listing now uses a technical title and summary. The article body is unchanged.
+The Optmyzr summary covers campaign creation, audits and reporting, with examples from year-over-year reporting and internal search.
+Optmyzr now lists five areas of selected work using the existing experience list styling.
+Lowe’s, freelance and hackathon entries highlight specific contributions. Project outcomes omit unsupported impact claims.
+Lab now uses Blueprint and Garden uses Night Bloom. At 520px and below the primary links use icons with accessible labels. Wider navigation keeps text and the existing icon rail.
+Review five colour pairs at /colour-study/compare/ during development. The main site stays unchanged until selection.
+The local comparison now includes Koi Paper, Sea Glass and Red Seal. Selection is still open.
+Koi Paper now offers four neutral backgrounds alongside the original cream.
+Koi Paper now uses jade links and orange details in both modes.
+Koi Paper includes five accent choices with Wisteria selected initially.
+The site now uses one Jade and Wisteria palette in dark and light. The top bar pairs icons with text above 520px and uses icons alone on phones.
+The sun and moon buttons now switch modes directly. Reduced motion skips the icon animation.
