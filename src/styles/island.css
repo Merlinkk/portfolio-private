@@ -171,6 +171,8 @@ html:has(.island[data-state=search]) { overflow: hidden; }
   .island-links a { width: 44px; min-height: 44px; padding: 0; }
   .island-links svg { width: 19px; height: 19px; }
   .island-links .page-label { display: none; }
+  .island-tools [data-open-search] { display: none; }
+  .island-tools [data-toggle-mode] { width: 44px; min-height: 44px; }
   .island-tools { gap: 1px; padding-inline-start: 2px; }
   .island-tools::before { margin-right: 1px; }
   .island-icon { width: 33px; min-height: 40px; }

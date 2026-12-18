@@ -25,3 +25,6 @@ Koi Paper now uses jade links and orange details in both modes.
 Koi Paper includes five accent choices with Wisteria selected initially.
 The site now uses one Jade and Wisteria palette in dark and light. The top bar pairs icons with text above 520px and uses icons alone on phones.
 The sun and moon buttons now switch modes directly. Reduced motion skips the icon animation.
+The Lowe’s LinkedIn draft now groups vendor work under Device Platform and describes DMUI separately.
+The portfolio and local LinkedIn draft now share the same Lowe’s descriptions and skills.
+Mobile navigation keeps four page links and the mode switch. Desktop retains search.
